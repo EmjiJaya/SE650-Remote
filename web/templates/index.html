@@ -1,0 +1,3212 @@
+<!doctype html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>se650remote — Datavideo SE-650 Web Remote</title>
+  <link rel="icon" type="image/png" href="/static/favicon.png" />
+  <style>
+    :root {
+      --mac-bg: #08090d;
+      --mac-window: rgba(12, 14, 20, 0.90);
+      --mac-toolbar: rgba(16, 19, 26, 0.68);
+      --mac-card: rgba(18, 21, 29, 0.64);
+      --mac-subcard: rgba(10, 12, 17, 0.68);
+      --mac-border: rgba(255, 255, 255, 0.10);
+      --mac-border-strong: rgba(255, 255, 255, 0.16);
+      --pgm-red: #FF3B30;
+      --pvw-green: #34C759;
+      --mac-blue: #0A84FF;
+      --text-main: #F5F5F7;
+      --text-muted: #A1A1AA;
+      --text-dim: #71717A;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(10, 132, 255, 0.16), transparent 44%),
+        radial-gradient(circle at 82% 85%, rgba(255, 59, 48, 0.12), transparent 46%),
+        radial-gradient(circle at 50% 50%, #15171c 0%, #0b0c0f 100%);
+      color: var(--text-main);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .hidden { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .opacity-55 { opacity: 0.55; }
+
+    /* Native macOS Window Frame */
+    .mac-window {
+      width: 100%;
+      max-width: 1260px;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 100%, rgba(10, 132, 255, 0.06), transparent 40%),
+        linear-gradient(155deg, rgba(12, 14, 20, 0.89) 0%, rgba(7, 9, 13, 0.94) 55%, rgba(11, 14, 20, 0.91) 100%);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border-radius: 18px;
+      border: 1px solid var(--mac-border-strong);
+      box-shadow:
+        0 32px 80px rgba(0, 0, 0, 0.75),
+        0 0 0 0.5px rgba(0, 0, 0, 0.9),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      transition: max-width 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .mac-window.is-fullscreen {
+      max-width: 98vw;
+    }
+    html.is-desktop,
+    body.is-desktop {
+      padding: 0;
+      margin: 0;
+      background: transparent !important;
+      overflow: hidden;
+      height: 100vh;
+    }
+    body.is-desktop .mac-window {
+      max-width: none;
+      width: 100vw;
+      height: 100vh;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 100%, rgba(10, 132, 255, 0.06), transparent 40%),
+        linear-gradient(155deg, rgba(11, 13, 19, 0.92) 0%, rgba(7, 9, 13, 0.96) 55%, rgba(11, 14, 20, 0.94) 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    body.is-desktop.is-maximized .mac-window {
+      border-radius: 0;
+    }
+    body.is-desktop .mac-titlebar {
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+    }
+    body.is-desktop .mac-titlebar:active { cursor: grabbing; }
+    body.is-desktop .window-body {
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    /* Vibrancy Titlebar & Toolbar */
+    .mac-titlebar {
+      background: rgba(8, 10, 14, 0.78);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .titlebar-center {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+      text-align: center;
+    }
+    .titlebar-badge {
+      width: 48px;
+      text-align: right;
+      font-size: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--text-dim);
+    }
+
+    .mac-toolbar {
+      background: var(--mac-toolbar);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--mac-border);
+      box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .toolbar-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+    }
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+      flex-shrink: 0;
+    }
+    .brand-wordmark-pill {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 4px 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+    .brand-wordmark-pill img {
+      height: 24px;
+      width: auto;
+      display: block;
+    }
+    .toast-badge-img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      flex-shrink: 0;
+    }
+    .about-logo-card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 14px 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+    }
+    .about-logo-card img {
+      width: 170px;
+      height: auto;
+      display: block;
+    }
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Traffic Lights */
+    .traffic-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .traffic-light {
+      width: 12px;
+      height: 12px;
+      padding: 0;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      font-weight: 800;
+      line-height: 1;
+      color: rgba(0, 0, 0, 0.7);
+      cursor: pointer;
+    }
+    .traffic-light span {
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+    .traffic-group:hover .traffic-light span { opacity: 1; }
+    .tl-close { background: #FF5F56; border: 0.5px solid #E0443E; }
+    .tl-min { background: #FFBD2E; border: 0.5px solid #DEA123; }
+    .tl-max { background: #27C93F; border: 0.5px solid #1AAB29; }
+
+    /* Connection Status Pill */
+    .conn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: rgba(69, 10, 10, 0.78);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #FCA5A5;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .conn-pill.ok {
+      background: rgba(6, 78, 59, 0.65);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6EE7B7;
+    }
+    .conn-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #F87171;
+      flex-shrink: 0;
+    }
+    .conn-pill.ok .conn-dot {
+      background: #34D399;
+      animation: macPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes macPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    /* Window Body */
+    .window-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* macOS Segmented Control */
+    .segmented-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .segmented-track {
+      background: rgba(16, 18, 22, 0.78);
+      border: 1px solid var(--mac-border);
+      border-radius: 9px;
+      padding: 3px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
+    .seg-btn {
+      padding: 6px 14px;
+      border-radius: 6.5px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #A1A1AA;
+      background: transparent;
+      border: 1px solid transparent;
+      transition: all 0.18s cubic-bezier(0.25, 0.8, 0.25, 1);
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .seg-btn:hover:not(.active) {
+      color: #F4F4F5;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .seg-btn.active {
+      background: linear-gradient(180deg, #1E90FF 0%, #0A84FF 100%);
+      color: #FFFFFF;
+      font-weight: 600;
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 2px 8px rgba(10, 132, 255, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    /* Grouped Inset Cards */
+    .mac-card {
+      background: var(--mac-card);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid var(--mac-border);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow:
+        0 4px 20px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    }
+    .mac-subcard {
+      background: var(--mac-subcard);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--mac-border);
+      border-radius: 10px;
+      padding: 14px;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Layout Grids */
+    .tab-panel { display: none; flex-direction: column; gap: 16px; }
+    .tab-panel.active { display: flex; }
+    .switcher-grid {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; align-items: start; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+    .grid-cols-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .grid-cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .grid-cols-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+
+    @media (max-width: 1024px) {
+      .switcher-grid { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .grid-6 { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 540px) {
+      body { padding: 8px; }
+      .window-body { padding: 12px; }
+      .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .card-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-title-caps {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .card-header-border {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .card-sub-desc {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .stack-sm { display: flex; flex-direction: column; gap: 10px; }
+    .stack-md { display: flex; flex-direction: column; gap: 14px; }
+
+    /* Bus Rows */
+    .bus-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .bus-row-label {
+      width: 40px;
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+    .bus-row-grid {
+      flex: 1;
+    }
+
+    /* Tactile Broadcast Switcher Buttons */
+    .hw-btn {
+      background: linear-gradient(180deg, #323742 0%, #262A33 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 8px;
+      color: #F4F4F5;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 12.5px;
+      letter-spacing: 0.01em;
+      padding: 8px 12px;
+      box-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transition: all 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    .hw-btn:hover {
+      background: linear-gradient(180deg, #3B414E 0%, #2F3440 100%);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    .hw-btn:active {
+      transform: scale(0.975) translateY(0.5px);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+    .hw-btn.h-10 { height: 40px; }
+    .hw-btn.h-12 { height: 48px; }
+    .hw-btn.btn-xs { padding: 5px 10px; font-size: 11.5px; }
+
+    /* Tally & Mode Active States */
+    .hw-btn.pgm-active {
+      background: linear-gradient(180deg, #F04438 0%, #D92D20 100%);
+      border-color: #FF857D;
+      color: #FFFFFF;
+      box-shadow:
+        0 0 18px rgba(229, 57, 53, 0.5),
+        0 2px 6px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .hw-btn.pvw-active {
+      background: linear-gradient(180deg, #32B854 0%, #249641 100%);
+      border-color: #82F09D;
+      color: #FFFFFF;
+      box-shadow:
+        0 0 18px rgba(46, 158, 75, 0.48),
+        0 2px 6px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .hw-btn.trans-bg-active {
+      background: linear-gradient(180deg, #9E2424 0%, #7C1919 100%);
+      border-color: #EF4444;
+      color: #FFFFFF;
+      box-shadow:
+        0 0 12px rgba(239, 68, 68, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .hw-btn.mode-blue-active,
+    .hw-btn.toggle-on {
+      background: linear-gradient(180deg, #2589FF 0%, #0A74EB 100%);
+      border-color: #6BB4FF;
+      color: #FFFFFF;
+      box-shadow:
+        0 0 16px rgba(10, 132, 255, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+    .hw-btn.green-active {
+      background: linear-gradient(180deg, #2FB350 0%, #1F8E3B 100%);
+      border-color: #6EE7B7;
+      color: #FFFFFF;
+      box-shadow:
+        0 0 14px rgba(52, 199, 89, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+    .hw-btn.amber-active {
+      background: linear-gradient(180deg, #D47A08 0%, #AD6104 100%);
+      border-color: #FBBF24;
+      color: #FFFFFF;
+      box-shadow:
+        0 0 14px rgba(245, 158, 11, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+    .bus-row-label.mix-label { color: #FBBF24; }
+    .hw-btn.mix-live {
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.22) 0%, rgba(180, 83, 9, 0.22) 100%);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #FDE68A;
+    }
+    .hw-btn.mix-fading {
+      background: linear-gradient(180deg, #F59E0B 0%, #D97706 100%);
+      border-color: #FDE68A;
+      color: #FFFFFF;
+      box-shadow:
+        0 0 16px rgba(245, 158, 11, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .hw-btn[data-hotkey] { position: relative; }
+    .hw-btn[data-hotkey]::after {
+      content: attr(data-hotkey);
+      position: absolute;
+      top: 3px;
+      right: 5px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .hw-btn.cut-btn {
+      background: linear-gradient(180deg, #C77408 0%, #9E5904 100%);
+      border-color: #F59E0B;
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow:
+        0 2px 8px rgba(217, 119, 6, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+    .hw-btn.cut-btn:hover { background: linear-gradient(180deg, #DC820B 0%, #B36605 100%); }
+    .hw-btn.auto-btn {
+      background: linear-gradient(180deg, #9C2222 0%, #7A1818 100%);
+      border-color: #EF4444;
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow:
+        0 2px 8px rgba(220, 38, 38, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+    .hw-btn.auto-btn:hover { background: linear-gradient(180deg, #B52828 0%, #8F1C1C 100%); }
+    .hw-btn.auto-btn.is-transitioning {
+      box-shadow: 0 0 20px rgba(255, 59, 48, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      border-color: #FF857D;
+    }
+
+    /* macOS Help (?) Button */
+    .help-trigger {
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #A1A1AA;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: help;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .help-trigger:hover,
+    .help-trigger:focus {
+      background: var(--mac-blue);
+      color: #FFFFFF;
+      border-color: #6BB4FF;
+      outline: none;
+    }
+
+    /* macOS T-Bar & Proc Amp Custom Sliders */
+    input[type="range"].mac-tbar {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #00A8E8 0%, #00A8E8 var(--progress, 0%), rgba(255,255,255,0.22) var(--progress, 0%), rgba(255,255,255,0.22) 100%);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].mac-tbar::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #A1A1AA 0%, #636366 100%);
+      border: 2px solid #F5F5F7;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+      cursor: grab;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    input[type="range"].mac-tbar::-webkit-slider-thumb:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 0 4px rgba(0, 168, 232, 0.25), 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
+    input[type="range"].mac-tbar::-webkit-slider-thumb:active {
+      cursor: grabbing;
+      transform: scale(1.12);
+    }
+
+    /* macOS Stepper Input */
+    .mac-stepper {
+      background: rgba(18, 20, 24, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 2px 4px 2px 10px;
+      height: 40px;
+      min-width: 66px;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+    .mac-stepper-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: #F4F4F5;
+      font-variant-numeric: tabular-nums;
+    }
+    .stepper-arrows {
+      display: flex;
+      flex-direction: column;
+      background: #E5E7EB;
+      border-radius: 4px;
+      overflow: hidden;
+      width: 16px;
+      height: 26px;
+    }
+    .stepper-arrows button {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #18181B;
+      font-size: 8px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .stepper-arrows button:hover { background: #D1D5DB; }
+
+    /* Top Tally Mini Pills */
+    .tally-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tally-pill {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #9CA3AF;
+      transition: all 0.18s ease;
+    }
+    .tally-pill.is-pgm {
+      background: rgba(255, 59, 48, 0.22);
+      border-color: rgba(255, 59, 48, 0.8);
+      color: #FF857D;
+      box-shadow: 0 0 10px rgba(255, 59, 48, 0.28);
+    }
+    .tally-pill.is-pvw {
+      background: rgba(52, 199, 89, 0.2);
+      border-color: rgba(52, 199, 89, 0.78);
+      color: #6EE7B7;
+      box-shadow: 0 0 10px rgba(52, 199, 89, 0.24);
+    }
+    .tally-pill.is-both {
+      background: linear-gradient(90deg, rgba(255, 59, 48, 0.35) 50%, rgba(52, 199, 89, 0.32) 50%);
+      border-color: rgba(245, 158, 11, 0.85);
+      color: #FFFFFF;
+    }
+    .tally-pill.is-trans {
+      background: rgba(245, 158, 11, 0.24);
+      border-color: rgba(245, 158, 11, 0.85);
+      color: #FCD34D;
+    }
+
+    /* Floating macOS Popover */
+    #mac-popover {
+      position: fixed;
+      z-index: 9999;
+      max-width: 280px;
+      background: rgba(38, 41, 49, 0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #E4E4E7;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px) scale(0.98);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+    #mac-popover.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* macOS Notification Toast */
+    #mac-toast {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 9998;
+      background: rgba(34, 37, 44, 0.94);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      transform: translateX(135%);
+      transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+    #mac-toast.show { transform: translateX(0); }
+    .toast-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(10, 132, 255, 0.2);
+      border: 1px solid rgba(10, 132, 255, 0.45);
+      color: #60A5FA;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Monochrome OLED Scribble-Strip Modules */
+    .x32-lcd-bezel {
+      background: linear-gradient(180deg, #07080A 0%, #121419 100%);
+      border: 1.5px solid #262A34;
+      border-radius: 7px;
+      padding: 3.5px;
+      box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.98),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.9),
+        0 1px 0 rgba(255, 255, 255, 0.08),
+        0 3px 8px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .x32-lcd-bezel:hover {
+      border-color: #525866;
+      transform: translateY(-1px);
+    }
+    .x32-lcd-bezel.tally-pgm {
+      border-color: #FF3B30;
+      box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.98),
+        0 0 12px rgba(255, 59, 48, 0.48);
+    }
+    .x32-lcd-bezel.tally-pvw {
+      border-color: #34C759;
+      box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.98),
+        0 0 12px rgba(52, 199, 89, 0.42);
+    }
+    .x32-lcd-screen {
+      position: relative;
+      border-radius: 3.5px;
+      overflow: hidden;
+      background-color: #030405;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        radial-gradient(circle at 50% 35%, #0A0C10 0%, #030405 80%);
+      background-size: 2px 2px, 2px 2px, 100% 100%;
+      color: #F5F7FA;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      box-shadow:
+        inset 0 1px 4px rgba(0, 0, 0, 0.95),
+        inset 0 0 0 0.5px rgba(255, 255, 255, 0.07);
+      text-shadow: 0 0 4px rgba(255, 255, 255, 0.28);
+    }
+    .x32-lcd-body {
+      padding: 4.5px 6px;
+      font-size: 9.5px;
+      line-height: 1.38;
+    }
+    .oled-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .oled-label { color: #9CA3AF; font-weight: 600; }
+    .oled-val { color: #FFFFFF; font-weight: 800; }
+
+    @keyframes pulseFocusCard {
+      0% { box-shadow: 0 0 0 0 rgba(10, 132, 255, 0.85); border-color: rgba(10, 132, 255, 0.95); }
+      70% { box-shadow: 0 0 0 8px rgba(10, 132, 255, 0); border-color: rgba(10, 132, 255, 0.7); }
+      100% { box-shadow: 0 0 0 0 rgba(10, 132, 255, 0); }
+    }
+    .card-highlight-pulse { animation: pulseFocusCard 1.1s ease-out; }
+
+    /* macOS Native Select & Inputs */
+    .mac-select,
+    .mac-input {
+      background-color: #1A1D24;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 7px;
+      color: #F4F4F5;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 10px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .mac-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23D4D4D8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 9px center;
+      background-size: 12px;
+      padding-right: 28px;
+      min-width: 112px;
+      cursor: pointer;
+    }
+    .mac-select:hover, .mac-input:hover {
+      background-color: #232730;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    .mac-select:focus, .mac-input:focus {
+      outline: none;
+      border-color: var(--mac-blue);
+      box-shadow: 0 0 0 2.5px rgba(10, 132, 255, 0.28);
+    }
+
+    /* Form Rows & Sliders */
+    .flex-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .flex-1 { flex: 1; min-width: 0; }
+    .field-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: #D4D4D8;
+    }
+    .field-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .slider-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .slider-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .slider-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #E4E4E7;
+    }
+    .slider-val {
+      font-size: 12px;
+      font-weight: 600;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: #F4F4F5;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .swatch {
+      width: 100%;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.45);
+    }
+
+    /* System KV Grid & Raw Log/Table */
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+    .kv {
+      background: var(--mac-subcard);
+      border: 1px solid var(--mac-border);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+    .kv .k { font-size: 11px; color: var(--text-muted); }
+    .kv .v { font-size: 13.5px; font-weight: 700; margin-top: 3px; color: #FFFFFF; font-family: ui-monospace, monospace; }
+
+    .console-log {
+      background: rgba(12, 14, 18, 0.85);
+      border: 1px solid var(--mac-border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: #6EE7B7;
+      height: 140px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .scroll-box {
+      max-height: 360px;
+      overflow-y: auto;
+      border: 1px solid var(--mac-border);
+      border-radius: 9px;
+      background: rgba(14, 16, 20, 0.72);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    th, td {
+      text-align: left;
+      padding: 7px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      background: rgba(24, 27, 34, 0.96);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tbody tr:hover { background: rgba(255, 255, 255, 0.04); }
+
+    /* Stills Gallery, 10-Bit Histogram & User Memory Chips */
+    .still-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 10px;
+      max-height: 290px;
+      overflow-y: auto;
+      padding: 6px;
+      background: rgba(12, 14, 18, 0.72);
+      border: 1px solid var(--mac-border);
+      border-radius: 10px;
+    }
+    .still-tile {
+      background: #14171D;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+    }
+    .still-tile:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+    .still-tile.selected {
+      border-color: var(--mac-blue);
+      box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.35);
+      background: rgba(10, 132, 255, 0.12);
+    }
+    .still-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 5px;
+      background: #07080A;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: block;
+    }
+    .still-slot-badge {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: ui-monospace, monospace;
+      color: #E4E4E7;
+    }
+    .hist-canvas {
+      width: 100%;
+      height: 180px;
+      display: block;
+      background: #090B0E;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 9px;
+    }
+    .mem-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .mem-chip {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      font-family: ui-monospace, monospace;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #D4D4D8;
+      cursor: pointer;
+    }
+    .mem-chip:hover { border-color: rgba(255, 255, 255, 0.3); }
+    .mem-chip.selected {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: #F59E0B;
+      color: #FDE68A;
+    }
+
+    /* Footer */
+    .mac-footer {
+      padding: 9px 16px;
+      background: rgba(8, 10, 14, 0.74);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .footer-stats {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-keys {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-dim);
+      flex-wrap: wrap;
+    }
+    kbd {
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #E4E4E7;
+      font-family: ui-monospace, monospace;
+      font-size: 10.5px;
+    }
+  </style>
+</head>
+<body>
+  <script>
+    if (window.ipc || new URLSearchParams(location.search).get('desktop') === '1') {
+      document.documentElement.classList.add('is-desktop');
+      document.body.classList.add('is-desktop');
+    }
+  </script>
+
+  <!-- Floating macOS Help Popover -->
+  <div id="mac-popover"></div>
+
+  <!-- Floating macOS Notification Toast -->
+  <div id="mac-toast">
+    <img src="/static/logo-icon.png" alt="se650remote" class="toast-badge-img" />
+    <div>
+      <div id="toast-title" style="font-size:12px;font-weight:600;color:#fff;">se650remote</div>
+      <div id="toast-desc" style="font-size:11px;color:#A1A1AA;">Perintah terkirim</div>
+    </div>
+  </div>
+
+  <!-- Main macOS Application Window -->
+  <main class="mac-window" id="app-window">
+
+    <!-- Native macOS Window Titlebar -->
+    <div class="mac-titlebar" onmousedown="handleTitlebarDrag(event)" ondblclick="handleTitlebarDblClick(event)">
+      <div class="traffic-group" title="Window Controls">
+        <button type="button" onclick="handleWindowClose()" class="traffic-light tl-close" aria-label="Close"><span>&times;</span></button>
+        <button type="button" onclick="handleWindowMinimize()" class="traffic-light tl-min" aria-label="Minimize"><span>&minus;</span></button>
+        <button type="button" onclick="handleWindowMaximize()" class="traffic-light tl-max" aria-label="Zoom"><span>+</span></button>
+      </div>
+      <div class="titlebar-center">SE-650 Broadcast Control Surface — DVIP Session</div>
+      <div class="titlebar-badge"></div>
+    </div>
+
+    <!-- Vibrancy Toolbar Header -->
+    <header class="mac-toolbar">
+      <div class="toolbar-left">
+        <div class="brand-lockup" onclick="switchTab('switcher')" title="se650remote — Switcher Remote Control">
+          <img src="/static/logo-icon.png" alt="se650remote icon" class="brand-icon" />
+          <span class="brand-wordmark-pill"><img src="/static/logo-text.png" alt="se650remote" /></span>
+        </div>
+        <div id="connPill" class="conn-pill" style="cursor:pointer;" onclick="switchTab('system')" title="Klik untuk pilih Network Adapter &amp; Scan LAN SE-650">
+          <span class="conn-dot"></span>
+          <span id="connPillText">Connecting...</span>
+        </div>
+      </div>
+
+      <div class="toolbar-right">
+        <div id="top-tally-strip" class="tally-strip"></div>
+        <button type="button" class="help-trigger" data-help="Status Tally Live: Merah = sedang tayang di PGM (On-Air), Hijau = siap di PVW (Next), Belang = tampil di PGM+PVW, Kuning = sedang transisi.">?</button>
+      </div>
+    </header>
+
+    <!-- Main Window Content Area -->
+    <div id="window-body" class="window-body">
+
+      <!-- macOS Segmented Navigation Bar -->
+      <nav class="segmented-nav">
+        <div class="segmented-track" role="tablist">
+          <button type="button" class="seg-btn active" data-tab="switcher" onclick="switchTab('switcher')">Switcher</button>
+          <button type="button" class="seg-btn" data-tab="inputs" onclick="switchTab('inputs')">Inputs &amp; Proc Amp</button>
+          <button type="button" class="seg-btn" data-tab="keyer" onclick="switchTab('keyer')">Keyer / PiP / Logo</button>
+          <button type="button" class="seg-btn" data-tab="wipe" onclick="switchTab('wipe')">Wipe &amp; Matte</button>
+          <button type="button" class="seg-btn" data-tab="outputs" onclick="switchTab('outputs')">Outputs &amp; Audio</button>
+          <button type="button" class="seg-btn" data-tab="stills" onclick="switchTab('stills')">Stills &amp; Memory</button>
+          <button type="button" class="seg-btn" data-tab="system" onclick="switchTab('system')">System &amp; Raw</button>
+          <button type="button" class="seg-btn" data-tab="about" onclick="switchTab('about')">About</button>
+        </div>
+      </nav>
+
+      <!-- TAB 1: SWITCHER -->
+      <section id="tab-switcher" class="tab-panel active">
+        <div class="switcher-grid">
+
+          <!-- Left Card: PROGRAM / PREVIEW BUS with OLED Scribble Strips -->
+          <div class="mac-card stack-md">
+            <div class="card-head" style="margin-bottom:0;">
+              <div class="card-head-left">
+                <h2 class="card-title-caps">PROGRAM / PREVIEW BUS</h2>
+                <button type="button" class="help-trigger" data-help="Pilih sumber Program (PGM, Merah) dan Preview (PVW, Hijau). Baris MIX (Kuning/Amber): 1-klik pindah langsung ke PGM dengan transisi fade/mix otomatis sesuai durasi ME Rate. Klik layar LCD OLED di atas tombol Input 1–4 untuk langsung edit Proc Amp, atau klik ganda untuk reset unity.">?</button>
+              </div>
+            </div>
+
+            <!-- Row 0: 6-Column Monochrome OLED Scribble-Strip Modules -->
+            <div class="bus-row">
+              <div class="bus-row-label"></div>
+              <div class="grid-6 bus-row-grid" id="bus-lcd-strip"></div>
+            </div>
+
+            <!-- Row 1: PGM Bus Buttons -->
+            <div class="bus-row">
+              <div class="bus-row-label">PGM</div>
+              <div class="grid-6 bus-row-grid" id="pgm-bus-buttons">
+                <button type="button" class="hw-btn h-12" data-pgm="0" onclick="selectBus('pgm', 0)">BKG</button>
+                <button type="button" class="hw-btn h-12" data-pgm="1" data-hotkey="A" onclick="selectBus('pgm', 1)">In 1</button>
+                <button type="button" class="hw-btn h-12" data-pgm="2" data-hotkey="S" onclick="selectBus('pgm', 2)">In 2</button>
+                <button type="button" class="hw-btn h-12" data-pgm="3" data-hotkey="D" onclick="selectBus('pgm', 3)">In 3</button>
+                <button type="button" class="hw-btn h-12" data-pgm="4" data-hotkey="F" onclick="selectBus('pgm', 4)">In 4</button>
+                <button type="button" class="hw-btn h-12" data-pgm="5" data-hotkey="G" onclick="selectBus('pgm', 5)">STILL</button>
+              </div>
+            </div>
+
+            <!-- Row 2: PVW Bus Buttons -->
+            <div class="bus-row">
+              <div class="bus-row-label">PVW</div>
+              <div class="grid-6 bus-row-grid" id="pvw-bus-buttons">
+                <button type="button" class="hw-btn h-12" data-pvw="0" onclick="selectBus('pvw', 0)">BKG</button>
+                <button type="button" class="hw-btn h-12" data-pvw="1" data-hotkey="Q" onclick="selectBus('pvw', 1)">In 1</button>
+                <button type="button" class="hw-btn h-12" data-pvw="2" data-hotkey="W" onclick="selectBus('pvw', 2)">In 2</button>
+                <button type="button" class="hw-btn h-12" data-pvw="3" data-hotkey="E" onclick="selectBus('pvw', 3)">In 3</button>
+                <button type="button" class="hw-btn h-12" data-pvw="4" data-hotkey="R" onclick="selectBus('pvw', 4)">In 4</button>
+                <button type="button" class="hw-btn h-12" data-pvw="5" data-hotkey="T" onclick="selectBus('pvw', 5)">STILL</button>
+              </div>
+            </div>
+
+            <!-- Row 3: Direct MIX (1-Click Fade/Auto to PGM) -->
+            <div class="bus-row">
+              <div class="bus-row-label mix-label" title="1-klik fade/mix langsung ke PGM">MIX</div>
+              <div class="grid-6 bus-row-grid" id="mix-bus-buttons">
+                <button type="button" class="hw-btn h-12" data-mix="0" onclick="autoMixBus(0)">BKG</button>
+                <button type="button" class="hw-btn h-12" data-mix="1" data-hotkey="Z" onclick="autoMixBus(1)">In 1</button>
+                <button type="button" class="hw-btn h-12" data-mix="2" data-hotkey="X" onclick="autoMixBus(2)">In 2</button>
+                <button type="button" class="hw-btn h-12" data-mix="3" data-hotkey="C" onclick="autoMixBus(3)">In 3</button>
+                <button type="button" class="hw-btn h-12" data-mix="4" data-hotkey="V" onclick="autoMixBus(4)">In 4</button>
+                <button type="button" class="hw-btn h-12" data-mix="5" data-hotkey="B" onclick="autoMixBus(5)">STILL</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Card: TRANSITION, KEYER & USER MEMORY -->
+          <div class="mac-card stack-md">
+            <div class="card-head" style="margin-bottom:0;">
+              <div class="card-head-left">
+                <h2 class="card-title-caps">TRANSITION, KEYER &amp; USER MEMORY</h2>
+                <button type="button" class="help-trigger" data-help="Wipe H/V = arah sapuan Wipe. REV = balik arah Wipe. TRANS BG = ikutkan layer Background saat transisi. MIX/WIPE/CLIP = mode transisi (CLIP = Stinger).">?</button>
+              </div>
+            </div>
+
+            <!-- Row 1: Wipe H / Wipe V / REV -->
+            <div class="grid-cols-3">
+              <button type="button" class="hw-btn h-10" data-wp="1" onclick="setWipePattern(1)">Wipe H</button>
+              <button type="button" class="hw-btn h-10" data-wp="2" onclick="setWipePattern(2)">Wipe V</button>
+              <button type="button" id="revBtn" class="hw-btn h-10" onclick="toggleField('0x00020054','wipe_rev')">REV</button>
+            </div>
+
+            <!-- Row 2: TRANS BG / MIX / WIPE / CLIP -->
+            <div class="grid-cols-4">
+              <button type="button" id="transBgBtn" class="hw-btn h-10" onclick="toggleField('0x0002004f','trans_bg')">TRANS BG</button>
+              <button type="button" class="hw-btn h-10" data-tt="0" onclick="setTransMode(0)">MIX</button>
+              <button type="button" class="hw-btn h-10" data-tt="1" onclick="setTransMode(1)">WIPE</button>
+              <button type="button" class="hw-btn h-10" data-tt="2" onclick="setTransMode(2)">CLIP</button>
+            </div>
+
+            <!-- Row 3: CUT / AUTO / Frame Stepper / ? -->
+            <div class="flex-row" style="flex-wrap:nowrap;">
+              <button type="button" class="hw-btn cut-btn h-10 flex-1" onclick="executeCut()">CUT</button>
+              <button type="button" id="autoBtn" class="hw-btn auto-btn h-10 flex-1" onclick="executeAuto()">AUTO (<span id="meRate">29</span>f)</button>
+              <div class="mac-stepper" title="M/E Rate (frames)">
+                <span id="meRateVal" class="mac-stepper-val">29</span>
+                <div class="stepper-arrows">
+                  <button type="button" onclick="adjustMeRate(1)" aria-label="Increase frames">&#9650;</button>
+                  <button type="button" onclick="adjustMeRate(-1)" aria-label="Decrease frames">&#9660;</button>
+                </div>
+              </div>
+              <button type="button" class="help-trigger" data-help="CUT memindahkan PGM/PVW secara instan. AUTO menjalankan transisi otomatis sesuai durasi M/E Rate (1–300 frame; 50f ≈ 2 detik pada 50Hz).">?</button>
+            </div>
+
+            <!-- Row 4: T-Bar Position Sub-Card -->
+            <div class="mac-subcard slider-block">
+              <div class="slider-head">
+                <div class="slider-name">
+                  <span>T-Bar Position</span>
+                  <button type="button" class="help-trigger" data-help="Geser fader T-Bar virtual secara manual untuk transisi atau wipe bertahap antara PGM dan PVW (0.0 sampai 100.0).">?</button>
+                </div>
+                <span id="tbarVal" class="slider-val">0.0</span>
+              </div>
+              <input id="tbarSlider" type="range" min="0" max="100" step="0.5" value="0" class="mac-tbar" />
+            </div>
+
+            <!-- Row 5: Keyer PVW / PiP PVW / Logo On/Off / ? -->
+            <div class="flex-row" style="flex-wrap:nowrap;">
+              <div class="grid-cols-3 flex-1">
+                <button type="button" id="k1Btn" class="hw-btn h-10" onclick="toggleKey('0x00020050','k1')">Keyer PVW</button>
+                <button type="button" id="k2Btn" class="hw-btn h-10" onclick="toggleKey('0x00020051','k2')">PiP PVW</button>
+                <button type="button" id="k3Btn" class="hw-btn h-10" onclick="toggleKey('0x0002005b','k3')">Logo On/Off</button>
+              </div>
+              <button type="button" class="help-trigger" data-help="Keyer PVW &amp; PiP PVW menampilkan preview layer Keyer/PiP sebelum ditransisikan. Logo On/Off langsung menyalakan/mematikan layer Logo di PGM dan PVW.">?</button>
+            </div>
+
+            <!-- Row 6: USER 1 / USER 2 / USER 3 / Memory Stepper / Recall / ? -->
+            <div class="flex-row">
+              <div class="grid-cols-3 flex-1" style="min-width:190px;">
+                <button type="button" class="hw-btn h-10" data-um="1" onclick="recallUserSlot(1)">USER 1</button>
+                <button type="button" class="hw-btn h-10" data-um="2" onclick="recallUserSlot(2)">USER 2</button>
+                <button type="button" class="hw-btn h-10" data-um="3" onclick="recallUserSlot(3)">USER 3</button>
+              </div>
+              <div class="flex-row" style="flex-wrap:nowrap;">
+                <div class="mac-stepper" title="User Memory Slot (1–99)">
+                  <span id="umSlotVal" class="mac-stepper-val">1</span>
+                  <div class="stepper-arrows">
+                    <button type="button" onclick="adjustUmSlot(1)" aria-label="Next memory slot">&#9650;</button>
+                    <button type="button" onclick="adjustUmSlot(-1)" aria-label="Previous memory slot">&#9660;</button>
+                  </div>
+                </div>
+                <button type="button" class="hw-btn h-10" style="padding:0 14px;" onclick="recallSelectedUmSlot()">Recall</button>
+                <button type="button" class="help-trigger" data-help="Pilih bank USER 1–3 atau nomor slot register (1–99), lalu tekan Recall untuk memanggil preset konfigurasi switcher.">?</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- TAB 2: INPUTS & PROC AMP -->
+      <section id="tab-inputs" class="tab-panel">
+        <div class="mac-card stack-md">
+          <div class="card-head" style="margin-bottom:0;">
+            <div class="card-head-left">
+              <h2 class="card-title-caps">INPUTS 1–4: PROC AMP, FREEZE &amp; CROSSPOINT</h2>
+              <button type="button" class="help-trigger" data-help="Kalibrasi warna individual tiap input fisik (HDMI 1–2, SDI 3–4): atur Black Level, Chroma Gain, dan White Clip, bekukan frame, pilih Frame Mode, atau tukar pemetaan Crosspoint.">?</button>
+            </div>
+            <div class="flex-row">
+              <button type="button" id="remapEnableBtn" class="hw-btn btn-xs" onclick="toggleSys('remap_enable','0x00040002')">Crosspoint Remap</button>
+              <button type="button" onclick="resetAllProcAmp()" class="hw-btn btn-xs">Reset All Inputs</button>
+            </div>
+          </div>
+          <div class="grid-4" id="procampGrid"></div>
+
+          <div class="mac-subcard stack-sm">
+            <div class="card-head" style="margin-bottom:0;">
+              <div class="card-head-left">
+                <strong style="font-size:13px;color:#fff;">Input &amp; Source Labels (Live OSD cmd=10 + Flash input_names.mem)</strong>
+                <button type="button" class="help-trigger" data-help="Membaca &amp; memperbarui label Input 1–4 langsung ke layar Multiviewer OSD (cmd=9/10) serta menyimpan seluruh 16 label ke flash SE-650 (input_names.mem via cmd=18).">?</button>
+              </div>
+              <div class="flex-row">
+                <button type="button" class="hw-btn btn-xs" onclick="loadInputNames()">Load from SE-650</button>
+                <button type="button" class="hw-btn btn-xs mode-blue-active" onclick="saveInputNames()">Save Labels</button>
+              </div>
+            </div>
+            <div id="inputNamesGrid" class="grid-4"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: KEYER / PIP / LOGO -->
+      <section id="tab-keyer" class="tab-panel">
+        <div class="grid-3">
+          <div class="mac-card stack-sm">
+            <div class="card-head" style="margin-bottom:0;">
+              <div class="card-head-left">
+                <h2 class="card-title-caps">Keyer 1 &amp; Chroma Key</h2>
+                <button type="button" class="help-trigger" data-help="Layer Keyer untuk overlay grafis atau green/blue screen. Linear = tepi tajam (CG/teks), Luma = tepi lembut, Chroma = hapus warna latar (CK).">?</button>
+              </div>
+            </div>
+            <div class="mac-subcard stack-sm">
+              <div class="grid-cols-2">
+                <button type="button" id="k1OnBtn" class="hw-btn h-10" onclick="toggleKey('0x00020013','k1_on')">Keyer Enable</button>
+                <button type="button" id="k1PvwBtn" class="hw-btn h-10" onclick="toggleKey('0x00020050','k1')">Keyer PVW</button>
+              </div>
+              <div class="grid-cols-3">
+                <button type="button" class="hw-btn btn-xs mode-blue-active" onclick="triggerChromaAuto(0)">Auto CK (0x14)</button>
+                <button type="button" id="k1MaskEnBtn" class="hw-btn btn-xs" onclick="toggleKey('0x00020030','k1_mask_en')">Mask Enable</button>
+                <button type="button" id="k1BgSupBtn" class="hw-btn btn-xs" onclick="toggleKey('0x0002002b','k1_ck_bg_sup')">BG Suppress</button>
+              </div>
+              <div class="field-row">
+                <span class="field-label">Mode <button type="button" class="help-trigger" data-help="Linear untuk grafis tajam, Luma untuk transparansi kecerahan, Chroma untuk green/blue screen.">?</button></span>
+                <select id="k1Mode" class="mac-select" onchange="setParam('0x00020019', this.value, false)">
+                  <option value="0">Linear</option>
+                  <option value="1">Luma</option>
+                  <option value="2">Chroma</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <span class="field-label">Key Source <button type="button" class="help-trigger" data-help="Sumber gambar utama (alpha/key) yang dipotong atau ditempel.">?</button></span>
+                <select id="k1Src" class="mac-select" onchange="setParam('0x00020014', this.value, false)"></select>
+              </div>
+              <div class="field-row">
+                <span class="field-label">Fill Source <button type="button" class="help-trigger" data-help="Sumber pengisi (dipakai jika mode Split terpisah antara Key dan Fill).">?</button></span>
+                <select id="k1Fill" class="mac-select" onchange="setParam('0x00020015', this.value, false)"></select>
+              </div>
+              <div id="k1Sliders" class="stack-sm"></div>
+            </div>
+          </div>
+
+          <div class="mac-card stack-sm">
+            <div class="card-head" style="margin-bottom:0;">
+              <div class="card-head-left">
+                <h2 class="card-title-caps">PiP (Picture-in-Picture)</h2>
+                <button type="button" class="help-trigger" data-help="Menampilkan jendela gambar kecil di atas video utama. Atur sumber, koordinat posisi X/Y, ukuran, skala, dan warna garis tepi (Border).">?</button>
+              </div>
+            </div>
+            <div class="mac-subcard stack-sm">
+              <div class="grid-cols-2">
+                <button type="button" id="pipOnBtn" class="hw-btn h-10" onclick="toggleKey('0x00020031','k2_on')">PiP Enable</button>
+                <button type="button" id="pipPvwBtn" class="hw-btn h-10" onclick="toggleKey('0x00020051','k2')">PiP PVW</button>
+              </div>
+              <div class="field-row">
+                <span class="field-label">PiP Source <button type="button" class="help-trigger" data-help="Pilih sumber video/still yang tampil di dalam kotak PiP.">?</button></span>
+                <select id="pipSrc" class="mac-select" onchange="setParam('0x00020089', this.value, false)"></select>
+              </div>
+              <div id="pipSliders" class="stack-sm"></div>
+            </div>
+          </div>
+
+          <div class="mac-card stack-sm">
+            <div class="card-head" style="margin-bottom:0;">
+              <div class="card-head-left">
+                <h2 class="card-title-caps">Logo Overlay</h2>
+                <button type="button" class="help-trigger" data-help="Menampilkan logo di layer teratas pada PGM dan PVW secara bersamaan. Umumnya memakai sumber Still 2 dengan mode Luma.">?</button>
+              </div>
+            </div>
+            <div class="mac-subcard stack-sm">
+              <div class="grid-cols-2">
+                <button type="button" id="logoOnBtn" class="hw-btn h-10" onclick="toggleKey('0x0002005b','k3')">Logo On/Off</button>
+                <button type="button" id="logoMaskEnBtn" class="hw-btn h-10" onclick="toggleLogoMask()">Logo Mask En</button>
+              </div>
+              <div class="field-row">
+                <span class="field-label">Key Mode <button type="button" class="help-trigger" data-help="Linear untuk logo tepi tajam, Luma untuk menghilangkan latar hitam/putih pada logo.">?</button></span>
+                <select id="logoMode" class="mac-select" onchange="setParam('0x0002005c', this.value, false)">
+                  <option value="0">Linear</option>
+                  <option value="1">Luma</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <span class="field-label">Logo Source <button type="button" class="help-trigger" data-help="Sumber gambar logo (biasanya Still 2 atau input HDMI komputer CG).">?</button></span>
+                <select id="logoSrc" class="mac-select" onchange="setParam('0x0002005d', this.value, false)"></select>
+              </div>
+              <div id="logoSliders" class="stack-sm"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: WIPE & MATTE -->
+      <section id="tab-wipe" class="tab-panel">
+        <div class="grid-2">
+          <div class="mac-card stack-sm">
+            <div class="card-head card-header-border" style="margin-bottom:4px;">
+              <div>
+                <div class="card-head-left">
+                  <h2 class="card-title-caps">Wipe Effects &amp; Border</h2>
+                  <button type="button" class="help-trigger" data-help="Pilih salah satu dari 32 pola transisi Wipe beserta ketajaman tepi (Soft), ketebalan garis batas (Width), titik pusat, dan warna border.">?</button>
+                </div>
+                <p class="card-sub-desc">Pilih pola cepat 1–6 atau seluruh 32 pola internal SE-650.</p>
+              </div>
+            </div>
+            <div class="grid-cols-3">
+              <button type="button" class="hw-btn h-10" data-wp-quick="1" onclick="setWipePattern(1)">01 • Horiz Wipe</button>
+              <button type="button" class="hw-btn h-10" data-wp-quick="2" onclick="setWipePattern(2)">02 • Vert Wipe</button>
+              <button type="button" class="hw-btn h-10" data-wp-quick="3" onclick="setWipePattern(3)">03 • Pattern 3</button>
+              <button type="button" class="hw-btn h-10" data-wp-quick="4" onclick="setWipePattern(4)">04 • Pattern 4</button>
+              <button type="button" class="hw-btn h-10" data-wp-quick="5" onclick="setWipePattern(5)">05 • Pattern 5</button>
+              <button type="button" class="hw-btn h-10" data-wp-quick="6" onclick="setWipePattern(6)">06 • Pattern 6</button>
+            </div>
+            <div class="mac-subcard stack-sm">
+              <div class="field-row">
+                <span class="field-label">Wipe Pattern (1–32) <button type="button" class="help-trigger" data-help="Pola transisi Wipe nomor 1 sampai 32.">?</button></span>
+                <select id="wipePatSel" class="mac-select" onchange="setWipePattern(Number(this.value))"></select>
+              </div>
+              <div class="field-row">
+                <span class="field-label">M/E Transition Rate (frames) <button type="button" class="help-trigger" data-help="Durasi transisi AUTO dalam satuan frame (mis. 50 frame ≈ 2 detik pada 50Hz).">?</button></span>
+                <input id="meRateWipe" type="number" min="1" max="300" class="mac-input" style="width:92px;" onchange="setParam('0x00070003', this.value, false)" />
+              </div>
+              <div class="flex-row">
+                <button type="button" id="wipeBorderEnBtn" class="hw-btn btn-xs" onclick="toggleWipeBorder()">Wipe Border Enable</button>
+              </div>
+              <div id="wipeSliders" class="stack-sm"></div>
+            </div>
+          </div>
+
+          <div class="mac-card stack-sm">
+            <div class="card-head card-header-border" style="margin-bottom:4px;">
+              <div>
+                <div class="card-head-left">
+                  <h2 class="card-title-caps">Background Matte Color</h2>
+                  <button type="button" class="help-trigger" data-help="Mengatur warna solid generator Matte internal (Hue/Sat/Luma) yang dipakai oleh tombol BKG atau sebagai sumber Fill.">?</button>
+                </div>
+                <p class="card-sub-desc">Preview warna langsung untuk generator internal BKG Matte.</p>
+              </div>
+            </div>
+            <div class="mac-subcard stack-sm">
+              <div id="matteSwatch" class="swatch"></div>
+              <div id="matteSliders" class="stack-sm"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: OUTPUTS & AUDIO -->
+      <section id="tab-outputs" class="tab-panel">
+        <div class="grid-2">
+          <div class="mac-card stack-sm">
+            <div class="card-head" style="margin-bottom:0;">
+              <div class="card-head-left">
+                <h2 class="card-title-caps">Outputs &amp; Multiviewer</h2>
+                <button type="button" class="help-trigger" data-help="Atur sinyal yang keluar ke port SDI 1 dan HDMI 1 (HDMI 2 terkunci ke MultiView). CLN = Clean tanpa Logo/DSK. PG+DSK = PGM dengan Logo.">?</button>
+              </div>
+            </div>
+            <div class="mac-subcard stack-sm">
+              <div class="field-row">
+                <span class="field-label">SDI 1 Output</span>
+                <select id="outSdi1" class="mac-select" onchange="setParam('0x00050010', this.value, false)"></select>
+              </div>
+              <div class="field-row">
+                <span class="field-label">HDMI 1 Output</span>
+                <select id="outHdmi1" class="mac-select" onchange="setParam('0x0005000f', this.value, false)"></select>
+              </div>
+              <div class="field-row">
+                <span class="field-label">HDMI Resolution <button type="button" class="help-trigger" data-help="Pilih output HDMI 1080i atau 1080p sesuai kompatibilitas monitor/recorder.">?</button></span>
+                <select id="outHdmiRes" class="mac-select" onchange="setParam('0x00050017', this.value, false)">
+                  <option value="0">1080i</option>
+                  <option value="1">1080p</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <span class="field-label">MultiView Layout (S05:4)</span>
+                <select id="outMvMode" class="mac-select" onchange="setParam('0x00050004', this.value, false)">
+                  <option value="0">Mode 0</option>
+                  <option value="1">Mode 1 (Standard)</option>
+                  <option value="2">Mode 2</option>
+                  <option value="3">Mode 3</option>
+                  <option value="4">Mode 4</option>
+                  <option value="5">Mode 5</option>
+                </select>
+              </div>
+              <div class="flex-row" style="padding-top:4px;">
+                <button type="button" id="mvAutoNumBtn" class="hw-btn h-10 flex-1" onclick="toggleOut('mv_autonum','0x0005000a')">MV AutoNum</button>
+                <button type="button" id="mvLabelInfBtn" class="hw-btn h-10 flex-1" onclick="toggleOut('mv_label_inf','0x0005000b')">MV Label Inf</button>
+                <button type="button" id="mvTrnsLabBtn" class="hw-btn h-10 flex-1" onclick="toggleOut('mv_trans_lab','0x00050009')">MV Trns Lab</button>
+                <button type="button" id="tallyModeBtn" class="hw-btn h-10" onclick="toggleOut('tally_mode','0x00050018')">Tally Mode</button>
+                <button type="button" class="help-trigger" data-help="AutoNum = tampilkan nomor jendela di Multiviewer. Label Inf = info status Live/Freeze/Still pada label. Trns Lab = background label dibuat transparan.">?</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mac-card stack-sm">
+            <div class="card-head" style="margin-bottom:0;">
+              <div class="card-head-left">
+                <h2 class="card-title-caps">Audio Setup</h2>
+                <button type="button" class="help-trigger" data-help="Mengatur audio embedded SDI/HDMI dan input RCA Analog belakang. Follow = audio mengikuti video yang sedang tayang di PGM.">?</button>
+              </div>
+            </div>
+            <div class="mac-subcard stack-sm">
+              <div class="field-row">
+                <span class="field-label">Audio Mode <button type="button" class="help-trigger" data-help="Analog = aktifkan input RCA L/R belakang; Digital = digital audio; Off = mute audio.">?</button></span>
+                <select id="audMode" class="mac-select" onchange="setParam('0x00060002', this.value, false)">
+                  <option value="0">Off</option>
+                  <option value="1">Digital</option>
+                  <option value="2">Analog (RCA)</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <span class="field-label">Analog Level <button type="button" class="help-trigger" data-help="Standar level audio: Auto mengikuti format video (50Hz → EBU, 59.94/60Hz → SMPTE).">?</button></span>
+                <select id="audLevel" class="mac-select" onchange="setParam('0x00060003', this.value, false)">
+                  <option value="0">Auto</option>
+                  <option value="1">SMPTE</option>
+                  <option value="2">EBU</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <span class="field-label">Audio Source <button type="button" class="help-trigger" data-help="External = audio RCA/AES eksternal; Follow = Audio-Follow-Video sesuai input PGM aktif; atau kunci ke Input 1–4.">?</button></span>
+                <select id="audSrc" class="mac-select" onchange="setParam('0x00060000', this.value, false)">
+                  <option value="0">External</option>
+                  <option value="1">Follow</option>
+                  <option value="2">Input 1</option>
+                  <option value="3">Input 2</option>
+                  <option value="4">Input 3</option>
+                  <option value="5">Input 4</option>
+                </select>
+              </div>
+              <div class="flex-row" style="padding-top:4px;">
+                <button type="button" id="audSdiBtn" class="hw-btn h-10 flex-1" onclick="toggleAud('sdi1_en','0x00060004')">SDI 1 Audio</button>
+                <button type="button" id="audSdi2Btn" class="hw-btn h-10 flex-1" onclick="toggleAud('sdi2_en','0x00060005')">SDI 2 Audio</button>
+                <button type="button" id="audHdmiBtn" class="hw-btn h-10 flex-1" onclick="toggleAud('hdmi_en','0x00060006')">HDMI Audio</button>
+                <button type="button" class="help-trigger" data-help="Nyalakan/matikan embedded audio pada port output SDI 1, SDI 2, dan HDMI.">?</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: STILLS & MEMORY -->
+      <section id="tab-stills" class="tab-panel">
+        <div class="grid-2">
+          <!-- Card 1: Still Store Gallery & Hardware Actions -->
+          <div class="mac-card stack-sm">
+            <div class="card-head" style="margin-bottom:0;">
+              <div class="card-head-left">
+                <h2 class="card-title-caps">Still Store Gallery &amp; Control</h2>
+                <button type="button" class="help-trigger" data-help="Daftar gambar Still (Section 0x0B) langsung dari flash memory SE-650 melalui Port 5002. Klik thumbnail untuk memilih slot, muat ke bus STILL, tangkap frame live (Grab), rename, atau ekspor .PIC/.PNG.">?</button>
+              </div>
+              <div class="flex-row">
+                <span id="stillsCountBadge" class="tally-pill">0 stills</span>
+                <button type="button" class="hw-btn btn-xs" onclick="refreshStillGallery(true)">Refresh Thumbnails</button>
+              </div>
+            </div>
+
+            <div id="stillGalleryGrid" class="still-grid"></div>
+
+            <div class="mac-subcard stack-sm">
+              <div class="flex-row">
+                <label class="field-label" style="font-size:12px;">Slot
+                  <input id="stillSlotInput" type="number" min="1" max="999" value="1" class="mac-input" style="width:78px;font-family:ui-monospace,monospace;" onchange="onStillSlotInputChange()" />
+                </label>
+                <input id="stillNameInput" type="text" maxlength="12" placeholder="Nama Still (max 12)" class="mac-input flex-1" style="min-width:130px;" />
+                <button type="button" class="hw-btn btn-xs" onclick="renameSelectedStill()">Rename</button>
+                <button type="button" class="help-trigger" data-help="Mengubah label nama UTF-16LE (maksimal 12 karakter) langsung pada penyimpanan SE-650 (Command 0x0C).">?</button>
+              </div>
+              <div class="field-row">
+                <span class="field-label">Grab / Save Buffer Source (S10:1)
+                  <button type="button" class="help-trigger" data-help="Pilih sumber video/buffer yang akan ditangkap saat menekan tombol Grab Live Frame atau Save Still (Input 1–4, Program/Still/Matte).">?</button>
+                </span>
+                <select id="stillBufSrc" class="mac-select" onchange="setParam('0x000a0001', this.value, false)"></select>
+              </div>
+              <div class="grid-cols-4">
+                <button type="button" class="hw-btn h-10 mode-blue-active" onclick="doStillAction('load')">Load to Still</button>
+                <button type="button" class="hw-btn h-10 green-active" onclick="doStillAction('grab')">Grab Live</button>
+                <button type="button" class="hw-btn h-10" onclick="doStillAction('save')">Save Still</button>
+                <button type="button" class="hw-btn h-10 amber-active" onclick="analyzeStillSlot()">10-Bit Analysis</button>
+              </div>
+              <div class="grid-cols-3">
+                <button type="button" class="hw-btn btn-xs" onclick="exportSelectedStill('png')">Export PNG</button>
+                <button type="button" class="hw-btn btn-xs" onclick="exportSelectedStill('pic')">Export .PIC</button>
+                <button type="button" class="hw-btn btn-xs trans-bg-active" onclick="doStillAction('delete')">Delete Still</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Import Image to SE-650 Still Slot -->
+          <div class="mac-card stack-sm">
+            <div class="card-head card-header-border" style="margin-bottom:4px;">
+              <div>
+                <div class="card-head-left">
+                  <h2 class="card-title-caps">Import Gambar ke SE-650 (Port 5002)</h2>
+                  <button type="button" class="help-trigger" data-help="Mengonversi gambar PNG/JPG/BMP/WEBP ke format native 10-bit Rec.709 UYVY (.pic) dan thumbnail 96x54 (.mini) lalu mengirimkannya ke memori SE-650 (Command 0x02/0x06/0x04 + 0x03). Bisa juga langsung unggah file .pic mentah.">?</button>
+                </div>
+                <p class="card-sub-desc">Encode Rec.709 10-bit field-interlaced (.pic) + thumbnail (.mini) langsung dari browser.</p>
+              </div>
+            </div>
+            <div class="mac-subcard stack-sm">
+              <div class="field-row">
+                <span class="field-label">File Gambar / .PIC</span>
+                <input id="stillImportFile" type="file" accept=".png,.jpg,.jpeg,.bmp,.webp,.gif,.pic" class="mac-input flex-1" style="max-width:260px;" />
+              </div>
+              <div class="field-row">
+                <span class="field-label">Target Slot (1–999)</span>
+                <input id="stillImportSlot" type="number" min="1" max="999" value="1" class="mac-input" style="width:92px;font-family:ui-monospace,monospace;" />
+              </div>
+              <div class="field-row">
+                <span class="field-label">Resize Mode</span>
+                <select id="stillImportResize" class="mac-select">
+                  <option value="fit">Fit (Letterbox / Pad Hitam)</option>
+                  <option value="cover">Cover (Center Crop Penuh)</option>
+                  <option value="stretch">Stretch (Paksa Penuh)</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <span class="field-label">Video Standard Target</span>
+                <select id="stillImportStd" class="mac-select">
+                  <option value="0">1080i / 1080p (1920x1080)</option>
+                  <option value="2">720p (1280x720)</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <span class="field-label">Nama Opsional (max 12)</span>
+                <input id="stillImportName" type="text" maxlength="12" placeholder="Opsional" class="mac-input" style="width:160px;" />
+              </div>
+              <div class="flex-row" style="padding-top:4px;">
+                <button type="button" id="stillImportBtn" class="hw-btn h-10 mode-blue-active flex-1" onclick="uploadStillFile()">Upload to SE-650</button>
+              </div>
+              <div id="stillImportStatus" style="font-size:11.5px;color:#A1A1AA;font-family:ui-monospace,monospace;">Siap mengunggah ke Command Port.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Card 3: Pure 10-Bit Calibration & Signal Analyzer -->
+          <div class="mac-card stack-sm">
+            <div class="card-head" style="margin-bottom:0;">
+              <div class="card-head-left">
+                <h2 class="card-title-caps">Pure 10-Bit Calibration Analyzer</h2>
+                <button type="button" class="help-trigger" data-help="Analisis bit Y/Cb/Cr 10-bit murni (0..1023) langsung dari buffer .pic switcher tanpa konversi 8-bit/capture card. Legal Rec.709: Luma Y = 64 (0 IRE) s/d 940 (100 IRE); Chroma Cb/Cr netral = 512.">?</button>
+              </div>
+              <span id="analyzeTitleBadge" class="tally-pill">Belum dianalisis</span>
+            </div>
+            <div class="kv-grid" id="analyzeStatsGrid">
+              <div class="kv"><div class="k">Luma Y (10-bit / IRE)</div><div class="v">--</div></div>
+              <div class="kv"><div class="k">Legal Range Check</div><div class="v">--</div></div>
+              <div class="kv"><div class="k">Chroma Cb / Cr Neutral (512)</div><div class="v">--</div></div>
+              <div class="kv"><div class="k">Format &amp; Ukuran .PIC</div><div class="v">--</div></div>
+            </div>
+            <canvas id="stillHistCanvas" width="600" height="180" class="hist-canvas"></canvas>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:#A1A1AA;font-family:ui-monospace,monospace;">
+              <span>Putih=Y Luma • Biru=Cb • Merah=Cr</span>
+              <span>Garis Putus: 64 (0 IRE) | 512 (Netral) | 940 (100 IRE)</span>
+            </div>
+          </div>
+
+          <!-- Card 4: User Memory Manager & .mem Backup/Restore -->
+          <div class="mac-card stack-sm">
+            <div class="card-head" style="margin-bottom:0;">
+              <div class="card-head-left">
+                <h2 class="card-title-caps">User Memory &amp; .mem Backup / Restore</h2>
+                <button type="button" class="help-trigger" data-help="Kelola preset User Memory (Section 0x08/0x09) dan ekspor/impor file konfigurasi mentah dvXXX.mem langsung melalui Command Port (cmd 13 &amp; 14).">?</button>
+              </div>
+              <button type="button" class="hw-btn btn-xs green-active" onclick="doUserMemAction('save_system')">Save System Mem</button>
+            </div>
+            <div class="mac-subcard stack-sm">
+              <div style="font-size:11.5px;color:#A1A1AA;">Slot Tersimpan di SE-650 (klik untuk pilih):</div>
+              <div id="umPresentStrip" class="mem-strip">
+                <span style="font-size:11.5px;color:#71717A;">Memuat bitmask Section 0x09...</span>
+              </div>
+              <div class="flex-row" style="padding-top:4px;">
+                <label class="field-label" style="font-size:12px;">Target Slot (1–99)
+                  <input id="umMgrSlot" type="number" min="1" max="99" value="1" class="mac-input" style="width:76px;font-family:ui-monospace,monospace;" />
+                </label>
+                <button type="button" class="hw-btn h-10 mode-blue-active flex-1" onclick="doUserMemAction('load')">Recall (Load)</button>
+                <button type="button" class="hw-btn h-10 amber-active flex-1" onclick="doUserMemAction('store')">Store (Save)</button>
+                <button type="button" class="hw-btn h-10 trans-bg-active" onclick="doUserMemAction('delete')">Delete</button>
+              </div>
+            </div>
+            <div class="mac-subcard stack-sm">
+              <div class="flex-row">
+                <button type="button" class="hw-btn btn-xs" onclick="exportUserMem()">Export dvXXX.mem</button>
+                <button type="button" class="hw-btn btn-xs amber-active" onclick="inspectUserMem()">Inspect .mem</button>
+                <input id="umImportFile" type="file" accept=".mem" class="mac-input flex-1" style="min-width:160px;" />
+                <button type="button" class="hw-btn btn-xs mode-blue-active" onclick="importUserMem()">Import .mem</button>
+              </div>
+              <div id="umInspectBox" style="font-size:11.5px;color:#A1A1AA;font-family:ui-monospace,monospace;"></div>
+            </div>
+            <div class="mac-subcard stack-sm">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span style="font-size:11.5px;color:#A1A1AA;">Clips / Stinger Slots (Section 0x0E)</span>
+                <span id="clipPreviewLabel" style="font-size:11.5px;color:#E4E4E7;font-family:ui-monospace,monospace;">-</span>
+              </div>
+              <div id="clipsPresentStrip" class="mem-strip"></div>
+              <img id="clipThumbPreview" alt="" style="display:none;width:144px;height:81px;border-radius:6px;border:1px solid #3F3F46;object-fit:cover;" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 7: SYSTEM & RAW -->
+      <section id="tab-system" class="tab-panel">
+        <div class="mac-card stack-sm">
+          <div class="card-head" style="margin-bottom:0;">
+            <div class="card-head-left">
+              <h2 class="card-title-caps">System Info &amp; Activity Log</h2>
+              <button type="button" class="help-trigger" data-help="Informasi hardware &amp; jaringan SE-650. Auto Save menyimpan konfigurasi terakhir otomatis sebelum mati (termasuk saat Load Still).">?</button>
+            </div>
+            <div class="flex-row">
+              <select id="adapterSelect" class="mac-select" style="max-width:250px;" title="Pilih Network Adapter untuk Scan UDP 5002">
+                <option value="all">All Adapters (Broadcast All)</option>
+              </select>
+              <button type="button" class="hw-btn btn-xs" onclick="loadAdapters(true)" title="Refresh daftar Network Adapter">&#8635;</button>
+              <button type="button" class="hw-btn btn-xs mode-blue-active" onclick="scanLanSwitchers()">Scan LAN (UDP 5002)</button>
+              <button type="button" id="autoSaveBtn" class="hw-btn btn-xs" onclick="toggleSys('auto_save','0x00010012')">Auto Save</button>
+              <button type="button" class="help-trigger" data-help="Pilih Network Adapter agar Scan UDP 5002 hanya mencari di LAN tersebut. Auto Save menyimpan konfigurasi terakhir otomatis sebelum mati.">?</button>
+            </div>
+          </div>
+          <div class="kv-grid" id="sysInfoGrid"></div>
+          <div id="discoverResultBox" style="font-size:11.5px;color:#A1A1AA;font-family:ui-monospace,monospace;"></div>
+          <div id="raw-console-log" class="console-log">
+            <div>[BOOT] Menunggu stream SSE /api/events dari SE-650...</div>
+          </div>
+        </div>
+
+        <div class="mac-card stack-sm">
+          <div class="card-head" style="margin-bottom:0;">
+            <div class="card-head-left">
+              <h2 class="card-title-caps">Raw DVIP Command &amp; Live 612 Control Inspector</h2>
+              <button type="button" class="help-trigger" data-help="Kirim nilai langsung ke Control ID DVIP (hex) sebagai uint32 atau float32, dan cari/pantau seluruh 612 register kontrol internal SE-650.">?</button>
+            </div>
+          </div>
+          <div class="flex-row">
+            <input id="rawCid" type="text" class="mac-input" placeholder="0x00020057" value="0x00020057" style="width:125px;font-family:ui-monospace,monospace;" />
+            <input id="rawVal" type="text" class="mac-input" placeholder="Value" value="1" style="width:95px;font-family:ui-monospace,monospace;" />
+            <label style="font-size:12px;display:inline-flex;align-items:center;gap:6px;color:#D4D4D8;cursor:pointer;">
+              <input id="rawFloat" type="checkbox" /> Float32
+            </label>
+            <button type="button" class="hw-btn btn-xs" onclick="sendRaw()">Send</button>
+            <input id="ctrlFilter" type="text" class="mac-input flex-1" placeholder="Filter (mis. S05, 0x0002, 100.0)" oninput="renderControlsTable()" style="min-width:180px;" />
+            <button type="button" class="hw-btn btn-xs" onclick="loadControls()">Refresh 612 Controls</button>
+          </div>
+          <div class="scroll-box">
+            <table>
+              <thead>
+                <tr><th>Sec</th><th>Ctrl</th><th>Full CID</th><th>Uint32</th><th>Hex</th><th>Float32</th></tr>
+              </thead>
+              <tbody id="ctrlTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 8: ABOUT -->
+      <section id="tab-about" class="tab-panel">
+        <div class="mac-card stack-md">
+          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+            <div class="about-logo-card">
+              <img src="/static/logo-mix.png" alt="se650remote Unofficial Remote Control" />
+            </div>
+            <div style="flex:1;min-width:220px;">
+              <h2 style="margin:0;font-size:18px;font-weight:700;color:#fff;">se650remote &mdash; Datavideo SE-650 Web Remote</h2>
+              <div style="font-size:12.5px;color:#A1A1AA;margin-top:4px;">Broadcast Control Surface over DVIP LAN &bull; Real-Time Switcher, ProcAmp, Stills &amp; User Memory</div>
+              <div id="about-hw-info" style="font-size:11.5px;color:#60A5FA;margin-top:6px;font-family:ui-monospace,monospace;">Connecting to SE-650...</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-cols-2">
+          <div class="mac-card stack-sm">
+            <h2 class="card-title-caps">Credits &amp; Repository</h2>
+            <div class="kv-grid" style="grid-template-columns:1fr;">
+              <div class="kv">
+                <div class="k">Copyright</div>
+                <div class="v" style="font-size:13px;">
+                  <strong>Emji Jaya</strong> &mdash;
+                  <a href="https://github.com/EmjiJaya/SE650-Remote" target="_blank" rel="noopener noreferrer" style="color:#60A5FA;text-decoration:none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">https://github.com/EmjiJaya/SE650-Remote</a>
+                </div>
+              </div>
+              <div class="kv">
+                <div class="k">Developed By</div>
+                <div class="v" style="font-size:13px;">
+                  <strong>thonilux</strong> &mdash;
+                  <a href="https://github.com/thonilux/" target="_blank" rel="noopener noreferrer" style="color:#60A5FA;text-decoration:none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">https://github.com/thonilux/</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mac-card stack-sm">
+            <h2 class="card-title-caps">Keyboard Shortcuts</h2>
+            <div class="mac-subcard stack-sm" style="font-size:12px;color:#D4D4D8;line-height:1.8;">
+              <div><kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> <kbd>T</kbd> &rarr; Preview (In 1 &ndash; Still 1)</div>
+              <div><kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd> &rarr; Program Cut (In 1 &ndash; Still 1)</div>
+              <div><kbd>Z</kbd> <kbd>X</kbd> <kbd>C</kbd> <kbd>V</kbd> <kbd>B</kbd> &rarr; Program Fade / MIX (In 1 &ndash; Still 1)</div>
+              <div><kbd>Space</kbd> AUTO &nbsp;&bull;&nbsp; <kbd>Enter</kbd> CUT &nbsp;&bull;&nbsp; <kbd>1&ndash;6</kbd> PVW / <kbd>Shift+1&ndash;6</kbd> PGM</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Bottom macOS Status & Keyboard Shortcut Bar -->
+    <footer class="mac-footer">
+      <div class="footer-stats">
+        <span>PGM: <strong id="footer-pgm" style="color:#F87171;">--</strong></span>
+        <span>PVW: <strong id="footer-pvw" style="color:#4ADE80;">--</strong></span>
+        <span>Mode: <strong id="footer-mode" style="color:#60A5FA;">--</strong></span>
+      </div>
+      <div class="footer-keys">
+        <span><kbd>Q–T</kbd> PVW</span>
+        <span><kbd>A–G</kbd> PGM</span>
+        <span><kbd>Z–B</kbd> FADE</span>
+        <span><kbd>Space</kbd> AUTO</span>
+        <span><kbd>Enter</kbd> CUT</span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const BUS_NAMES = ['BKG', 'In 1', 'In 2', 'In 3', 'In 4', 'STILL'];
+    const TRANS_NAMES = ['MIX', 'WIPE', 'CLIP'];
+    const PORT_LABELS = ['HDMI 1', 'HDMI 2', 'SDI 3', 'SDI 4'];
+    const SRC_OPTIONS = [
+      [0, 'Black'], [1, 'Input 1'], [2, 'Input 2'], [3, 'Input 3'], [4, 'Input 4'],
+      [5, 'Still 1'], [6, 'Still 2'], [7, 'Matte'], [8, 'Bars']
+    ];
+    const OUT_OPTIONS = [
+      [1, 'Input 1'], [2, 'Input 2'], [3, 'Input 3'], [4, 'Input 4'],
+      [5, 'Still 1'], [6, 'Still 2'],
+      [19, 'CLN PVW'], [20, 'CLN PGM'], [21, 'PGM'], [22, 'PVW'],
+      [23, 'PG+DSK'], [24, 'PV+DSK'], [25, 'MultiView']
+    ];
+
+    let latestState = null;
+    let allControls = [];
+    let umSlot = 1;
+    let toastTimer = null;
+    let lastLoggedConnected = null;
+    let stillThumbVer = Date.now();
+    let lastRenderedStillKey = '';
+    let selectedStillSlot = 1;
+    const dragging = new Set();
+
+    let loadedInputNames = null;
+    const STD_HD_NAMES = ['1080i60', '1080i59.94', '1080i50', '720p60', '720p59.94', '720p50'];
+
+    function busLabel(idx) {
+      if (loadedInputNames && idx >= 1 && idx <= 4 && loadedInputNames[idx - 1]) {
+        return loadedInputNames[idx - 1];
+      }
+      if (loadedInputNames && idx === 5 && loadedInputNames[4]) {
+        return loadedInputNames[4];
+      }
+      return BUS_NAMES[idx] ?? `In ${idx}`;
+    }
+
+    function toggleFullScreen() {
+      document.getElementById('app-window').classList.toggle('is-fullscreen');
+    }
+
+    function toggleCompactMode() {
+      document.getElementById('window-body').classList.toggle('hidden');
+    }
+
+    function isDesktopApp() {
+      return Boolean(window.ipc && typeof window.ipc.postMessage === 'function');
+    }
+
+    function handleWindowClose() {
+      if (isDesktopApp()) window.ipc.postMessage('close');
+      else showToast('Window Action', 'Jendela dikunci saat switcher ON-AIR');
+    }
+
+    function handleWindowMinimize() {
+      if (isDesktopApp()) window.ipc.postMessage('minimize');
+      else toggleCompactMode();
+    }
+
+    function handleWindowMaximize() {
+      if (isDesktopApp()) window.ipc.postMessage('maximize');
+      else toggleFullScreen();
+    }
+
+    function handleTitlebarDrag(e) {
+      if (e.button !== 0 || (e.target && e.target.closest('button'))) return;
+      if (isDesktopApp()) window.ipc.postMessage('drag');
+    }
+
+    function handleTitlebarDblClick(e) {
+      if (e.target && e.target.closest('button')) return;
+      handleWindowMaximize();
+    }
+
+    function syncDesktopMaximized() {
+      if (!document.body.classList.contains('is-desktop')) return;
+      const isMax = window.innerWidth >= screen.availWidth - 4 && window.innerHeight >= screen.availHeight - 4;
+      document.body.classList.toggle('is-maximized', isMax);
+    }
+    window.addEventListener('resize', syncDesktopMaximized);
+    syncDesktopMaximized();
+
+    function switchTab(tabId, focusInputId = null) {
+      document.querySelectorAll('.seg-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        panel.classList.toggle('active', panel.id === `tab-${tabId}`);
+      });
+
+      if (tabId === 'inputs' && !loadedInputNames) {
+        loadInputNames(true);
+      }
+      if (tabId === 'system') {
+        loadAdapters(true);
+        if (allControls.length === 0) loadControls();
+      }
+      if (tabId === 'stills' && latestState) {
+        renderStillGallery(latestState, false);
+        loadSelectedStillName();
+      }
+
+      if (tabId === 'inputs' && focusInputId) {
+        requestAnimationFrame(() => {
+          const card = document.getElementById(`input-card-${focusInputId}`);
+          if (card) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            card.classList.remove('card-highlight-pulse');
+            void card.offsetWidth;
+            card.classList.add('card-highlight-pulse');
+          }
+        });
+      }
+    }
+
+    function showToast(title, desc) {
+      const toast = document.getElementById('mac-toast');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-desc').textContent = desc;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    function logCommand(lineText) {
+      const el = document.getElementById('raw-console-log');
+      if (!el) return;
+      const now = new Date().toTimeString().split(' ')[0];
+      const div = document.createElement('div');
+      div.textContent = `[${now}] ${lineText}`;
+      el.appendChild(div);
+      while (el.children.length > 100) {
+        el.removeChild(el.firstChild);
+      }
+      el.scrollTop = el.scrollHeight;
+    }
+
+    function setSliderProgress(el) {
+      if (!el) return;
+      const min = parseFloat(el.min || '0');
+      const max = parseFloat(el.max || '100');
+      const val = parseFloat(el.value || '0');
+      const span = max - min;
+      const pct = span > 0 ? Math.max(0, Math.min(100, ((val - min) / span) * 100)) : 0;
+      el.style.setProperty('--progress', `${pct.toFixed(2)}%`);
+    }
+
+    async function postJson(url, body, logDesc = null) {
+      try {
+        if (logDesc) logCommand(`TX >> ${logDesc}`);
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({ error: res.statusText }));
+          showToast('DVIP Error', err.error || `HTTP ${res.status}`);
+          logCommand(`ERR << ${url}: ${err.error || res.status}`);
+        }
+      } catch (e) {
+        showToast('Koneksi Gagal', e.message || String(e));
+        logCommand(`ERR << ${url}: ${e.message || e}`);
+      }
+    }
+
+    function setParam(cid, value, isFloat) {
+      postJson('/api/set', { items: [{ cid, value, is_float: !!isFloat }] }, `SET ${cid}=${value}`);
+    }
+
+    function throttle(fn, ms) {
+      let timer = null, lastArgs = null;
+      return (...args) => {
+        lastArgs = args;
+        if (!timer) {
+          timer = setTimeout(() => { timer = null; fn(...lastArgs); }, ms);
+        }
+      };
+    }
+
+    const sendTbar = throttle((v) => postJson('/api/tbar', { value: v }, `TBAR=${v.toFixed(1)}`), 45);
+    const sendProcamp = throttle((inp, field, val) => postJson('/api/procamp', { input: inp, [field]: val }, `PROCAMP IN${inp} ${field}=${val}`), 60);
+    const sendParamThrottled = throttle((cid, val, isFloat) => setParam(cid, val, isFloat), 60);
+
+    function selectBus(bus, inp) {
+      const endpoint = bus === 'pgm' ? '/api/pgm' : '/api/pvw';
+      postJson(endpoint, { input: inp }, `${bus.toUpperCase()}=${BUS_NAMES[inp]}`);
+    }
+
+    function autoMixBus(inp) {
+      if (latestState && Number(latestState.pgm) === inp) return;
+      postJson('/api/mix-auto', { input: inp }, `AUTO MIX -> ${busLabel(inp)}`);
+    }
+
+    function setWipePattern(pat) {
+      postJson('/api/wipe-pattern', { pattern: pat }, `WIPE_PATTERN=${pat}`);
+    }
+
+    function setTransMode(mode) {
+      postJson('/api/trans-type', { mode }, `TRANS_MODE=${TRANS_NAMES[mode] || mode}`);
+    }
+
+    function executeCut() {
+      postJson('/api/action', { action: 'cut' }, 'EXEC CUT');
+    }
+
+    function executeAuto() {
+      postJson('/api/action', { action: 'auto' }, 'EXEC AUTO');
+    }
+
+    function adjustMeRate(delta) {
+      const cur = latestState ? Number(latestState.rates.me || 29) : 29;
+      const next = Math.min(300, Math.max(1, cur + delta));
+      document.getElementById('meRate').textContent = next;
+      document.getElementById('meRateVal').textContent = next;
+      setParam('0x00070003', next, false);
+    }
+
+    function adjustUmSlot(delta) {
+      umSlot = Math.min(99, Math.max(1, umSlot + delta));
+      document.getElementById('umSlotVal').textContent = umSlot;
+    }
+
+    function recallUserSlot(slot) {
+      umSlot = slot;
+      document.getElementById('umSlotVal').textContent = umSlot;
+      postJson('/api/user-mem', { slot }, `USER_MEM RECALL=${slot}`);
+      showToast('User Memory', `Recall preset USER ${slot}`);
+    }
+
+    function recallSelectedUmSlot() {
+      postJson('/api/user-mem', { slot: umSlot }, `USER_MEM RECALL=${umSlot}`);
+      showToast('User Memory', `Recall slot #${umSlot}`);
+    }
+
+    function resetProcAmp(inp) {
+      postJson('/api/procamp', { input: inp, black: 0.0, chroma: 1.0, white: 100.0 }, `PROCAMP IN${inp} RESET UNITY`);
+      showToast(`Input ${inp} Reset`, 'Black 0.00 • Chroma 1.00 • White 100.00');
+    }
+
+    function resetAllProcAmp() {
+      const items = [];
+      for (let i = 0; i < 4; i++) {
+        const base = 0x00030000 | (i << 4);
+        items.push({ cid: `0x${(base + 0).toString(16).padStart(8, '0')}`, value: 0.0, is_float: true });
+        items.push({ cid: `0x${(base + 1).toString(16).padStart(8, '0')}`, value: 1.0, is_float: true });
+        items.push({ cid: `0x${(base + 2).toString(16).padStart(8, '0')}`, value: 100.0, is_float: true });
+      }
+      postJson('/api/set', { items }, 'PROCAMP ALL RESET UNITY');
+      showToast('All Inputs Reset', 'Input 1–4 dikembalikan ke setelan unity');
+    }
+
+    function toggleKey(cid, keyName) {
+      if (!latestState) return;
+      const next = latestState.keys[keyName] ? 0 : 1;
+      postJson('/api/toggle', { cid, value: next }, `KEY ${keyName}=${next}`);
+    }
+
+    function toggleField(cid, fieldName) {
+      if (!latestState) return;
+      const next = latestState[fieldName] ? 0 : 1;
+      postJson('/api/toggle', { cid, value: next }, `${fieldName.toUpperCase()}=${next}`);
+    }
+
+    function toggleOut(fieldName, cid) {
+      if (!latestState) return;
+      const next = latestState.outputs[fieldName] ? 0 : 1;
+      postJson('/api/toggle', { cid, value: next }, `OUT ${fieldName}=${next}`);
+    }
+
+    function toggleAud(fieldName, cid) {
+      if (!latestState) return;
+      const next = latestState.audio[fieldName] ? 0 : 1;
+      postJson('/api/toggle', { cid, value: next }, `AUDIO ${fieldName}=${next}`);
+    }
+
+    function toggleSys(fieldName, cid) {
+      if (!latestState) return;
+      const next = latestState.system[fieldName] ? 0 : 1;
+      postJson('/api/toggle', { cid, value: next }, `SYS ${fieldName}=${next}`);
+    }
+
+    function toggleLogoMask() {
+      if (!latestState) return;
+      const next = latestState.logo.mask_en ? 0 : 1;
+      postJson('/api/toggle', { cid: '0x0002006c', value: next }, `LOGO MASK_EN=${next}`);
+    }
+
+    function toggleWipeBorder() {
+      if (!latestState) return;
+      const next = latestState.wipe.border_en ? 0 : 1;
+      postJson('/api/toggle', { cid: '0x00020009', value: next }, `WIPE BORDER_EN=${next}`);
+    }
+
+    async function triggerChromaAuto(keyerIdx = 0) {
+      await postJson('/api/chroma-auto', { keyer: keyerIdx }, `CHROMA_AUTO keyer=${keyerIdx}`);
+      showToast('Chroma Auto (0x14)', `Sampling otomatis dikirim untuk Keyer ${keyerIdx + 1}`);
+    }
+
+    async function loadInputNames(silent = false) {
+      try {
+        const r = await fetch('/api/input-names');
+        const data = await r.json();
+        if (!r.ok) throw new Error(data.error || r.statusText);
+        loadedInputNames = data.names || [];
+        renderInputNamesEditor();
+        applyInputNamesToUI();
+        if (latestState) renderBusLcdStrip(latestState);
+        if (!silent) showToast('Input Names Loaded', `${loadedInputNames.length} label terbaca dari SE-650`);
+      } catch (e) {
+        if (!silent) showToast('Load Input Names Gagal', e.message || String(e));
+      }
+    }
+
+    function applyInputNamesToUI() {
+      if (!loadedInputNames) return;
+      for (let idx = 1; idx <= 5; idx++) {
+        const lbl = busLabel(idx);
+        const pgmBtn = document.querySelector(`#pgm-bus-buttons [data-pgm="${idx}"]`);
+        const pvwBtn = document.querySelector(`#pvw-bus-buttons [data-pvw="${idx}"]`);
+        const mixBtn = document.querySelector(`#mix-bus-buttons [data-mix="${idx}"]`);
+        if (pgmBtn) pgmBtn.textContent = lbl;
+        if (pvwBtn) pvwBtn.textContent = lbl;
+        if (mixBtn) mixBtn.textContent = lbl;
+      }
+      for (let i = 1; i <= 4; i++) {
+        const titleEl = document.querySelector(`#input-card-${i} strong`);
+        if (titleEl) titleEl.textContent = busLabel(i);
+      }
+      if (latestState) {
+        document.getElementById('footer-pgm').textContent = busLabel(latestState.pgm);
+        document.getElementById('footer-pvw').textContent = busLabel(latestState.pvw);
+      }
+    }
+
+    function renderInputNamesEditor() {
+      const box = document.getElementById('inputNamesGrid');
+      if (!box || !loadedInputNames) return;
+      const slots = [
+        [0, 'Input 1 (HDMI 1)'], [1, 'Input 2 (HDMI 2)'], [2, 'Input 3 (SDI 3)'], [3, 'Input 4 (SDI 4)'],
+        [4, 'Still 1'], [5, 'Still 2'], [6, 'SDI Out'], [7, 'HDMI Out'],
+      ];
+      box.innerHTML = slots.map(([idx, lbl]) => `
+        <label class="mac-subcard" style="display:flex;flex-direction:column;gap:4px;padding:8px 10px;">
+          <span style="font-size:11px;color:#A1A1AA;">${lbl}</span>
+          <input type="text" maxlength="${idx < 4 ? 12 : 9}" data-iname-idx="${idx}" value="${String(loadedInputNames[idx] || '').replace(/"/g, '&quot;')}" class="mac-input" />
+        </label>`).join('');
+    }
+
+    async function saveInputNames() {
+      const base = loadedInputNames ? [...loadedInputNames] : Array.from({ length: 16 }, (_, i) => `Input ${i + 1}`);
+      document.querySelectorAll('[data-iname-idx]').forEach((inp) => {
+        const idx = Number(inp.dataset.inameIdx);
+        const maxLen = idx < 4 ? 12 : 9;
+        base[idx] = (inp.value || '').slice(0, maxLen);
+      });
+      await postJson('/api/input-names', { idx: 0, names: base }, 'UPDATE LIVE OSD (cmd=10) & FLASH INPUT_NAMES (cmd=18)');
+      loadedInputNames = base;
+      applyInputNamesToUI();
+      if (latestState) render(latestState);
+      showToast('Live OSD & Flash Updated', 'Nama Input diperbarui di Multiviewer & Web UI');
+    }
+
+    function sendRaw() {
+      const cid = document.getElementById('rawCid').value.trim();
+      const val = document.getElementById('rawVal').value.trim();
+      const isFloat = document.getElementById('rawFloat').checked;
+      postJson('/api/raw', { cid, value: val, is_float: isFloat }, `RAW ${cid}=${val} (float=${isFloat})`);
+      showToast('Raw DVIP Sent', `${cid} = ${val}`);
+    }
+
+    function fillSelect(id, opts) {
+      const sel = document.getElementById(id);
+      if (!sel) return;
+      sel.innerHTML = opts.map(([v, label]) => `<option value="${v}">${label}</option>`).join('');
+    }
+
+    function helpIcon(text) {
+      const esc = String(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+      return `<button type="button" class="help-trigger" data-help="${esc}">?</button>`;
+    }
+
+    function buildSliderList(containerId, specs) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      box.innerHTML = specs.map((sp) => `
+        <div class="slider-block">
+          <div class="slider-head">
+            <span class="slider-name">${sp.label}${sp.tip ? helpIcon(sp.tip) : ''}</span>
+            <span id="lbl_${sp.id}" class="slider-val">${Number(sp.def).toFixed(sp.dec ?? 1)}</span>
+          </div>
+          <input id="sl_${sp.id}" type="range" class="mac-tbar" min="${sp.min}" max="${sp.max}" step="${sp.step}" value="${sp.def}" />
+        </div>`).join('');
+      for (const sp of specs) {
+        const el = document.getElementById(`sl_${sp.id}`);
+        setSliderProgress(el);
+        el.addEventListener('pointerdown', () => dragging.add(sp.id));
+        el.addEventListener('input', (e) => {
+          const v = parseFloat(e.target.value);
+          setSliderProgress(e.target);
+          document.getElementById(`lbl_${sp.id}`).textContent = v.toFixed(sp.dec ?? 1);
+          sendParamThrottled(sp.cid, v, true);
+        });
+      }
+    }
+
+    function updateSlider(id, val, dec = 1) {
+      if (dragging.has(id) || val === undefined || val === null) return;
+      const el = document.getElementById(`sl_${id}`);
+      const lbl = document.getElementById(`lbl_${id}`);
+      if (el) {
+        el.value = val;
+        setSliderProgress(el);
+      }
+      if (lbl) lbl.textContent = Number(val).toFixed(dec);
+    }
+
+    function renderBusLcdStrip(s) {
+      const strip = document.getElementById('bus-lcd-strip');
+      if (!strip) return;
+      const html = [];
+      for (let idx = 0; idx < 6; idx++) {
+        const isPgm = s.pgm === idx;
+        const isPvw = s.pvw === idx;
+        const tallyCls = isPgm ? 'tally-pgm' : (isPvw ? 'tally-pvw' : '');
+        if (idx === 0 || idx === 5) {
+          html.push(`
+            <div class="x32-lcd-bezel ${tallyCls}" onclick="selectBus('pvw', ${idx})" title="Klik untuk arahkan ${BUS_NAMES[idx]} ke PVW">
+              <div class="x32-lcd-screen">
+                <div class="x32-lcd-body tabular-nums">
+                  <div class="oled-row"><span class="oled-label">B</span><span class="oled-val opacity-55">--.--</span></div>
+                  <div class="oled-row"><span class="oled-label">C</span><span class="oled-val opacity-55">--.--</span></div>
+                  <div class="oled-row"><span class="oled-label">W</span><span class="oled-val opacity-55">--.-</span></div>
+                </div>
+              </div>
+            </div>`);
+        } else {
+          const p = (s.procamp && s.procamp[idx - 1]) || { black: 0, chroma: 1, white: 100 };
+          html.push(`
+            <div class="x32-lcd-bezel ${tallyCls}" onclick="switchTab('inputs', ${idx})" ondblclick="event.stopPropagation(); resetProcAmp(${idx})" title="Klik untuk edit Proc Amp Input ${idx} • Klik ganda untuk Reset">
+              <div class="x32-lcd-screen">
+                <div class="x32-lcd-body tabular-nums">
+                  <div class="oled-row"><span class="oled-label">B</span><span class="oled-val">${Number(p.black).toFixed(2)}</span></div>
+                  <div class="oled-row"><span class="oled-label">C</span><span class="oled-val">${Number(p.chroma).toFixed(2)}</span></div>
+                  <div class="oled-row"><span class="oled-label">W</span><span class="oled-val">${Number(p.white).toFixed(1)}</span></div>
+                </div>
+              </div>
+            </div>`);
+        }
+      }
+      strip.innerHTML = html.join('');
+    }
+
+    function initStaticUI() {
+      const tbarSlider = document.getElementById('tbarSlider');
+      setSliderProgress(tbarSlider);
+      tbarSlider.addEventListener('pointerdown', () => dragging.add('tbar'));
+      window.addEventListener('pointerup', () => dragging.clear());
+      tbarSlider.addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        setSliderProgress(e.target);
+        document.getElementById('tbarVal').textContent = v.toFixed(1);
+        sendTbar(v);
+      });
+
+      const grid = document.getElementById('procampGrid');
+      grid.innerHTML = '';
+      for (let i = 1; i <= 4; i++) {
+        const card = document.createElement('div');
+        card.className = 'mac-subcard stack-sm';
+        card.id = `input-card-${i}`;
+        const freezeCid = `0x000300${(((i - 1) << 4) | 5).toString(16).padStart(2, '0')}`;
+        const frameCid = `0x000300${(((i - 1) << 4) | 6).toString(16).padStart(2, '0')}`;
+        const remapCid = `0x000300${(((i - 1) << 4) | 7).toString(16).padStart(2, '0')}`;
+        card.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div>
+              <strong style="font-size:13.5px;color:#fff;">Input ${i}</strong>
+              <span style="font-size:11.5px;color:#A1A1AA;margin-left:4px;">(${PORT_LABELS[i - 1]})</span>
+            </div>
+            <button type="button" class="hw-btn btn-xs" onclick="resetProcAmp(${i})">Reset</button>
+          </div>
+          ${['black', 'chroma', 'white'].map((f) => {
+            const cfg = f === 'black'
+              ? { label: 'Black Level', min: -50, max: 50, step: 0.5, val: 0, tip: 'Menggeser level hitam/gelap (Lift/Pedestal -50.00 s/d +50.00) khusus input ini. Default: 0.00.' }
+              : f === 'chroma'
+              ? { label: 'Chroma Gain', min: 0, max: 2, step: 0.02, val: 1, tip: 'Mengatur saturasi/kepekatan warna input ini (0.00 = hitam-putih, 1.00 = normal, 2.00 = maksimal).' }
+              : { label: 'White Clip', min: 0, max: 120, step: 0.5, val: 100, tip: 'Membatasi puncak putih/highlight agar tidak clipping (0.00 s/d 120.00). Default: 100.00.' };
+            const key = `pa_${i}_${f}`;
+            return `
+              <div class="slider-block">
+                <div class="slider-head">
+                  <span class="slider-name">${cfg.label}${helpIcon(cfg.tip)}</span>
+                  <span id="${key}_val" class="slider-val">${cfg.val.toFixed(2)}</span>
+                </div>
+                <input id="${key}" type="range" class="mac-tbar" min="${cfg.min}" max="${cfg.max}" step="${cfg.step}" value="${cfg.val}" />
+              </div>`;
+          }).join('')}
+          <div class="field-row" style="padding-top:4px;">
+            <span class="field-label">Freeze Mode (sub=5)${helpIcon('Live = video aktif, Freeze = bekukan frame terakhir, Still = tampilkan gambar still yang dimuat ke slot input ini.')}</span>
+            <select id="pa_${i}_freeze" class="mac-select" onchange="setParam('${freezeCid}', this.value, false)">
+              <option value="0">Live</option>
+              <option value="1">Freeze</option>
+              <option value="2">Still</option>
+              <option value="3">Mode 3</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <span class="field-label">Frame Mode (sub=6)${helpIcon('Pilih pemrosesan scan input: Frame, Field, atau Progressive.')}</span>
+            <select id="pa_${i}_frame" class="mac-select" onchange="setParam('${frameCid}', this.value, false)">
+              <option value="0">Frame</option>
+              <option value="1">Field</option>
+              <option value="2">Progressive</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <span class="field-label">Crosspoint (sub=7)${helpIcon('Tukar pemetaan sumber fisik (Input 1–4 / Still 1–2) ke tombol channel ini di baris PGM/PVW.')}</span>
+            <select id="pa_${i}_remap" class="mac-select" onchange="setParam('${remapCid}', this.value, false)">
+              <option value="1">Input 1</option>
+              <option value="2">Input 2</option>
+              <option value="3">Input 3</option>
+              <option value="4">Input 4</option>
+              <option value="5">Still 1</option>
+              <option value="6">Still 2</option>
+            </select>
+          </div>
+        `;
+        grid.appendChild(card);
+        for (const f of ['black', 'chroma', 'white']) {
+          const key = `pa_${i}_${f}`;
+          const el = document.getElementById(key);
+          setSliderProgress(el);
+          el.addEventListener('pointerdown', () => dragging.add(key));
+          el.addEventListener('input', (e) => {
+            const v = parseFloat(e.target.value);
+            setSliderProgress(e.target);
+            document.getElementById(`${key}_val`).textContent = v.toFixed(2);
+            sendProcamp(i, f, v);
+          });
+        }
+      }
+
+      fillSelect('k1Src', SRC_OPTIONS);
+      fillSelect('k1Fill', SRC_OPTIONS);
+      fillSelect('pipSrc', SRC_OPTIONS);
+      fillSelect('logoSrc', SRC_OPTIONS);
+      fillSelect('stillBufSrc', SRC_OPTIONS);
+      fillSelect('outSdi1', OUT_OPTIONS);
+      fillSelect('outHdmi1', OUT_OPTIONS);
+      fillSelect('wipePatSel', Array.from({ length: 32 }, (_, i) => [i + 1, `Wipe ${i + 1}`]));
+
+      buildSliderList('k1Sliders', [
+        { id: 'k1_opac', cid: '0x00020016', label: 'Opacity %', min: 0, max: 100, step: 1, def: 100, tip: 'Transparansi keseluruhan gambar Keyer (0% = hilang, 100% = solid).' },
+        { id: 'k1_lift', cid: '0x00020017', label: 'Lift %', min: -100, max: 100, step: 1, def: 0, tip: 'Mengatur area gelap/hitam yang dipotong dari foreground Keyer (-100 s/d +100).' },
+        { id: 'k1_gain', cid: '0x00020018', label: 'Gain', min: 0, max: 16, step: 0.1, def: 1, tip: 'Mengatur area terang/putih yang dipertahankan pada foreground Keyer.' },
+        { id: 'k1_ck_hue', cid: '0x00020021', label: 'CK Hue', min: 0, max: 360, step: 1, def: 110, tip: 'Sudut warna target Chroma Key (hijau ≈ 110–140, biru ≈ 240).' },
+        { id: 'k1_ck_luma', cid: '0x00020023', label: 'CK Luma', min: 0, max: 100, step: 1, def: 80, tip: 'Penyesuaian kecerahan latar belakang Chroma Key (0–100%).' },
+        { id: 'k1_ck_acc', cid: '0x00020024', label: 'CK Key Acc', min: 0, max: 360, step: 1, def: 160, tip: 'Lebar toleransi sudut warna (Acceptance) di sekitar Hue yang ikut dihapus.' },
+        { id: 'k1_ck_sup', cid: '0x00020028', label: 'CK Chroma Sup', min: 0, max: 100, step: 1, def: 3, tip: 'Mengurangi pantulan warna hijau/biru (color spill suppression) di tepi objek.' },
+        { id: 'k1_ml', cid: '0x0002002c', label: 'Mask Left', min: 0, max: 100, step: 1, def: 0, tip: 'Potong tepi kiri layer Keyer (0x0002002c).' },
+        { id: 'k1_mr', cid: '0x0002002d', label: 'Mask Right', min: 0, max: 100, step: 1, def: 0, tip: 'Potong tepi kanan layer Keyer (0x0002002d).' },
+        { id: 'k1_mt', cid: '0x0002002e', label: 'Mask Top', min: 0, max: 100, step: 1, def: 0, tip: 'Potong tepi atas layer Keyer (0x0002002e).' },
+        { id: 'k1_mb', cid: '0x0002002f', label: 'Mask Bottom', min: 0, max: 100, step: 1, def: 0, tip: 'Potong tepi bawah layer Keyer (0x0002002f).' },
+      ]);
+
+      buildSliderList('pipSliders', [
+        { id: 'pip_x', cid: '0x0002008f', label: 'Pos X', min: -1, max: 1, step: 0.01, def: 0.2, dec: 2, tip: 'Posisi horizontal kotak PiP (-1 = kiri, 0 = tengah, +1 = kanan).' },
+        { id: 'pip_y', cid: '0x00020090', label: 'Pos Y', min: -1, max: 1, step: 0.01, def: 0.1, dec: 2, tip: 'Posisi vertikal kotak PiP.' },
+        { id: 'pip_sz', cid: '0x00020095', label: 'Size', min: 0.1, max: 2, step: 0.01, def: 0.4, dec: 2, tip: 'Ukuran keseluruhan jendela PiP.' },
+        { id: 'pip_sx', cid: '0x00020093', label: 'Scale X', min: 0.2, max: 2, step: 0.02, def: 1.0, dec: 2, tip: 'Skala lebar (horizontal) gambar di dalam PiP.' },
+        { id: 'pip_sy', cid: '0x00020094', label: 'Scale Y', min: 0.2, max: 2, step: 0.02, def: 1.0, dec: 2, tip: 'Skala tinggi (vertikal) gambar di dalam PiP.' },
+        { id: 'pip_bsz', cid: '0x0002009c', label: 'Border Size', min: 0, max: 100, step: 0.5, def: 0, dec: 1, tip: 'Ketebalan garis tepi (border) kotak PiP.' },
+        { id: 'pip_bh', cid: '0x000200a3', label: 'Border Hue', min: 0, max: 360, step: 1, def: 0, tip: 'Warna (Hue) garis tepi (border) kotak PiP.' },
+        { id: 'pip_bs', cid: '0x000200a4', label: 'Border Sat', min: 0, max: 100, step: 1, def: 80, tip: 'Saturasi warna garis tepi (border) kotak PiP.' },
+        { id: 'pip_bl', cid: '0x000200a5', label: 'Border Luma', min: 0, max: 100, step: 1, def: 100, tip: 'Kecerahan garis tepi (border) kotak PiP.' },
+      ]);
+
+      buildSliderList('logoSliders', [
+        { id: 'logo_opac', cid: '0x0002005e', label: 'Opacity %', min: 0, max: 100, step: 1, def: 100, tip: 'Transparansi layer Logo secara keseluruhan.' },
+        { id: 'logo_lift', cid: '0x0002005f', label: 'Lift %', min: -100, max: 100, step: 1, def: 0, tip: 'Potong level gelap/hitam di sekitar Logo (rekomendasi manual: 0%).' },
+        { id: 'logo_gain', cid: '0x00020060', label: 'Gain', min: 0, max: 16, step: 0.1, def: 1, tip: 'Ketajaman/area terang Logo (rekomendasi manual untuk Luma: 2.0).' },
+        { id: 'logo_ml', cid: '0x00020068', label: 'Mask Left', min: 0, max: 100, step: 1, def: 0, tip: 'Potong tepi kiri Logo.' },
+        { id: 'logo_mr', cid: '0x00020069', label: 'Mask Right', min: 0, max: 100, step: 1, def: 0, tip: 'Potong tepi kanan Logo.' },
+        { id: 'logo_mt', cid: '0x0002006a', label: 'Mask Top', min: 0, max: 100, step: 1, def: 0, tip: 'Potong tepi atas Logo.' },
+        { id: 'logo_mb', cid: '0x0002006b', label: 'Mask Bottom', min: 0, max: 100, step: 1, def: 0, tip: 'Potong tepi bawah Logo.' },
+      ]);
+
+      buildSliderList('wipeSliders', [
+        { id: 'w_soft', cid: '0x00020005', label: 'Soft %', min: 0, max: 100, step: 1, def: 0, tip: 'Kehalusan tepi Wipe (0% = garis tajam, tinggi = gradasi lembut).' },
+        { id: 'w_width', cid: '0x00020008', label: 'Width %', min: 0, max: 100, step: 0.5, def: 1, tip: 'Ketebalan garis border pemisah Wipe.' },
+        { id: 'w_px', cid: '0x00020002', label: 'Pos X', min: -16, max: 16, step: 0.5, def: 0, dec: 1, tip: 'Titik pusat horizontal untuk pola Wipe simetris (-16 s/d +16).' },
+        { id: 'w_py', cid: '0x00020003', label: 'Pos Y', min: -16, max: 16, step: 0.5, def: 0, dec: 1, tip: 'Titik pusat vertikal untuk pola Wipe simetris (-16 s/d +16).' },
+        { id: 'w_bh', cid: '0x0002000a', label: 'Border Hue', min: 0, max: 360, step: 1, def: 0, tip: 'Warna (Hue) garis border Wipe.' },
+        { id: 'w_bs', cid: '0x0002000b', label: 'Border Sat %', min: 0, max: 100, step: 1, def: 80, tip: 'Kepekatan warna (Saturation) garis border Wipe.' },
+        { id: 'w_bl', cid: '0x0002000c', label: 'Border Luma %', min: 0, max: 100, step: 1, def: 100, tip: 'Kecerahan (Luma) garis border Wipe.' },
+      ]);
+
+      buildSliderList('matteSliders', [
+        { id: 'm_h', cid: '0x00020082', label: 'Matte Hue', min: 0, max: 360, step: 1, def: 0, tip: 'Spektrum warna (0–360°) untuk generator Background Matte (S02:0x0082).' },
+        { id: 'm_s', cid: '0x00020083', label: 'Matte Sat %', min: 0, max: 100, step: 1, def: 80, tip: 'Saturasi/kepekatan warna Background Matte (S02:0x0083).' },
+        { id: 'm_l', cid: '0x00020084', label: 'Matte Luma %', min: 0, max: 100, step: 1, def: 100, tip: 'Kecerahan (0% = hitam, 100% = terang) Background Matte (S02:0x0084).' },
+      ]);
+
+      renderBusLcdStrip({ pgm: 1, pvw: 1, procamp: [] });
+    }
+
+    async function loadControls() {
+      try {
+        const r = await fetch('/api/controls');
+        const data = await r.json();
+        allControls = data.controls || [];
+        renderControlsTable();
+      } catch (e) {
+        logCommand(`ERR << loadControls: ${e.message || e}`);
+      }
+    }
+
+    function renderControlsTable() {
+      const q = (document.getElementById('ctrlFilter').value || '').toLowerCase();
+      const rows = allControls.filter((c) => {
+        if (!q) return true;
+        return (`s${String(c.sec).padStart(2, '0')} ${c.cid} ${c.value} ${c.hex} ${c.float}`).toLowerCase().includes(q);
+      });
+      document.getElementById('ctrlTbody').innerHTML = rows.slice(0, 200).map((c) => `
+        <tr>
+          <td>S${String(c.sec).padStart(2, '0')}</td>
+          <td>0x${c.ctrl.toString(16).padStart(4, '0')}</td>
+          <td>${c.cid}</td>
+          <td>${c.value}</td>
+          <td>${c.hex}</td>
+          <td>${c.float}</td>
+        </tr>`).join('');
+    }
+
+    function render(s) {
+      latestState = s;
+
+      // Connection Status Pill
+      const pill = document.getElementById('connPill');
+      const pillText = document.getElementById('connPillText');
+      if (s.connected) {
+        pill.className = 'conn-pill ok';
+        pillText.textContent = `ONLINE • ${s.ip}:${s.rt_port} • FW ${s.fw_version}`;
+      } else {
+        pill.className = 'conn-pill';
+        pillText.textContent = `OFFLINE • ${s.error || 'Connecting...'}`;
+      }
+      if (lastLoggedConnected !== s.connected) {
+        lastLoggedConnected = s.connected;
+        logCommand(s.connected
+          ? `CONNECTED ${s.ip}:${s.rt_port} (FW ${s.fw_version})`
+          : `DISCONNECTED (${s.error || 'Waiting'})`);
+      }
+      if (s.connected && !loadedInputNames) {
+        loadedInputNames = [];
+        loadInputNames(true);
+      }
+      applyInputNamesToUI();
+
+      // Top Tally Strip
+      const tallyNames = [busLabel(1), busLabel(2), busLabel(3), busLabel(4), busLabel(5)];
+      document.getElementById('top-tally-strip').innerHTML = (s.tally || [0, 0, 0, 0, 0]).map((t, idx) => {
+        let cls = 'tally-pill';
+        if (t === 1) cls += ' is-pvw';
+        else if (t === 4) cls += ' is-pgm';
+        else if (t === 5) cls += ' is-both';
+        else if (t === 6) cls += ' is-trans';
+        return `<span class="${cls}">${tallyNames[idx]}</span>`;
+      }).join('');
+
+      // OLED Scribble-Strip + Bus Buttons
+      renderBusLcdStrip(s);
+      document.querySelectorAll('[data-pgm]').forEach((b) => b.classList.toggle('pgm-active', Number(b.dataset.pgm) === s.pgm));
+      document.querySelectorAll('[data-pvw]').forEach((b) => b.classList.toggle('pvw-active', Number(b.dataset.pvw) === s.pvw));
+      const isFading = Number(s.tbar) > 0.5 && Number(s.tbar) < 99.5;
+      document.querySelectorAll('[data-mix]').forEach((b) => {
+        const idx = Number(b.dataset.mix);
+        b.classList.toggle('mix-live', idx === s.pgm && !isFading);
+        b.classList.toggle('mix-fading', isFading && idx === s.pvw);
+      });
+
+      // Transitions & Keyer Quick Strip
+      document.querySelectorAll('[data-tt]').forEach((b) => b.classList.toggle('mode-blue-active', Number(b.dataset.tt) === s.trans_type));
+      document.querySelectorAll('[data-wp]').forEach((b) => b.classList.toggle('mode-blue-active', Number(b.dataset.wp) === s.wipe_pattern));
+      document.querySelectorAll('[data-wp-quick]').forEach((b) => b.classList.toggle('mode-blue-active', Number(b.dataset.wpQuick) === s.wipe_pattern));
+      document.querySelectorAll('[data-um]').forEach((b) => b.classList.toggle('amber-active', Number(b.dataset.um) === s.user_mem));
+      document.getElementById('revBtn').classList.toggle('amber-active', !!s.wipe_rev);
+      document.getElementById('transBgBtn').classList.toggle('trans-bg-active', !!s.trans_bg);
+      document.getElementById('autoBtn').classList.toggle('is-transitioning', !!s.transitioning);
+
+      document.getElementById('meRate').textContent = s.rates.me;
+      document.getElementById('meRateVal').textContent = s.rates.me;
+      document.getElementById('meRateWipe').value = s.rates.me;
+
+      if (!dragging.has('tbar')) {
+        const tbarEl = document.getElementById('tbarSlider');
+        tbarEl.value = s.tbar;
+        setSliderProgress(tbarEl);
+        document.getElementById('tbarVal').textContent = Number(s.tbar).toFixed(1);
+      }
+
+      document.getElementById('k1Btn').classList.toggle('amber-active', !!s.keys.k1);
+      document.getElementById('k2Btn').classList.toggle('amber-active', !!s.keys.k2);
+      document.getElementById('k3Btn').classList.toggle('amber-active', !!s.keys.k3);
+
+      // Inputs & Proc Amp
+      const remapBtn = document.getElementById('remapEnableBtn');
+      if (remapBtn) remapBtn.classList.toggle('green-active', !!s.system.remap_enable);
+      for (const p of s.procamp) {
+        for (const f of ['black', 'chroma', 'white']) {
+          const key = `pa_${p.input}_${f}`;
+          if (!dragging.has(key)) {
+            const el = document.getElementById(key);
+            if (el) {
+              el.value = p[f];
+              setSliderProgress(el);
+            }
+            const lbl = document.getElementById(`${key}_val`);
+            if (lbl) lbl.textContent = Number(p[f]).toFixed(2);
+          }
+        }
+        const fSel = document.getElementById(`pa_${p.input}_freeze`);
+        const fmSel = document.getElementById(`pa_${p.input}_frame`);
+        const rSel = document.getElementById(`pa_${p.input}_remap`);
+        if (fSel) fSel.value = p.freeze;
+        if (fmSel) fmSel.value = p.frame_mode;
+        if (rSel) rSel.value = p.remap;
+      }
+
+      // Keyer / PiP / Logo
+      document.getElementById('k1OnBtn').classList.toggle('green-active', !!s.keys.k1_on);
+      document.getElementById('k1PvwBtn').classList.toggle('amber-active', !!s.keys.k1);
+      const k1MaskBtn = document.getElementById('k1MaskEnBtn');
+      if (k1MaskBtn) k1MaskBtn.classList.toggle('mode-blue-active', !!s.keys.k1_mask_en);
+      const k1BgSupBtn = document.getElementById('k1BgSupBtn');
+      if (k1BgSupBtn) k1BgSupBtn.classList.toggle('mode-blue-active', !!s.keys.k1_ck_bg_sup);
+      document.getElementById('k1Mode').value = s.keys.k1_mode;
+      document.getElementById('k1Src').value = s.keys.k1_src;
+      document.getElementById('k1Fill').value = s.keys.k1_fill;
+      updateSlider('k1_opac', s.keys.k1_opac);
+      updateSlider('k1_lift', s.keys.k1_lift);
+      updateSlider('k1_gain', s.keys.k1_gain);
+      updateSlider('k1_ck_hue', s.keys.k1_ck_hue);
+      updateSlider('k1_ck_luma', s.keys.k1_ck_luma);
+      updateSlider('k1_ck_acc', s.keys.k1_ck_acc);
+      updateSlider('k1_ck_sup', s.keys.k1_ck_sup);
+      updateSlider('k1_ml', s.keys.k1_mask[0]);
+      updateSlider('k1_mr', s.keys.k1_mask[1]);
+      updateSlider('k1_mt', s.keys.k1_mask[2]);
+      updateSlider('k1_mb', s.keys.k1_mask[3]);
+
+      document.getElementById('pipOnBtn').classList.toggle('green-active', !!s.keys.k2_on);
+      document.getElementById('pipPvwBtn').classList.toggle('amber-active', !!s.keys.k2);
+      document.getElementById('pipSrc').value = s.pip.src;
+      updateSlider('pip_x', s.pip.x, 2);
+      updateSlider('pip_y', s.pip.y, 2);
+      updateSlider('pip_sz', s.pip.size, 2);
+      updateSlider('pip_sx', s.pip.scale_x, 2);
+      updateSlider('pip_sy', s.pip.scale_y, 2);
+      updateSlider('pip_bsz', s.pip.border_size ?? 0, 1);
+      updateSlider('pip_bh', s.pip.border_hue ?? 0);
+      updateSlider('pip_bs', s.pip.border_sat);
+      updateSlider('pip_bl', s.pip.border_luma);
+
+      document.getElementById('logoOnBtn').classList.toggle('amber-active', !!s.logo.on);
+      const logoMaskBtn = document.getElementById('logoMaskEnBtn');
+      if (logoMaskBtn) logoMaskBtn.classList.toggle('mode-blue-active', !!s.logo.mask_en);
+      document.getElementById('logoMode').value = s.logo.mode;
+      document.getElementById('logoSrc').value = s.logo.src;
+      updateSlider('logo_opac', s.logo.opac);
+      updateSlider('logo_lift', s.logo.lift);
+      updateSlider('logo_gain', s.logo.gain);
+      updateSlider('logo_ml', s.logo.mask[0]);
+      updateSlider('logo_mr', s.logo.mask[1]);
+      updateSlider('logo_mt', s.logo.mask[2]);
+      updateSlider('logo_mb', s.logo.mask[3]);
+
+      // Wipe & Matte
+      document.getElementById('wipePatSel').value = s.wipe.pattern;
+      const wipeBdrBtn = document.getElementById('wipeBorderEnBtn');
+      if (wipeBdrBtn) wipeBdrBtn.classList.toggle('mode-blue-active', !!s.wipe.border_en);
+      updateSlider('w_soft', s.wipe.soft);
+      updateSlider('w_width', s.wipe.width);
+      updateSlider('w_px', s.wipe.pos_x);
+      updateSlider('w_py', s.wipe.pos_y);
+      updateSlider('w_bh', s.wipe.border_hue);
+      updateSlider('w_bs', s.wipe.border_sat);
+      updateSlider('w_bl', s.wipe.border_luma);
+      updateSlider('m_h', s.wipe.matte_hue);
+      updateSlider('m_s', s.wipe.matte_sat);
+      updateSlider('m_l', s.wipe.matte_luma);
+      document.getElementById('matteSwatch').style.background =
+        `hsl(${s.wipe.matte_hue}, ${s.wipe.matte_sat}%, ${Math.round(s.wipe.matte_luma / 2)}%)`;
+
+      // Outputs & Audio
+      document.getElementById('outSdi1').value = s.outputs.sdi1;
+      document.getElementById('outHdmi1').value = s.outputs.hdmi1;
+      document.getElementById('outHdmiRes').value = s.outputs.hdmi_1080p;
+      const mvModeSel = document.getElementById('outMvMode');
+      if (mvModeSel) mvModeSel.value = s.outputs.mv_mode;
+      document.getElementById('mvAutoNumBtn').classList.toggle('mode-blue-active', !!s.outputs.mv_autonum);
+      document.getElementById('mvLabelInfBtn').classList.toggle('mode-blue-active', !!s.outputs.mv_label_inf);
+      document.getElementById('mvTrnsLabBtn').classList.toggle('mode-blue-active', !!s.outputs.mv_trans_lab);
+      const tallyModeBtn = document.getElementById('tallyModeBtn');
+      if (tallyModeBtn) tallyModeBtn.classList.toggle('mode-blue-active', !!s.outputs.tally_mode);
+
+      document.getElementById('audMode').value = s.audio.mode;
+      document.getElementById('audLevel').value = s.audio.level;
+      document.getElementById('audSrc').value = s.audio.src;
+      document.getElementById('audSdiBtn').classList.toggle('green-active', !!s.audio.sdi1_en);
+      document.getElementById('audSdi2Btn').classList.toggle('green-active', !!s.audio.sdi2_en);
+      document.getElementById('audHdmiBtn').classList.toggle('green-active', !!s.audio.hdmi_en);
+
+      // System Info
+      document.getElementById('autoSaveBtn').classList.toggle('green-active', !!s.system.auto_save);
+      const stdLbl = STD_HD_NAMES[s.system.standard] || `ID ${s.system.standard}`;
+      document.getElementById('sysInfoGrid').innerHTML = [
+        ['Firmware', s.fw_version],
+        ['SE-650 IP', `${s.system.ip} (${s.system.use_static_ip ? 'Static' : 'DHCP'})`],
+        ['Netmask / GW', `${s.system.netmask} • ${s.system.gateway}`],
+        ['Video Standard', `${stdLbl} (${s.system.standard})`],
+        ['RealTime / Cmd Port', `${s.rt_port || '--'} / ${s.cmd_port || '--'}`],
+        ['Free Flash / Still', `${s.system.free_space ?? '--'} KB • Still #${s.still_num}`],
+      ].map(([k, v]) => `<div class="kv"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+
+      // Stills, Clips & User Memory Manager
+      if (s.still_ctrl) {
+        const sb = document.getElementById('stillBufSrc');
+        if (sb && document.activeElement !== sb) sb.value = s.still_ctrl.buf_src;
+      }
+      renderStillGallery(s, false);
+      renderUserMemStrip(s);
+      renderClipsStrip(s);
+
+      // Footer
+      document.getElementById('footer-pgm').textContent = busLabel(s.pgm);
+      document.getElementById('footer-pvw').textContent = busLabel(s.pvw);
+      document.getElementById('footer-mode').textContent = `${TRANS_NAMES[s.trans_type] || 'MIX'} (${s.rates.me}f)`;
+
+      const aboutHw = document.getElementById('about-hw-info');
+      if (aboutHw) {
+        aboutHw.textContent = s.connected
+          ? `SE-650 @ ${s.ip} · FW ${s.fw_version || '--'} · DVIP ${s.rt_port || '--'}/${s.cmd_port || '--'}`
+          : `Disconnected (${s.ip || '10.10.10.92'})`;
+      }
+    }
+
+    // =========================================================================
+    // TAB 6: STILLS, 10-BIT CALIBRATION ANALYZER & USER MEMORY MANAGER
+    // =========================================================================
+    function renderStillGallery(s, forceReloadThumbs = false) {
+      const slots = (s && s.stills_present) ? s.stills_present : [];
+      const badge = document.getElementById('stillsCountBadge');
+      if (badge) badge.textContent = `${slots.length} stills`;
+
+      const key = `${slots.join(',')}|${selectedStillSlot}|${forceReloadThumbs ? stillThumbVer : ''}`;
+      if (!forceReloadThumbs && key === lastRenderedStillKey) return;
+      lastRenderedStillKey = key;
+
+      const grid = document.getElementById('stillGalleryGrid');
+      if (!grid) return;
+      if (!slots.length) {
+        grid.innerHTML = '<div style="grid-column:1/-1;padding:24px;text-align:center;color:#71717A;font-size:12px;">Belum ada Still tersimpan di SE-650 (atau menunggu koneksi).</div>';
+        return;
+      }
+      grid.innerHTML = slots.map((slot) => `
+        <div class="still-tile ${slot === selectedStillSlot ? 'selected' : ''}" onclick="selectStillSlot(${slot})">
+          <img class="still-thumb" loading="lazy" alt="Still ${slot}" src="/api/stills/${slot}/thumb.png?v=${stillThumbVer}" onerror="this.style.opacity='0.25'" />
+          <div class="still-slot-badge">
+            <span>#${String(slot).padStart(3, '0')}</span>
+            ${s.still_ctrl && s.still_ctrl.slot === slot ? '<span style="color:#34D399;font-size:10px;">CUR</span>' : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function refreshStillGallery(bustCache = true) {
+      if (bustCache) stillThumbVer = Date.now();
+      lastRenderedStillKey = '';
+      if (latestState) renderStillGallery(latestState, true);
+    }
+
+    function selectStillSlot(slot) {
+      selectedStillSlot = slot;
+      const inp = document.getElementById('stillSlotInput');
+      const imp = document.getElementById('stillImportSlot');
+      if (inp) inp.value = slot;
+      if (imp) imp.value = slot;
+      lastRenderedStillKey = '';
+      if (latestState) renderStillGallery(latestState, false);
+      loadSelectedStillName();
+    }
+
+    function onStillSlotInputChange() {
+      const slot = Math.min(999, Math.max(1, Number(document.getElementById('stillSlotInput').value || 1)));
+      selectStillSlot(slot);
+    }
+
+    async function loadSelectedStillName() {
+      const inp = document.getElementById('stillNameInput');
+      if (!inp) return;
+      try {
+        const res = await fetch(`/api/stills/${selectedStillSlot}/name`);
+        if (!res.ok) return;
+        const data = await res.json();
+        inp.value = data.name || '';
+      } catch (_) {}
+    }
+
+    async function renameSelectedStill() {
+      const name = (document.getElementById('stillNameInput').value || '').trim().slice(0, 12);
+      await postJson(`/api/stills/${selectedStillSlot}/name`, { name }, `RENAME STILL #${selectedStillSlot}="${name}"`);
+      showToast('Still Renamed', `Still #${selectedStillSlot} -> "${name || '(kosong)'}"`);
+    }
+
+    async function doStillAction(action) {
+      const slot = Math.min(999, Math.max(1, Number(document.getElementById('stillSlotInput').value || 1)));
+      if (action === 'delete' && !confirm(`Hapus Still #${slot} permanen dari flash memory SE-650?`)) return;
+      const bufSrc = Number(document.getElementById('stillBufSrc').value || 4);
+      const body = (action === 'grab' || action === 'save') ? { slot, action, buf_src: bufSrc } : { slot, action };
+      await postJson('/api/stills/action', body, `STILL #${slot} ${action.toUpperCase()}`);
+      showToast('Still Command', `${action.toUpperCase()} pada Still #${slot}`);
+      if (action === 'grab' || action === 'save' || action === 'delete') {
+        setTimeout(() => refreshStillGallery(true), 600);
+      }
+    }
+
+    function exportSelectedStill(fmt) {
+      const slot = Math.min(999, Math.max(1, Number(document.getElementById('stillSlotInput').value || 1)));
+      const url = `/api/stills/${slot}/export.${fmt}`;
+      logCommand(`DOWNLOAD ${url}`);
+      window.location.href = url;
+    }
+
+    async function uploadStillFile() {
+      const fileEl = document.getElementById('stillImportFile');
+      const statusEl = document.getElementById('stillImportStatus');
+      const btn = document.getElementById('stillImportBtn');
+      const slot = Math.min(999, Math.max(1, Number(document.getElementById('stillImportSlot').value || 1)));
+      if (!fileEl.files || !fileEl.files.length) {
+        showToast('Pilih File', 'Pilih file gambar (.png/.jpg/.bmp/.pic) terlebih dahulu');
+        return;
+      }
+
+      const fd = new FormData();
+      fd.append('file', fileEl.files[0]);
+      fd.append('resize_mode', document.getElementById('stillImportResize').value);
+      fd.append('standard', document.getElementById('stillImportStd').value);
+      fd.append('name', document.getElementById('stillImportName').value.trim());
+
+      btn.disabled = true;
+      statusEl.textContent = `Mengonversi & mengunggah ke Still #${slot}...`;
+      logCommand(`TX >> IMPORT STILL #${slot} (${fileEl.files[0].name})`);
+      try {
+        const res = await fetch(`/api/stills/${slot}/import`, { method: 'POST', body: fd });
+        const data = await res.json();
+        if (!res.ok) {
+          statusEl.textContent = `Error: ${data.error || res.statusText}`;
+          showToast('Import Gagal', data.error || res.statusText);
+        } else {
+          statusEl.textContent = `Sukses! Uploaded .pic=${data.pic_bytes}B, .mini=${data.mini_bytes}B ke Still #${slot}`;
+          showToast('Import Still Sukses', `Still #${slot} siap dimuat (Load to Still)`);
+          selectStillSlot(slot);
+          refreshStillGallery(true);
+        }
+      } catch (e) {
+        statusEl.textContent = `Error: ${e.message || e}`;
+        showToast('Import Gagal', e.message || String(e));
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function analyzeStillSlot() {
+      const slot = Math.min(999, Math.max(1, Number(document.getElementById('stillSlotInput').value || 1)));
+      const badge = document.getElementById('analyzeTitleBadge');
+      badge.textContent = `Menganalisis Still #${slot}...`;
+      logCommand(`ANALYZE 10-BIT STILL #${slot}`);
+      try {
+        const res = await fetch(`/api/stills/${slot}/analyze`);
+        const st = await res.json();
+        if (!res.ok) {
+          badge.textContent = `Error: ${st.error || res.statusText}`;
+          showToast('Analisis Gagal', st.error || res.statusText);
+          return;
+        }
+        badge.textContent = `Still #${slot} • ${st.width}x${st.height}`;
+        document.getElementById('analyzeStatsGrid').innerHTML = [
+          ['Luma Y (10-bit / IRE)', `${st.y.min}..${st.y.max} (avg ${st.y.mean} | ${st.y.ire_mean} IRE)`],
+          ['Legal Check (64..940)', `Below ${st.y.below_legal_pct}% • Above ${st.y.above_legal_pct}%`],
+          ['Chroma Cb / Cr Offset', `Cb Δ${st.cb.offset_from_512} • Cr Δ${st.cr.offset_from_512}`],
+          ['Header & Ukuran .PIC', `Std ${st.standard} • Alpha=${st.has_alpha ? 'Ya' : 'Tidak'} • ${st.raw_bytes} B`],
+        ].map(([k, v]) => `<div class="kv"><div class="k">${k}</div><div class="v" style="font-size:12px;">${v}</div></div>`).join('');
+        drawHistogram10Bit(st);
+        showToast('10-Bit Analysis Selesai', `Y: ${st.y.ire_min}..${st.y.ire_max} IRE`);
+      } catch (e) {
+        badge.textContent = `Error: ${e.message || e}`;
+      }
+    }
+
+    function drawHistogram10Bit(st) {
+      const canvas = document.getElementById('stillHistCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.fillStyle = '#090B0E';
+      ctx.fillRect(0, 0, w, h);
+
+      // Legal boundary markers: 64 (0 IRE), 512 (neutral), 940 (100 IRE) out of 0..1023
+      const markers = [
+        { code: 64, color: 'rgba(255, 193, 7, 0.55)' },
+        { code: 512, color: 'rgba(156, 163, 175, 0.4)' },
+        { code: 940, color: 'rgba(255, 59, 48, 0.55)' },
+      ];
+      ctx.save();
+      ctx.setLineDash([4, 3]);
+      for (const m of markers) {
+        const x = (m.code / 1023) * w;
+        ctx.strokeStyle = m.color;
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, h);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      const maxVal = Math.max(
+        1,
+        ...st.hist_y,
+        ...st.hist_cb,
+        ...st.hist_cr
+      );
+      const drawSeries = (bins, stroke) => {
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        for (let i = 0; i < bins.length; i++) {
+          const x = (i / (bins.length - 1)) * w;
+          const norm = Math.sqrt(bins[i] / maxVal);
+          const y = h - 6 - norm * (h - 14);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      };
+
+      drawSeries(st.hist_cb, 'rgba(56, 189, 248, 0.85)');
+      drawSeries(st.hist_cr, 'rgba(248, 113, 113, 0.85)');
+      drawSeries(st.hist_y, 'rgba(244, 244, 245, 0.95)');
+    }
+
+    function renderUserMemStrip(s) {
+      const strip = document.getElementById('umPresentStrip');
+      if (!strip) return;
+      const slots = (s && s.usermems_present) ? s.usermems_present : [];
+      const cur = Number(document.getElementById('umMgrSlot')?.value || 1);
+      if (!slots.length) {
+        strip.innerHTML = '<span style="font-size:11.5px;color:#71717A;">Tidak ada slot User Memory aktif.</span>';
+        return;
+      }
+      strip.innerHTML = slots.map((slot) => `
+        <button type="button" class="mem-chip ${slot === cur ? 'selected' : ''}" onclick="selectUmMgrSlot(${slot})">
+          ${slot === 999 ? 'SYS #999' : `#${String(slot).padStart(3, '0')}`}
+        </button>
+      `).join('');
+    }
+
+    function selectUmMgrSlot(slot) {
+      const inp = document.getElementById('umMgrSlot');
+      if (inp && slot <= 99) inp.value = slot;
+      if (latestState) renderUserMemStrip(latestState);
+    }
+
+    async function doUserMemAction(action) {
+      const slot = Math.min(99, Math.max(1, Number(document.getElementById('umMgrSlot').value || 1)));
+      if (action === 'delete' && !confirm(`Hapus User Memory #${slot}?`)) return;
+      await postJson('/api/usermems/action', { slot, action }, `USER_MEM ${action.toUpperCase()} slot=${slot}`);
+      showToast('User Memory', `${action.toUpperCase()} (${action === 'save_system' ? 'System' : '#' + slot})`);
+    }
+
+    function exportUserMem() {
+      const slot = Math.min(99, Math.max(1, Number(document.getElementById('umMgrSlot').value || 1)));
+      const url = `/api/usermems/${slot}/export`;
+      logCommand(`DOWNLOAD ${url}`);
+      window.location.href = url;
+    }
+
+    async function importUserMem() {
+      const fileEl = document.getElementById('umImportFile');
+      const slot = Math.min(99, Math.max(1, Number(document.getElementById('umMgrSlot').value || 1)));
+      if (!fileEl.files || !fileEl.files.length) {
+        showToast('Pilih File .mem', 'Pilih file dvXXX.mem terlebih dahulu');
+        return;
+      }
+      const fd = new FormData();
+      fd.append('file', fileEl.files[0]);
+      logCommand(`TX >> IMPORT USER_MEM #${slot} (${fileEl.files[0].name})`);
+      try {
+        const res = await fetch(`/api/usermems/${slot}/import`, { method: 'POST', body: fd });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast('Import .mem Gagal', data.error || res.statusText);
+        } else {
+          showToast('Import .mem Sukses', `Uploaded ${data.bytes} bytes ke slot #${slot}`);
+        }
+      } catch (e) {
+        showToast('Import .mem Gagal', e.message || String(e));
+      }
+    }
+
+    async function inspectUserMem() {
+      const slot = Math.min(999, Math.max(1, Number(document.getElementById('umMgrSlot').value || 1)));
+      const box = document.getElementById('umInspectBox');
+      if (box) box.textContent = `Menginspeksi dv${String(slot).padStart(3, '0')}.mem...`;
+      try {
+        const r = await fetch(`/api/usermems/${slot}/inspect`);
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.error || r.statusText);
+        const sm = d.summary || {};
+        box.textContent = `Slot #${slot}: ${d.bytes}B | FW ${d.fw_version} | ${d.pair_count} pairs | PGM=${sm.pgm} PVW=${sm.pvw} Wipe=${sm.wipe_pattern} Rate=${sm.me_rate}f`;
+      } catch (e) {
+        if (box) box.textContent = `Inspect gagal: ${e.message || e}`;
+      }
+    }
+
+    function renderClipsStrip(s) {
+      const strip = document.getElementById('clipsPresentStrip');
+      if (!strip) return;
+      const clips = (s && s.clips_present) ? s.clips_present : [];
+      if (!clips.length) {
+        strip.innerHTML = '<span style="font-size:11.5px;color:#71717A;">Tidak ada clip aktif.</span>';
+        return;
+      }
+      strip.innerHTML = clips.map((slot) => `
+        <button type="button" class="mem-chip" onclick="previewClipSlot(${slot})">Clip #${slot}</button>
+      `).join('');
+    }
+
+    async function previewClipSlot(slot) {
+      const lbl = document.getElementById('clipPreviewLabel');
+      const img = document.getElementById('clipThumbPreview');
+      if (lbl) lbl.textContent = `Memuat Clip #${slot}...`;
+      if (img) {
+        img.src = `/api/clips/${slot}/thumb.png?t=${Date.now()}`;
+        img.style.display = 'block';
+      }
+      try {
+        const r = await fetch(`/api/clips/${slot}/name`);
+        const d = await r.json();
+        if (lbl) lbl.textContent = `Clip #${slot}: "${d.name || 'Unnamed'}"`;
+      } catch {
+        if (lbl) lbl.textContent = `Clip #${slot}`;
+      }
+    }
+
+    let adaptersLoadedOnce = false;
+    function ipInSameSubnet(ipA, ipB, maskStr) {
+      const toU32 = (s) => {
+        const p = String(s || '').split('.').map(Number);
+        return p.length === 4 ? (((p[0] << 24) | (p[1] << 16) | (p[2] << 8) | p[3]) >>> 0) : 0;
+      };
+      const m = toU32(maskStr);
+      return m !== 0 && ((toU32(ipA) & m) === (toU32(ipB) & m));
+    }
+
+    async function loadAdapters(force = false) {
+      const sel = document.getElementById('adapterSelect');
+      if (!sel || (adaptersLoadedOnce && !force)) return;
+      try {
+        const r = await fetch('/api/adapters');
+        const d = await r.json();
+        const adapters = d.adapters || [];
+        const curIp = d.current_ip || (latestState && latestState.ip) || '';
+        const prev = sel.value;
+        const opts = ['<option value="all">All Adapters (Broadcast All)</option>'];
+        for (const a of adapters) {
+          const ll = a.is_link_local ? ' [Link-Local]' : '';
+          opts.push(`<option value="${a.ip}">${a.name} — ${a.ip}/${a.prefix_len}${ll}</option>`);
+        }
+        sel.innerHTML = opts.join('');
+        if (force && prev && [...sel.options].some((o) => o.value === prev)) {
+          sel.value = prev;
+        } else if (curIp) {
+          const matched = adapters.find((a) => !a.is_link_local && ipInSameSubnet(a.ip, curIp, a.netmask));
+          if (matched) sel.value = matched.ip;
+        }
+        adaptersLoadedOnce = true;
+      } catch (e) {
+        logCommand(`ADAPTER LIST ERROR: ${e.message || e}`);
+      }
+    }
+
+    async function connectToSwitcher(ip) {
+      try {
+        await postJson('/api/connect', { ip }, `CONNECT -> ${ip}`);
+        showToast('Switching Target', `Menyambung ke SE-650 @ ${ip}`);
+      } catch (e) {
+        showToast('Connect Error', e.message || String(e));
+      }
+    }
+
+    async function scanLanSwitchers() {
+      const box = document.getElementById('discoverResultBox');
+      const sel = document.getElementById('adapterSelect');
+      const adapter = sel ? sel.value : 'all';
+      if (box) box.textContent = `Scanning UDP port 5002 (adapter: ${adapter === 'all' ? 'All Adapters' : adapter})...`;
+      try {
+        const r = await fetch(`/api/discover?adapter=${encodeURIComponent(adapter)}`);
+        const d = await r.json();
+        const list = d.switchers || [];
+        if (!list.length) {
+          if (box) box.textContent = `Tidak ada balasan UDP 5002 di adapter ${adapter === 'all' ? 'manapun' : adapter}.`;
+          return;
+        }
+        if (box) {
+          box.innerHTML = list.map((sw) => {
+            const safeIp = String(sw.ip || '').replace(/[^0-9.]/g, '');
+            const isCur = latestState && latestState.ip === safeIp && latestState.connected;
+            return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px;margin-top:4px;border-radius:8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);">
+              <span><strong>${sw.hostname}</strong> @ <strong>${safeIp}</strong> (MAC ${sw.mac}, GW ${sw.gateway}, via ${sw.adapter || adapter})</span>
+              <button type="button" class="hw-btn btn-xs ${isCur ? 'green-active' : 'mode-blue-active'}" onclick="connectToSwitcher('${safeIp}')">${isCur ? 'Connected' : 'Connect'}</button>
+            </div>`;
+          }).join('');
+        }
+        showToast('UDP Discovery', `Ditemukan ${list.length} perangkat`);
+      } catch (e) {
+        if (box) box.textContent = `Scan error: ${e.message || e}`;
+      }
+    }
+
+    // Floating macOS Popover Delegation
+    const popover = document.getElementById('mac-popover');
+    function showPopover(target) {
+      const text = target.getAttribute('data-help');
+      if (!text) return;
+      popover.textContent = text;
+      popover.classList.add('visible');
+      const pad = 10;
+      const rect = target.getBoundingClientRect();
+      const pw = popover.offsetWidth || 260;
+      const ph = popover.offsetHeight || 64;
+      const left = Math.max(pad, Math.min(window.innerWidth - pw - pad, rect.left + rect.width / 2 - pw / 2));
+      let top = rect.bottom + 8;
+      if (top + ph > window.innerHeight - pad) top = rect.top - ph - 8;
+      popover.style.left = `${left}px`;
+      popover.style.top = `${Math.max(pad, top)}px`;
+    }
+    function hidePopover() {
+      popover.classList.remove('visible');
+    }
+
+    document.addEventListener('mouseover', (e) => {
+      const btn = e.target.closest('.help-trigger');
+      if (btn) showPopover(btn);
+    });
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest('.help-trigger')) hidePopover();
+    });
+    document.addEventListener('focusin', (e) => {
+      const btn = e.target.closest('.help-trigger');
+      if (btn) showPopover(btn);
+    });
+    document.addEventListener('focusout', (e) => {
+      if (e.target.closest('.help-trigger')) hidePopover();
+    });
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.help-trigger');
+      if (btn) showPopover(btn); else hidePopover();
+    });
+
+    // Keyboard Shortcuts
+    const PVW_KEYS = { q: 1, w: 2, e: 3, r: 4, t: 5 };
+    const PGM_KEYS = { a: 1, s: 2, d: 3, f: 4, g: 5 };
+    const MIX_KEYS = { z: 1, x: 2, c: 3, v: 4, b: 5 };
+    window.addEventListener('keydown', (e) => {
+      const el = document.activeElement;
+      const tag = el ? el.tagName : '';
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(tag) || (el && el.isContentEditable)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      if (tag === 'BUTTON' && (e.code === 'Space' || e.code === 'Enter')) return;
+      const k = (e.key || '').toLowerCase();
+      if (PVW_KEYS[k]) {
+        e.preventDefault();
+        selectBus('pvw', PVW_KEYS[k]);
+      } else if (PGM_KEYS[k]) {
+        e.preventDefault();
+        selectBus('pgm', PGM_KEYS[k]);
+      } else if (MIX_KEYS[k]) {
+        e.preventDefault();
+        autoMixBus(MIX_KEYS[k]);
+      } else if (e.key >= '1' && e.key <= '6') {
+        const idx = Number(e.key) - 1;
+        if (e.shiftKey) selectBus('pgm', idx);
+        else selectBus('pvw', idx);
+      } else if (e.code === 'Space') {
+        e.preventDefault();
+        executeAuto();
+      } else if (e.code === 'Enter') {
+        e.preventDefault();
+        executeCut();
+      }
+    });
+
+    initStaticUI();
+    loadAdapters(false);
+    if (window.location.pathname === '/about' || window.location.hash === '#about') {
+      switchTab('about');
+    }
+
+    const es = new EventSource('/api/events');
+    es.onmessage = (ev) => render(JSON.parse(ev.data));
+    es.onerror = () => {
+      const pill = document.getElementById('connPill');
+      const pillText = document.getElementById('connPillText');
+      if (es.readyState === EventSource.CONNECTING) {
+        pill.className = 'conn-pill';
+        pillText.textContent = 'Reconnecting SSE...';
+      }
+    };
+  </script>
+</body>
+</html>

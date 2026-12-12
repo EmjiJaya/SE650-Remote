@@ -1,0 +1,6427 @@
+{
+  "source_binary": "SwitcherImageImEx_v0.9.7.6.exe",
+  "live_snapshot_ip": "10.10.10.92",
+  "live_total_controls": 612,
+  "enums": {
+    "Dv_src_select_Enum": {
+      "DV_SRC_BLACK": 0,
+      "DV_SRC_INPUT_01": 1,
+      "DV_SRC_INPUT_02": 2,
+      "DV_SRC_INPUT_03": 3,
+      "DV_SRC_INPUT_04": 4,
+      "DV_SRC_INPUT_05": 5,
+      "DV_SRC_INPUT_06": 6,
+      "DV_SRC_INPUT_07": 7,
+      "DV_SRC_INPUT_08": 8,
+      "DV_SRC_INPUT_09": 9,
+      "DV_SRC_INPUT_10": 10,
+      "DV_SRC_INPUT_11": 11,
+      "DV_SRC_INPUT_12": 12,
+      "DV_SRC_INPUT_13": 13,
+      "DV_SRC_INPUT_14": 14,
+      "DV_SRC_INPUT_15": 15,
+      "DV_SRC_INPUT_16": 16,
+      "DV_SRC_MATTE": 17,
+      "DV_SRC_PATTERN": 18,
+      "DV_SRC_PINP": 19,
+      "DV_SRC_STILL1": 20,
+      "DV_SRC_PGM": 21,
+      "DV_SRC_PVW": 22,
+      "DV_SRC_PGM_DSK1": 23,
+      "DV_SRC_PVW_DSK1": 24,
+      "DV_SRC_PGM_CLEAN": 25,
+      "DV_SRC_PVW_CLEAN": 26,
+      "DV_SRC_MULTIVIEW": 27,
+      "DV_SRC_MAX": 28
+    },
+    "KeyControlEnum": {
+      "KEYER_CONTROL_ON": 0,
+      "KEYER_CONTROL_LIN": 1,
+      "KEYER_CONTROL_LUMA": 2,
+      "KEYER_CONTROL_CHROMA": 3,
+      "KEYER_CONTROL_MATTE": 4,
+      "KEYER_CONTROL_TOP": 5,
+      "KEYER_CONTROL_SELF": 6,
+      "KEYER_CONTROL_SPLIT": 7,
+      "KEYER_CONTROL_PINP": 8,
+      "KEYER_CONTROL_PINP_LITE": 9
+    },
+    "TransitionControlEnum": {
+      "TRANSITION_CONTROL_BACKGROUND": 0,
+      "TRANSITION_CONTROL_KEY_0_PGM": 1,
+      "TRANSITION_CONTROL_KEY_1_PGM": 2,
+      "TRANSITION_CONTROL_KEY_0_PVW": 3,
+      "TRANSITION_CONTROL_KEY_1_PVW": 4,
+      "TRANSITION_CONTROL_PRIORITY": 5,
+      "TRANSITION_CONTROL_TRANS_PVW": 6,
+      "TRANSITION_CONTROL_REVERSE": 7,
+      "TRANSITION_CONTROL_NORMAL_REVERSE": 8,
+      "TRANSITION_CONTROL_MIX": 9,
+      "TRANSITION_CONTROL_WIPE": 10,
+      "TRANSITION_CONTROL_CLIP": 11
+    },
+    "DskTransitionEnum": {
+      "DSK_TRANSITION_DSK_0_PGM": 0,
+      "DSK_TRANSITION_DSK_1_PGM": 1,
+      "DSK_TRANSITION_DSK_0_PVW": 2,
+      "DSK_TRANSITION_DSK_1_PVW": 3,
+      "DSK_TRANSITION_CUT": 4,
+      "DSK_TRANSITION_AUTO_TRANS": 5
+    },
+    "FTBEnum": {
+      "FTB_ENABLE": 0,
+      "FTB_FTB": 1
+    },
+    "Se1200DelegateBus": {
+      "DSK_0_BUS_DELEGATE": 0,
+      "DSK_1_BUS_DELEGATE": 1,
+      "KEY_0_BUS_DELEGATE": 2,
+      "KEY_1_BUS_DELEGATE": 3
+    },
+    "LAMPSTATE": {
+      "LAMP_OFF_STATE": 0,
+      "LAMP_GREEN_ON_STATE": 1,
+      "LAMP_ORANGE_ON_STATE": 2,
+      "LAMP_RED_STATE": 3
+    },
+    "StandardHDEnum": {
+      "DVSTD_HD1080I_60": 0,
+      "DVSTD_HD1080I_59_94": 1,
+      "DVSTD_HD1080I_50": 2,
+      "DVSTD_HD720P_60": 3,
+      "DVSTD_HD720P_59_94": 4,
+      "DVSTD_HD720P_50": 5
+    },
+    "DV_AudioModeEnum": {
+      "DV_AUDIO_MODE_OFF": 0,
+      "DV_AUDIO_MODE_DIGITAL": 1,
+      "DV_AUDIO_MODE_ANALOG": 2
+    },
+    "DV_Audio_SourceEnum": {
+      "DV_AUDIO_SOURCE_EXTERNAL": 0,
+      "DV_AUDIO_SOURCE_FOLLOW": 1,
+      "DV_AUDIO_SOURCE_INPUT1": 2,
+      "DV_AUDIO_SOURCE_INPUT2": 3,
+      "DV_AUDIO_SOURCE_INPUT3": 4,
+      "DV_AUDIO_SOURCE_INPUT4": 5,
+      "DV_AUDIO_SOURCE_INPUT5": 6,
+      "DV_AUDIO_SOURCE_INPUT6": 7,
+      "DV_AUDIO_SOURCE_INPUT7": 8,
+      "DV_AUDIO_SOURCE_INPUT8": 9
+    },
+    "DV_Audio_Analog_LevelEnum": {
+      "DV_AUDIO_ANALOG_LEVEL_AUTO": 0,
+      "DV_AUDIO_ANALOG_LEVEL_SMPTE": 1,
+      "DV_AUDIO_ANALOG_LEVEL_EBU": 2
+    }
+  },
+  "sections": {
+    "S00": {
+      "name": "SystemStatus",
+      "controls": {
+        "0x0000": {
+          "full_cid": "0x00000000",
+          "raw_offset": "0x000c",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 2,
+          "live_hex": "0x00000002"
+        },
+        "0x0001": {
+          "full_cid": "0x00000001",
+          "raw_offset": "0x0010",
+          "type": "uint",
+          "min": 0,
+          "max": 9999999,
+          "properties": [],
+          "live_value": 8,
+          "live_hex": "0x00000008"
+        },
+        "0x0002": {
+          "full_cid": "0x00000002",
+          "raw_offset": "0x0014",
+          "type": "uint",
+          "min": 0,
+          "max": 9999999,
+          "properties": [],
+          "live_value": 101,
+          "live_hex": "0x00000065"
+        },
+        "0x0003": {
+          "full_cid": "0x00000003",
+          "raw_offset": "0x0018",
+          "type": "uint",
+          "min": 0,
+          "max": 9999999,
+          "properties": [],
+          "live_value": 17235975,
+          "live_hex": "0x01070007"
+        },
+        "0x0004": {
+          "full_cid": "0x00000004",
+          "raw_offset": "0x001c",
+          "type": "uint",
+          "min": 0,
+          "max": 9999999,
+          "properties": [],
+          "live_value": 2686453527,
+          "live_hex": "0xa0200717"
+        },
+        "0x0005": {
+          "full_cid": "0x00000005",
+          "raw_offset": "0x0020",
+          "type": "uint",
+          "min": 0,
+          "max": 9999999,
+          "properties": [],
+          "live_value": 256,
+          "live_hex": "0x00000100"
+        },
+        "0x0006": {
+          "full_cid": "0x00000006",
+          "raw_offset": "0x0024",
+          "type": "uint",
+          "min": 0,
+          "max": 9999999,
+          "properties": [],
+          "live_value": 2,
+          "live_hex": "0x00000002"
+        },
+        "0x0007": {
+          "full_cid": "0x00000007",
+          "raw_offset": "0x0028",
+          "type": "uint",
+          "min": 0,
+          "max": 9999999,
+          "properties": [],
+          "live_value": 1,
+          "live_hex": "0x00000001"
+        },
+        "0x0008": {
+          "full_cid": "0x00000008",
+          "raw_offset": "0x0000",
+          "type": "uint",
+          "min": 0,
+          "max": 20,
+          "properties": [],
+          "live_value": 1,
+          "live_hex": "0x00000001"
+        },
+        "0x0009": {
+          "full_cid": "0x00000009",
+          "raw_offset": "0x0004",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 7,
+          "live_hex": "0x00000007"
+        },
+        "0x000a": {
+          "full_cid": "0x0000000a",
+          "raw_offset": "0x0038",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000b": {
+          "full_cid": "0x0000000b",
+          "raw_offset": "0x003c",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000c": {
+          "full_cid": "0x0000000c",
+          "raw_offset": "0x0040",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000d": {
+          "full_cid": "0x0000000d",
+          "raw_offset": "0x0044",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 5,
+          "live_hex": "0x00000005"
+        },
+        "0x000e": {
+          "full_cid": "0x0000000e",
+          "raw_offset": "0x0048",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000f": {
+          "full_cid": "0x0000000f",
+          "raw_offset": "0x004c",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0010": {
+          "full_cid": "0x00000010",
+          "raw_offset": "0x0050",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0011": {
+          "full_cid": "0x00000011",
+          "raw_offset": "0x0054",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0012": {
+          "full_cid": "0x00000012",
+          "raw_offset": "0x0058",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0013": {
+          "full_cid": "0x00000013",
+          "raw_offset": "0x005c",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0014": {
+          "full_cid": "0x00000014",
+          "raw_offset": "0x0060",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0015": {
+          "full_cid": "0x00000015",
+          "raw_offset": "0x0064",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0016": {
+          "full_cid": "0x00000016",
+          "raw_offset": "0x0068",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0017": {
+          "full_cid": "0x00000017",
+          "raw_offset": "0x006c",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0018": {
+          "full_cid": "0x00000018",
+          "raw_offset": "0x0070",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0019": {
+          "full_cid": "0x00000019",
+          "raw_offset": "0x0074",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x001a": {
+          "full_cid": "0x0000001a",
+          "raw_offset": "0x0078",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x001b": {
+          "full_cid": "0x0000001b",
+          "raw_offset": "0x007c",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x001c": {
+          "full_cid": "0x0000001c",
+          "raw_offset": "0x0080",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x001d": {
+          "full_cid": "0x0000001d",
+          "raw_offset": "0x0084",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x001e": {
+          "full_cid": "0x0000001e",
+          "raw_offset": "0x0088",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 3,
+          "live_hex": "0x00000003"
+        },
+        "0x001f": {
+          "full_cid": "0x0000001f",
+          "raw_offset": "0x008c",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 1,
+          "live_hex": "0x00000001"
+        },
+        "0x0020": {
+          "full_cid": "0x00000020",
+          "raw_offset": "0x0090",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0021": {
+          "full_cid": "0x00000021",
+          "raw_offset": "0x0094",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0022": {
+          "full_cid": "0x00000022",
+          "raw_offset": "0x0098",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0023": {
+          "full_cid": "0x00000023",
+          "raw_offset": "0x009c",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0024": {
+          "full_cid": "0x00000024",
+          "raw_offset": "0x00a0",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0025": {
+          "full_cid": "0x00000025",
+          "raw_offset": "0x00a4",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0026": {
+          "full_cid": "0x00000026",
+          "raw_offset": "0x00a8",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0027": {
+          "full_cid": "0x00000027",
+          "raw_offset": "0x00ac",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0028": {
+          "full_cid": "0x00000028",
+          "raw_offset": "0x0034",
+          "type": "uint",
+          "min": 0,
+          "max": 9999999,
+          "properties": [
+            "freeSpaceInfo",
+            "importClipState"
+          ],
+          "live_value": 665,
+          "live_hex": "0x00000299"
+        }
+      }
+    },
+    "S01": {
+      "name": "SystemConfig",
+      "controls": {
+        "0x0000": {
+          "full_cid": "0x00010000",
+          "raw_offset": "0x00b0",
+          "type": "uint",
+          "min": 0,
+          "max": 10,
+          "properties": [
+            "HdStandard"
+          ],
+          "live_value": 2,
+          "live_hex": "0x00000002"
+        },
+        "0x0001": {
+          "full_cid": "0x00010001",
+          "raw_offset": "0x00b4",
+          "type": "uint",
+          "min": 0,
+          "max": 2,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0002": {
+          "full_cid": "0x00010002",
+          "raw_offset": "0x00b8",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0003": {
+          "full_cid": "0x00010003",
+          "raw_offset": "0x00bc",
+          "type": "uint",
+          "min": 0,
+          "max": 8,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0004": {
+          "full_cid": "0x00010004",
+          "raw_offset": "0x00c0",
+          "type": "uint",
+          "min": 0,
+          "max": 9999,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0005": {
+          "full_cid": "0x00010005",
+          "raw_offset": "0x00c4",
+          "type": "uint",
+          "min": 0,
+          "max": 9999,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0006": {
+          "full_cid": "0x00010006",
+          "raw_offset": "0x00c8",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [
+            "isConnectHost",
+            "useStaticIP"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0007": {
+          "full_cid": "0x00010007",
+          "raw_offset": "0x00cc",
+          "type": "uint",
+          "min": 0,
+          "max": 4294967295,
+          "properties": [
+            "ipAddr"
+          ],
+          "live_value": 168430172,
+          "live_hex": "0x0a0a0a5c"
+        },
+        "0x0008": {
+          "full_cid": "0x00010008",
+          "raw_offset": "0x00d0",
+          "type": "uint",
+          "min": 0,
+          "max": 4294967295,
+          "properties": [
+            "netMask"
+          ],
+          "live_value": 4294967040,
+          "live_hex": "0xffffff00"
+        },
+        "0x0009": {
+          "full_cid": "0x00010009",
+          "raw_offset": "0x00d4",
+          "type": "uint",
+          "min": 0,
+          "max": 4294967295,
+          "properties": [
+            "gateway"
+          ],
+          "live_value": 3232235777,
+          "live_hex": "0xc0a80101"
+        },
+        "0x000a": {
+          "full_cid": "0x0001000a",
+          "raw_offset": "0x00d8",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 906498310,
+          "live_hex": "0x36081106"
+        },
+        "0x000b": {
+          "full_cid": "0x0001000b",
+          "raw_offset": "0x00dc",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 7,
+          "live_hex": "0x00000007"
+        },
+        "0x000c": {
+          "full_cid": "0x0001000c",
+          "raw_offset": "0x00e0",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000d": {
+          "full_cid": "0x0001000d",
+          "raw_offset": "0x00e4",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000e": {
+          "full_cid": "0x0001000e",
+          "raw_offset": "0x00e8",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000f": {
+          "full_cid": "0x0001000f",
+          "raw_offset": "0x00ec",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0010": {
+          "full_cid": "0x00010010",
+          "raw_offset": "0x00f0",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 1,
+          "live_hex": "0x00000001"
+        },
+        "0x0011": {
+          "full_cid": "0x00010011",
+          "raw_offset": "0x00f4",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0012": {
+          "full_cid": "0x00010012",
+          "raw_offset": "0x00f8",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [
+            "autoSave"
+          ],
+          "live_value": 1,
+          "live_hex": "0x00000001"
+        },
+        "0x0013": {
+          "full_cid": "0x00010013",
+          "raw_offset": "0x00fc",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0014": {
+          "full_cid": "0x00010014",
+          "raw_offset": "0x0100",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 1,
+          "live_hex": "0x00000001"
+        }
+      }
+    },
+    "S02": {
+      "name": "Switcher",
+      "controls": {
+        "0x0000": {
+          "full_cid": "0x00020000",
+          "raw_offset": "0x0108",
+          "type": "uint",
+          "min": 1,
+          "max": 99,
+          "properties": [
+            "wipePatternNum"
+          ],
+          "live_value": 1,
+          "live_hex": "0x00000001"
+        },
+        "0x0001": {
+          "full_cid": "0x00020001",
+          "raw_offset": "0x010c",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "wipeLevel"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0002": {
+          "full_cid": "0x00020002",
+          "raw_offset": "0x0110",
+          "type": "float",
+          "min": "-16",
+          "max": "16",
+          "properties": [
+            "wipePositionX"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0003": {
+          "full_cid": "0x00020003",
+          "raw_offset": "0x0114",
+          "type": "float",
+          "min": "-16",
+          "max": "16",
+          "properties": [
+            "wipePositionY"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0004": {
+          "full_cid": "0x00020004",
+          "raw_offset": "0x0118",
+          "type": "float",
+          "min": "-16",
+          "max": "16",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0005": {
+          "full_cid": "0x00020005",
+          "raw_offset": "0x011c",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "wipeSoft"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0006": {
+          "full_cid": "0x00020006",
+          "raw_offset": "0x0120",
+          "type": "float",
+          "min": "-100",
+          "max": "100",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0007": {
+          "full_cid": "0x00020007",
+          "raw_offset": "0x0124",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0008": {
+          "full_cid": "0x00020008",
+          "raw_offset": "0x0128",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "wipeBorderWidth"
+          ],
+          "live_value": 1065353216,
+          "live_hex": "0x3f800000"
+        },
+        "0x0009": {
+          "full_cid": "0x00020009",
+          "raw_offset": "0x012c",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [
+            "wipeBorderEnable"
+          ],
+          "live_value": 1,
+          "live_hex": "0x00000001"
+        },
+        "0x000a": {
+          "full_cid": "0x0002000a",
+          "raw_offset": "0x0130",
+          "type": "float",
+          "min": "0",
+          "max": "360",
+          "properties": [
+            "wipeBorderHue"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000b": {
+          "full_cid": "0x0002000b",
+          "raw_offset": "0x0138",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "wipeBorderSat"
+          ],
+          "live_value": 1117782016,
+          "live_hex": "0x42a00000"
+        },
+        "0x000c": {
+          "full_cid": "0x0002000c",
+          "raw_offset": "0x0134",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "wipeBorderLuma"
+          ],
+          "live_value": 1120403456,
+          "live_hex": "0x42c80000"
+        },
+        "0x000d": {
+          "full_cid": "0x0002000d",
+          "raw_offset": "0x013c",
+          "type": "uint",
+          "min": 0,
+          "max": 20,
+          "properties": [
+            "wipeBorderSource"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000e": {
+          "full_cid": "0x0002000e",
+          "raw_offset": "0x0140",
+          "type": "float",
+          "min": "0",
+          "max": "360",
+          "properties": [
+            "wipeShadeHue"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000f": {
+          "full_cid": "0x0002000f",
+          "raw_offset": "0x0148",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "wipeShadeSat"
+          ],
+          "live_value": 1117782016,
+          "live_hex": "0x42a00000"
+        },
+        "0x0010": {
+          "full_cid": "0x00020010",
+          "raw_offset": "0x0144",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "wipeShadeLuma"
+          ],
+          "live_value": 1120403456,
+          "live_hex": "0x42c80000"
+        },
+        "0x0011": {
+          "full_cid": "0x00020011",
+          "raw_offset": "0x014c",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "wipeShadeSoft"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0012": {
+          "full_cid": "0x00020012",
+          "raw_offset": "0x0150",
+          "type": "float",
+          "min": "-100",
+          "max": "100",
+          "properties": [
+            "wipeShadePos"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0013": {
+          "full_cid": "0x00020013",
+          "raw_offset": "0x0154",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [
+            "Key1.keyerControlLift",
+            "Key1.keyerControlGain",
+            "Key1.keyerControlOpacity",
+            "Key1.keyerControlInvert",
+            "Key1.linearOpacity"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0014": {
+          "full_cid": "0x00020014",
+          "raw_offset": "0x0158",
+          "type": "uint",
+          "min": 0,
+          "max": 22,
+          "properties": [],
+          "live_value": 1,
+          "live_hex": "0x00000001"
+        },
+        "0x0015": {
+          "full_cid": "0x00020015",
+          "raw_offset": "0x015c",
+          "type": "uint",
+          "min": 0,
+          "max": 22,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0016": {
+          "full_cid": "0x00020016",
+          "raw_offset": "0x0160",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 1120403456,
+          "live_hex": "0x42c80000"
+        },
+        "0x0017": {
+          "full_cid": "0x00020017",
+          "raw_offset": "0x0164",
+          "type": "float",
+          "min": "-100",
+          "max": "100",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0018": {
+          "full_cid": "0x00020018",
+          "raw_offset": "0x0168",
+          "type": "float",
+          "min": "0",
+          "max": "16",
+          "properties": [],
+          "live_value": 1065353216,
+          "live_hex": "0x3f800000"
+        },
+        "0x0019": {
+          "full_cid": "0x00020019",
+          "raw_offset": "0x016c",
+          "type": "uint",
+          "min": 0,
+          "max": 2,
+          "properties": [],
+          "live_value": 2,
+          "live_hex": "0x00000002"
+        },
+        "0x001a": {
+          "full_cid": "0x0002001a",
+          "raw_offset": "0x0170",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x001b": {
+          "full_cid": "0x0002001b",
+          "raw_offset": "0x0174",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x001c": {
+          "full_cid": "0x0002001c",
+          "raw_offset": "0x0178",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x001d": {
+          "full_cid": "0x0002001d",
+          "raw_offset": "0x017c",
+          "type": "float",
+          "min": "0",
+          "max": "360",
+          "properties": [
+            "Key1.keyerMatteHue"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x001e": {
+          "full_cid": "0x0002001e",
+          "raw_offset": "0x0184",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Key1.keyerMatteSat"
+          ],
+          "live_value": 1117782016,
+          "live_hex": "0x42a00000"
+        },
+        "0x001f": {
+          "full_cid": "0x0002001f",
+          "raw_offset": "0x0180",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Key1.keyerMatteLuma"
+          ],
+          "live_value": 1120403456,
+          "live_hex": "0x42c80000"
+        },
+        "0x0020": {
+          "full_cid": "0x00020020",
+          "raw_offset": "0x0188",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 1,
+          "live_hex": "0x00000001"
+        },
+        "0x0021": {
+          "full_cid": "0x00020021",
+          "raw_offset": "0x018c",
+          "type": "float",
+          "min": "0",
+          "max": "360",
+          "properties": [
+            "Key1.chromaBgnMatteHue"
+          ],
+          "live_value": 1121714176,
+          "live_hex": "0x42dc0000"
+        },
+        "0x0022": {
+          "full_cid": "0x00020022",
+          "raw_offset": "0x0194",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 1117782016,
+          "live_hex": "0x42a00000"
+        },
+        "0x0023": {
+          "full_cid": "0x00020023",
+          "raw_offset": "0x0190",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Key1.chromaBgnMatteLuma"
+          ],
+          "live_value": 1117782016,
+          "live_hex": "0x42a00000"
+        },
+        "0x0024": {
+          "full_cid": "0x00020024",
+          "raw_offset": "0x0198",
+          "type": "float",
+          "min": "0",
+          "max": "360",
+          "properties": [
+            "Key1.chromaKeyAcc"
+          ],
+          "live_value": 1126170624,
+          "live_hex": "0x43200000"
+        },
+        "0x0025": {
+          "full_cid": "0x00020025",
+          "raw_offset": "0x019c",
+          "type": "float",
+          "min": "-100",
+          "max": "100",
+          "properties": [
+            "Key1.chromaKeyBgndLevel"
+          ],
+          "live_value": 1101004800,
+          "live_hex": "0x41a00000"
+        },
+        "0x0026": {
+          "full_cid": "0x00020026",
+          "raw_offset": "0x01a0",
+          "type": "float",
+          "min": "-100",
+          "max": "100",
+          "properties": [
+            "Key1.chromaKeyFgndLevel"
+          ],
+          "live_value": 1092616192,
+          "live_hex": "0x41200000"
+        },
+        "0x0027": {
+          "full_cid": "0x00020027",
+          "raw_offset": "0x01a4",
+          "type": "float",
+          "min": "0",
+          "max": "360",
+          "properties": [
+            "Key1.chromaKeyChromaAcc"
+          ],
+          "live_value": 1126170624,
+          "live_hex": "0x43200000"
+        },
+        "0x0028": {
+          "full_cid": "0x00020028",
+          "raw_offset": "0x01a8",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Key1.chromaKeyChromaSup"
+          ],
+          "live_value": 1077936128,
+          "live_hex": "0x40400000"
+        },
+        "0x0029": {
+          "full_cid": "0x00020029",
+          "raw_offset": "0x01ac",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Key1.keyHightLight"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x002a": {
+          "full_cid": "0x0002002a",
+          "raw_offset": "0x01b0",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Key1.keyLowLight"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x002b": {
+          "full_cid": "0x0002002b",
+          "raw_offset": "0x01b4",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [
+            "Key1.chromaBgnSuppress"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x002c": {
+          "full_cid": "0x0002002c",
+          "raw_offset": "0x01b8",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Key1.maskLeft"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x002d": {
+          "full_cid": "0x0002002d",
+          "raw_offset": "0x01bc",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Key1.maskRight"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x002e": {
+          "full_cid": "0x0002002e",
+          "raw_offset": "0x01c0",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Key1.maskTop"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x002f": {
+          "full_cid": "0x0002002f",
+          "raw_offset": "0x01c4",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Key1.maskBottom"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0030": {
+          "full_cid": "0x00020030",
+          "raw_offset": "0x01c8",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [
+            "Key1.maskEnable"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0031": {
+          "full_cid": "0x00020031",
+          "raw_offset": "0x01cc",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [
+            "Key2.keyerControlLift",
+            "Key2.keyerControlGain",
+            "Key2.keyerControlOpacity",
+            "Key2.keyerControlInvert",
+            "Key2.linearOpacity"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0032": {
+          "full_cid": "0x00020032",
+          "raw_offset": "0x01d0",
+          "type": "uint",
+          "min": 0,
+          "max": 22,
+          "properties": [],
+          "live_value": 5,
+          "live_hex": "0x00000005"
+        },
+        "0x0033": {
+          "full_cid": "0x00020033",
+          "raw_offset": "0x01d4",
+          "type": "uint",
+          "min": 0,
+          "max": 22,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0034": {
+          "full_cid": "0x00020034",
+          "raw_offset": "0x01d8",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 1120403456,
+          "live_hex": "0x42c80000"
+        },
+        "0x0035": {
+          "full_cid": "0x00020035",
+          "raw_offset": "0x01dc",
+          "type": "float",
+          "min": "-100",
+          "max": "100",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0036": {
+          "full_cid": "0x00020036",
+          "raw_offset": "0x01e0",
+          "type": "float",
+          "min": "0",
+          "max": "16",
+          "properties": [],
+          "live_value": 1065353216,
+          "live_hex": "0x3f800000"
+        },
+        "0x0037": {
+          "full_cid": "0x00020037",
+          "raw_offset": "0x01e4",
+          "type": "uint",
+          "min": 0,
+          "max": 2,
+          "properties": [],
+          "live_value": 3,
+          "live_hex": "0x00000003"
+        },
+        "0x0038": {
+          "full_cid": "0x00020038",
+          "raw_offset": "0x01e8",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0039": {
+          "full_cid": "0x00020039",
+          "raw_offset": "0x01ec",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 2,
+          "live_hex": "0x00000002"
+        },
+        "0x003a": {
+          "full_cid": "0x0002003a",
+          "raw_offset": "0x01f0",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x003b": {
+          "full_cid": "0x0002003b",
+          "raw_offset": "0x01f4",
+          "type": "float",
+          "min": "0",
+          "max": "360",
+          "properties": [
+            "Key2.keyerMatteHue"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x003c": {
+          "full_cid": "0x0002003c",
+          "raw_offset": "0x01fc",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Key2.keyerMatteSat"
+          ],
+          "live_value": 1117782016,
+          "live_hex": "0x42a00000"
+        },
+        "0x003d": {
+          "full_cid": "0x0002003d",
+          "raw_offset": "0x01f8",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Key2.keyerMatteLuma"
+          ],
+          "live_value": 1120403456,
+          "live_hex": "0x42c80000"
+        },
+        "0x003e": {
+          "full_cid": "0x0002003e",
+          "raw_offset": "0x0200",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x003f": {
+          "full_cid": "0x0002003f",
+          "raw_offset": "0x0204",
+          "type": "float",
+          "min": "0",
+          "max": "360",
+          "properties": [
+            "Key2.chromaBgnMatteHue"
+          ],
+          "live_value": 1121714176,
+          "live_hex": "0x42dc0000"
+        },
+        "0x0040": {
+          "full_cid": "0x00020040",
+          "raw_offset": "0x020c",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 1117782016,
+          "live_hex": "0x42a00000"
+        },
+        "0x0041": {
+          "full_cid": "0x00020041",
+          "raw_offset": "0x0208",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Key2.chromaBgnMatteLuma"
+          ],
+          "live_value": 1117782016,
+          "live_hex": "0x42a00000"
+        },
+        "0x0042": {
+          "full_cid": "0x00020042",
+          "raw_offset": "0x0210",
+          "type": "float",
+          "min": "0",
+          "max": "360",
+          "properties": [
+            "Key2.chromaKeyAcc"
+          ],
+          "live_value": 1126170624,
+          "live_hex": "0x43200000"
+        },
+        "0x0043": {
+          "full_cid": "0x00020043",
+          "raw_offset": "0x0214",
+          "type": "float",
+          "min": "-100",
+          "max": "100",
+          "properties": [
+            "Key2.chromaKeyBgndLevel"
+          ],
+          "live_value": 1101004800,
+          "live_hex": "0x41a00000"
+        },
+        "0x0044": {
+          "full_cid": "0x00020044",
+          "raw_offset": "0x0218",
+          "type": "float",
+          "min": "-100",
+          "max": "100",
+          "properties": [
+            "Key2.chromaKeyFgndLevel"
+          ],
+          "live_value": 1092616192,
+          "live_hex": "0x41200000"
+        },
+        "0x0045": {
+          "full_cid": "0x00020045",
+          "raw_offset": "0x021c",
+          "type": "float",
+          "min": "0",
+          "max": "360",
+          "properties": [
+            "Key2.chromaKeyChromaAcc"
+          ],
+          "live_value": 1126170624,
+          "live_hex": "0x43200000"
+        },
+        "0x0046": {
+          "full_cid": "0x00020046",
+          "raw_offset": "0x0220",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Key2.chromaKeyChromaSup"
+          ],
+          "live_value": 1077936128,
+          "live_hex": "0x40400000"
+        },
+        "0x0047": {
+          "full_cid": "0x00020047",
+          "raw_offset": "0x0224",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Key2.keyHightLight"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0048": {
+          "full_cid": "0x00020048",
+          "raw_offset": "0x0228",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Key2.keyLowLight"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0049": {
+          "full_cid": "0x00020049",
+          "raw_offset": "0x022c",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [
+            "Key2.chromaBgnSuppress"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x004a": {
+          "full_cid": "0x0002004a",
+          "raw_offset": "0x0230",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Key2.maskLeft"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x004b": {
+          "full_cid": "0x0002004b",
+          "raw_offset": "0x0234",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Key2.maskRight"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x004c": {
+          "full_cid": "0x0002004c",
+          "raw_offset": "0x0238",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Key2.maskTop"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x004d": {
+          "full_cid": "0x0002004d",
+          "raw_offset": "0x023c",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Key2.maskBottom"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x004e": {
+          "full_cid": "0x0002004e",
+          "raw_offset": "0x0240",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [
+            "Key2.maskEnable"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x004f": {
+          "full_cid": "0x0002004f",
+          "raw_offset": "0x0244",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 1,
+          "live_hex": "0x00000001"
+        },
+        "0x0050": {
+          "full_cid": "0x00020050",
+          "raw_offset": "0x0248",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0051": {
+          "full_cid": "0x00020051",
+          "raw_offset": "0x024c",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0052": {
+          "full_cid": "0x00020052",
+          "raw_offset": "0x0250",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0053": {
+          "full_cid": "0x00020053",
+          "raw_offset": "0x0254",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0054": {
+          "full_cid": "0x00020054",
+          "raw_offset": "0x0258",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0055": {
+          "full_cid": "0x00020055",
+          "raw_offset": "0x025c",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0056": {
+          "full_cid": "0x00020056",
+          "raw_offset": "0x0260",
+          "type": "uint",
+          "min": 0,
+          "max": 15,
+          "properties": [],
+          "live_value": 4,
+          "live_hex": "0x00000004"
+        },
+        "0x0057": {
+          "full_cid": "0x00020057",
+          "raw_offset": "0x0264",
+          "type": "uint",
+          "min": 0,
+          "max": 15,
+          "properties": [],
+          "live_value": 4,
+          "live_hex": "0x00000004"
+        },
+        "0x0058": {
+          "full_cid": "0x00020058",
+          "raw_offset": "0x0268",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0059": {
+          "full_cid": "0x00020059",
+          "raw_offset": "0x0578",
+          "type": "uint",
+          "min": 1,
+          "max": 1000,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x005a": {
+          "full_cid": "0x0002005a",
+          "raw_offset": "0x026c",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x005b": {
+          "full_cid": "0x0002005b",
+          "raw_offset": "0x0270",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [
+            "DSK1.keyerControlLift",
+            "DSK1.keyerControlGain",
+            "DSK1.keyerControlOpacity",
+            "DSK1.keyerControlInvert",
+            "DSK1.linearOpacity"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x005c": {
+          "full_cid": "0x0002005c",
+          "raw_offset": "0x0274",
+          "type": "uint",
+          "min": 0,
+          "max": 22,
+          "properties": [],
+          "live_value": 1,
+          "live_hex": "0x00000001"
+        },
+        "0x005d": {
+          "full_cid": "0x0002005d",
+          "raw_offset": "0x0278",
+          "type": "uint",
+          "min": 0,
+          "max": 22,
+          "properties": [],
+          "live_value": 2,
+          "live_hex": "0x00000002"
+        },
+        "0x005e": {
+          "full_cid": "0x0002005e",
+          "raw_offset": "0x027c",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 1120403456,
+          "live_hex": "0x42c80000"
+        },
+        "0x005f": {
+          "full_cid": "0x0002005f",
+          "raw_offset": "0x0280",
+          "type": "float",
+          "min": "-100",
+          "max": "100",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0060": {
+          "full_cid": "0x00020060",
+          "raw_offset": "0x0284",
+          "type": "float",
+          "min": "0",
+          "max": "16",
+          "properties": [],
+          "live_value": 1065353216,
+          "live_hex": "0x3f800000"
+        },
+        "0x0061": {
+          "full_cid": "0x00020061",
+          "raw_offset": "0x0288",
+          "type": "uint",
+          "min": 0,
+          "max": 2,
+          "properties": [],
+          "live_value": 1,
+          "live_hex": "0x00000001"
+        },
+        "0x0062": {
+          "full_cid": "0x00020062",
+          "raw_offset": "0x028c",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0063": {
+          "full_cid": "0x00020063",
+          "raw_offset": "0x0290",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 1,
+          "live_hex": "0x00000001"
+        },
+        "0x0064": {
+          "full_cid": "0x00020064",
+          "raw_offset": "0x0294",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0065": {
+          "full_cid": "0x00020065",
+          "raw_offset": "0x0298",
+          "type": "float",
+          "min": "0",
+          "max": "360",
+          "properties": [
+            "DSK1.keyerMatteHue"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0066": {
+          "full_cid": "0x00020066",
+          "raw_offset": "0x02a0",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "DSK1.keyerMatteSat"
+          ],
+          "live_value": 1117782016,
+          "live_hex": "0x42a00000"
+        },
+        "0x0067": {
+          "full_cid": "0x00020067",
+          "raw_offset": "0x029c",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "DSK1.keyerMatteLuma"
+          ],
+          "live_value": 1120403456,
+          "live_hex": "0x42c80000"
+        },
+        "0x0068": {
+          "full_cid": "0x00020068",
+          "raw_offset": "0x02d4",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "DSK1.maskLeft"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0069": {
+          "full_cid": "0x00020069",
+          "raw_offset": "0x02d8",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "DSK1.maskRight"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x006a": {
+          "full_cid": "0x0002006a",
+          "raw_offset": "0x02dc",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "DSK1.maskTop"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x006b": {
+          "full_cid": "0x0002006b",
+          "raw_offset": "0x02e0",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "DSK1.maskBottom"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x006c": {
+          "full_cid": "0x0002006c",
+          "raw_offset": "0x02e4",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [
+            "DSK1.maskEnable"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x006d": {
+          "full_cid": "0x0002006d",
+          "raw_offset": "0x02e8",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [
+            "DSK2.keyerControlLift",
+            "DSK2.keyerControlGain",
+            "DSK2.keyerControlOpacity",
+            "DSK2.keyerControlInvert",
+            "DSK2.linearOpacity"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x006e": {
+          "full_cid": "0x0002006e",
+          "raw_offset": "0x02ec",
+          "type": "uint",
+          "min": 0,
+          "max": 22,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x006f": {
+          "full_cid": "0x0002006f",
+          "raw_offset": "0x02f0",
+          "type": "uint",
+          "min": 0,
+          "max": 22,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0070": {
+          "full_cid": "0x00020070",
+          "raw_offset": "0x02f4",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 1120403456,
+          "live_hex": "0x42c80000"
+        },
+        "0x0071": {
+          "full_cid": "0x00020071",
+          "raw_offset": "0x02f8",
+          "type": "float",
+          "min": "-100",
+          "max": "100",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0072": {
+          "full_cid": "0x00020072",
+          "raw_offset": "0x02fc",
+          "type": "float",
+          "min": "0",
+          "max": "16",
+          "properties": [],
+          "live_value": 1065353216,
+          "live_hex": "0x3f800000"
+        },
+        "0x0073": {
+          "full_cid": "0x00020073",
+          "raw_offset": "0x0300",
+          "type": "uint",
+          "min": 0,
+          "max": 2,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0074": {
+          "full_cid": "0x00020074",
+          "raw_offset": "0x0304",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0075": {
+          "full_cid": "0x00020075",
+          "raw_offset": "0x0308",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0076": {
+          "full_cid": "0x00020076",
+          "raw_offset": "0x030c",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0077": {
+          "full_cid": "0x00020077",
+          "raw_offset": "0x0310",
+          "type": "float",
+          "min": "0",
+          "max": "360",
+          "properties": [
+            "DSK2.keyerMatteHue"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0078": {
+          "full_cid": "0x00020078",
+          "raw_offset": "0x0318",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "DSK2.keyerMatteSat"
+          ],
+          "live_value": 1117782016,
+          "live_hex": "0x42a00000"
+        },
+        "0x0079": {
+          "full_cid": "0x00020079",
+          "raw_offset": "0x0314",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "DSK2.keyerMatteLuma"
+          ],
+          "live_value": 1120403456,
+          "live_hex": "0x42c80000"
+        },
+        "0x007a": {
+          "full_cid": "0x0002007a",
+          "raw_offset": "0x034c",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "DSK2.maskLeft"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x007b": {
+          "full_cid": "0x0002007b",
+          "raw_offset": "0x0350",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "DSK2.maskRight"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x007c": {
+          "full_cid": "0x0002007c",
+          "raw_offset": "0x0354",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "DSK2.maskTop"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x007d": {
+          "full_cid": "0x0002007d",
+          "raw_offset": "0x0358",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "DSK2.maskBottom"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x007e": {
+          "full_cid": "0x0002007e",
+          "raw_offset": "0x035c",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [
+            "DSK2.maskEnable"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x007f": {
+          "full_cid": "0x0002007f",
+          "raw_offset": "0x0360",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0080": {
+          "full_cid": "0x00020080",
+          "raw_offset": "0x0364",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0081": {
+          "full_cid": "0x00020081",
+          "raw_offset": "0x0368",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0082": {
+          "full_cid": "0x00020082",
+          "raw_offset": "0x036c",
+          "type": "float",
+          "min": "0",
+          "max": "360",
+          "properties": [
+            "busMatteHue"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0083": {
+          "full_cid": "0x00020083",
+          "raw_offset": "0x0374",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "busMatteSat"
+          ],
+          "live_value": 1117782016,
+          "live_hex": "0x42a00000"
+        },
+        "0x0084": {
+          "full_cid": "0x00020084",
+          "raw_offset": "0x0370",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "busMatteLuma"
+          ],
+          "live_value": 1120403456,
+          "live_hex": "0x42c80000"
+        },
+        "0x0085": {
+          "full_cid": "0x00020085",
+          "raw_offset": "0x03a0",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0086": {
+          "full_cid": "0x00020086",
+          "raw_offset": "0x03a4",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0087": {
+          "full_cid": "0x00020087",
+          "raw_offset": "0x03a8",
+          "type": "float",
+          "min": "0",
+          "max": "1",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0088": {
+          "full_cid": "0x00020088",
+          "raw_offset": "0x0798",
+          "type": "uint",
+          "min": 0,
+          "max": 27,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0089": {
+          "full_cid": "0x00020089",
+          "raw_offset": "0x079c",
+          "type": "uint",
+          "min": 0,
+          "max": 27,
+          "properties": [],
+          "live_value": 5,
+          "live_hex": "0x00000005"
+        },
+        "0x008a": {
+          "full_cid": "0x0002008a",
+          "raw_offset": "0x07a0",
+          "type": "uint",
+          "min": 0,
+          "max": 27,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x008b": {
+          "full_cid": "0x0002008b",
+          "raw_offset": "0x07a4",
+          "type": "uint",
+          "min": 0,
+          "max": 27,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x008c": {
+          "full_cid": "0x0002008c",
+          "raw_offset": "0x07a8",
+          "type": "uint",
+          "min": 0,
+          "max": 27,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x008d": {
+          "full_cid": "0x0002008d",
+          "raw_offset": "0x07ac",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x008e": {
+          "full_cid": "0x0002008e",
+          "raw_offset": "0x07b8",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [
+            "PiP1.pinpX",
+            "PiP1.pinpY"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x008f": {
+          "full_cid": "0x0002008f",
+          "raw_offset": "0x07bc",
+          "type": "float",
+          "min": "0",
+          "max": "0",
+          "properties": [],
+          "live_value": 1045220557,
+          "live_hex": "0x3e4ccccd"
+        },
+        "0x0090": {
+          "full_cid": "0x00020090",
+          "raw_offset": "0x07c0",
+          "type": "float",
+          "min": "0",
+          "max": "0",
+          "properties": [],
+          "live_value": 1036831949,
+          "live_hex": "0x3dcccccd"
+        },
+        "0x0091": {
+          "full_cid": "0x00020091",
+          "raw_offset": "0x07c4",
+          "type": "float",
+          "min": "0",
+          "max": "0",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0092": {
+          "full_cid": "0x00020092",
+          "raw_offset": "0x07d0",
+          "type": "float",
+          "min": "0",
+          "max": "0",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0093": {
+          "full_cid": "0x00020093",
+          "raw_offset": "0x07e0",
+          "type": "float",
+          "min": "0",
+          "max": "16",
+          "properties": [],
+          "live_value": 1065353216,
+          "live_hex": "0x3f800000"
+        },
+        "0x0094": {
+          "full_cid": "0x00020094",
+          "raw_offset": "0x07e4",
+          "type": "float",
+          "min": "0",
+          "max": "16",
+          "properties": [],
+          "live_value": 1065353216,
+          "live_hex": "0x3f800000"
+        },
+        "0x0095": {
+          "full_cid": "0x00020095",
+          "raw_offset": "0x07e8",
+          "type": "float",
+          "min": "0",
+          "max": "16",
+          "properties": [
+            "PiP1.pinpZ"
+          ],
+          "live_value": 1053609165,
+          "live_hex": "0x3ecccccd"
+        },
+        "0x0096": {
+          "full_cid": "0x00020096",
+          "raw_offset": "0x07f0",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "PiP1.pinpCropSize"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0097": {
+          "full_cid": "0x00020097",
+          "raw_offset": "0x07f4",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "PiP1.pinpCropLeft"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0098": {
+          "full_cid": "0x00020098",
+          "raw_offset": "0x07f8",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "PiP1.pinpCropRight"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0099": {
+          "full_cid": "0x00020099",
+          "raw_offset": "0x07fc",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "PiP1.pinpCropTop"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x009a": {
+          "full_cid": "0x0002009a",
+          "raw_offset": "0x0800",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "PiP1.pinpCropBottom"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x009b": {
+          "full_cid": "0x0002009b",
+          "raw_offset": "0x0804",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x009c": {
+          "full_cid": "0x0002009c",
+          "raw_offset": "0x0808",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "PiP1.pinpBorderSize"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x009d": {
+          "full_cid": "0x0002009d",
+          "raw_offset": "0x080c",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x009e": {
+          "full_cid": "0x0002009e",
+          "raw_offset": "0x0810",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x009f": {
+          "full_cid": "0x0002009f",
+          "raw_offset": "0x0814",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00a0": {
+          "full_cid": "0x000200a0",
+          "raw_offset": "0x0818",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00a1": {
+          "full_cid": "0x000200a1",
+          "raw_offset": "0x081c",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00a2": {
+          "full_cid": "0x000200a2",
+          "raw_offset": "0x0820",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00a3": {
+          "full_cid": "0x000200a3",
+          "raw_offset": "0x0824",
+          "type": "float",
+          "min": "0",
+          "max": "360",
+          "properties": [
+            "PiP1.pinpBorderHue"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00a4": {
+          "full_cid": "0x000200a4",
+          "raw_offset": "0x082c",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "PiP1.pinpBorderSat"
+          ],
+          "live_value": 1117782016,
+          "live_hex": "0x42a00000"
+        },
+        "0x00a5": {
+          "full_cid": "0x000200a5",
+          "raw_offset": "0x0828",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "PiP1.pinpBorderLuma"
+          ],
+          "live_value": 1120403456,
+          "live_hex": "0x42c80000"
+        },
+        "0x00a6": {
+          "full_cid": "0x000200a6",
+          "raw_offset": "0x0830",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [
+            "PiP2.pinpX",
+            "PiP2.pinpY"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00a7": {
+          "full_cid": "0x000200a7",
+          "raw_offset": "0x0834",
+          "type": "float",
+          "min": "0",
+          "max": "0",
+          "properties": [
+            "pinpLiteX"
+          ],
+          "live_value": 1048576000,
+          "live_hex": "0x3e800000"
+        },
+        "0x00a8": {
+          "full_cid": "0x000200a8",
+          "raw_offset": "0x0838",
+          "type": "float",
+          "min": "0",
+          "max": "0",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00a9": {
+          "full_cid": "0x000200a9",
+          "raw_offset": "0x083c",
+          "type": "float",
+          "min": "0",
+          "max": "0",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00aa": {
+          "full_cid": "0x000200aa",
+          "raw_offset": "0x0848",
+          "type": "float",
+          "min": "0",
+          "max": "0",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00ab": {
+          "full_cid": "0x000200ab",
+          "raw_offset": "0x0858",
+          "type": "float",
+          "min": "0",
+          "max": "16",
+          "properties": [],
+          "live_value": 1065353216,
+          "live_hex": "0x3f800000"
+        },
+        "0x00ac": {
+          "full_cid": "0x000200ac",
+          "raw_offset": "0x085c",
+          "type": "float",
+          "min": "0",
+          "max": "16",
+          "properties": [],
+          "live_value": 1065353216,
+          "live_hex": "0x3f800000"
+        },
+        "0x00ad": {
+          "full_cid": "0x000200ad",
+          "raw_offset": "0x0860",
+          "type": "float",
+          "min": "0",
+          "max": "16",
+          "properties": [
+            "PiP2.pinpZ"
+          ],
+          "live_value": 1065353216,
+          "live_hex": "0x3f800000"
+        },
+        "0x00ae": {
+          "full_cid": "0x000200ae",
+          "raw_offset": "0x0868",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "PiP2.pinpCropSize",
+            "pinpLiteCropSize"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00af": {
+          "full_cid": "0x000200af",
+          "raw_offset": "0x086c",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "PiP2.pinpCropLeft",
+            "pinpLiteCropLeft"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00b0": {
+          "full_cid": "0x000200b0",
+          "raw_offset": "0x0870",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "PiP2.pinpCropRight",
+            "pinpLiteCropRight"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00b1": {
+          "full_cid": "0x000200b1",
+          "raw_offset": "0x0874",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "PiP2.pinpCropTop",
+            "pinpLiteCropTop"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00b2": {
+          "full_cid": "0x000200b2",
+          "raw_offset": "0x0878",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "PiP2.pinpCropBottom",
+            "pinpLiteCropBottom"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00b3": {
+          "full_cid": "0x000200b3",
+          "raw_offset": "0x087c",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00b4": {
+          "full_cid": "0x000200b4",
+          "raw_offset": "0x0880",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "PiP2.pinpBorderSize",
+            "pinpLiteBorderSize"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00b5": {
+          "full_cid": "0x000200b5",
+          "raw_offset": "0x0884",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00b6": {
+          "full_cid": "0x000200b6",
+          "raw_offset": "0x0888",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00b7": {
+          "full_cid": "0x000200b7",
+          "raw_offset": "0x088c",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00b8": {
+          "full_cid": "0x000200b8",
+          "raw_offset": "0x0890",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00b9": {
+          "full_cid": "0x000200b9",
+          "raw_offset": "0x0894",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00ba": {
+          "full_cid": "0x000200ba",
+          "raw_offset": "0x0898",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00bb": {
+          "full_cid": "0x000200bb",
+          "raw_offset": "0x089c",
+          "type": "float",
+          "min": "0",
+          "max": "360",
+          "properties": [
+            "PiP2.pinpBorderHue",
+            "pinpLiteBorderHue"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00bc": {
+          "full_cid": "0x000200bc",
+          "raw_offset": "0x08a4",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "PiP2.pinpBorderSat",
+            "pinpLiteBorderSat"
+          ],
+          "live_value": 1117782016,
+          "live_hex": "0x42a00000"
+        },
+        "0x00bd": {
+          "full_cid": "0x000200bd",
+          "raw_offset": "0x08a0",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "PiP2.pinpBorderLuma",
+            "pinpLiteBorderLuma"
+          ],
+          "live_value": 1120403456,
+          "live_hex": "0x42c80000"
+        }
+      }
+    },
+    "S03": {
+      "name": "Input",
+      "controls": {
+        "0x0000": {
+          "full_cid": "0x00030000",
+          "input_index": 0,
+          "sub_ctrl": "0x00",
+          "raw_offset": "0x08a8",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Input1.BlackLevel"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0010": {
+          "full_cid": "0x00030010",
+          "input_index": 1,
+          "sub_ctrl": "0x00",
+          "raw_offset": "0x0904",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Input2.BlackLevel"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0020": {
+          "full_cid": "0x00030020",
+          "input_index": 2,
+          "sub_ctrl": "0x00",
+          "raw_offset": "0x0960",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Input3.BlackLevel"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0030": {
+          "full_cid": "0x00030030",
+          "input_index": 3,
+          "sub_ctrl": "0x00",
+          "raw_offset": "0x09bc",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Input4.BlackLevel"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0040": {
+          "full_cid": "0x00030040",
+          "input_index": 4,
+          "sub_ctrl": "0x00",
+          "raw_offset": "0x0a18",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Input5.BlackLevel"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0050": {
+          "full_cid": "0x00030050",
+          "input_index": 5,
+          "sub_ctrl": "0x00",
+          "raw_offset": "0x0a74",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Input6.BlackLevel"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0060": {
+          "full_cid": "0x00030060",
+          "input_index": 6,
+          "sub_ctrl": "0x00",
+          "raw_offset": "0x0ad0",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0070": {
+          "full_cid": "0x00030070",
+          "input_index": 7,
+          "sub_ctrl": "0x00",
+          "raw_offset": "0x0b2c",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0080": {
+          "full_cid": "0x00030080",
+          "input_index": 8,
+          "sub_ctrl": "0x00",
+          "raw_offset": "0x0b88",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0090": {
+          "full_cid": "0x00030090",
+          "input_index": 9,
+          "sub_ctrl": "0x00",
+          "raw_offset": "0x0be4",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00a0": {
+          "full_cid": "0x000300a0",
+          "input_index": 10,
+          "sub_ctrl": "0x00",
+          "raw_offset": "0x0c40",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00b0": {
+          "full_cid": "0x000300b0",
+          "input_index": 11,
+          "sub_ctrl": "0x00",
+          "raw_offset": "0x0c9c",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00c0": {
+          "full_cid": "0x000300c0",
+          "input_index": 12,
+          "sub_ctrl": "0x00",
+          "raw_offset": "0x0cf8",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00d0": {
+          "full_cid": "0x000300d0",
+          "input_index": 13,
+          "sub_ctrl": "0x00",
+          "raw_offset": "0x0d54",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00e0": {
+          "full_cid": "0x000300e0",
+          "input_index": 14,
+          "sub_ctrl": "0x00",
+          "raw_offset": "0x0db0",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00f0": {
+          "full_cid": "0x000300f0",
+          "input_index": 15,
+          "sub_ctrl": "0x00",
+          "raw_offset": "0x0e0c",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0001": {
+          "full_cid": "0x00030001",
+          "input_index": 0,
+          "sub_ctrl": "0x01",
+          "raw_offset": "0x08ac",
+          "type": "float",
+          "min": "0",
+          "max": "16",
+          "properties": [
+            "Input1.ChromaGain"
+          ],
+          "live_value": 1065353216,
+          "live_hex": "0x3f800000"
+        },
+        "0x0011": {
+          "full_cid": "0x00030011",
+          "input_index": 1,
+          "sub_ctrl": "0x01",
+          "raw_offset": "0x0908",
+          "type": "float",
+          "min": "0",
+          "max": "16",
+          "properties": [
+            "Input2.ChromaGain"
+          ],
+          "live_value": 1065353216,
+          "live_hex": "0x3f800000"
+        },
+        "0x0021": {
+          "full_cid": "0x00030021",
+          "input_index": 2,
+          "sub_ctrl": "0x01",
+          "raw_offset": "0x0964",
+          "type": "float",
+          "min": "0",
+          "max": "16",
+          "properties": [
+            "Input3.ChromaGain"
+          ],
+          "live_value": 1065353216,
+          "live_hex": "0x3f800000"
+        },
+        "0x0031": {
+          "full_cid": "0x00030031",
+          "input_index": 3,
+          "sub_ctrl": "0x01",
+          "raw_offset": "0x09c0",
+          "type": "float",
+          "min": "0",
+          "max": "16",
+          "properties": [
+            "Input4.ChromaGain"
+          ],
+          "live_value": 1065353216,
+          "live_hex": "0x3f800000"
+        },
+        "0x0041": {
+          "full_cid": "0x00030041",
+          "input_index": 4,
+          "sub_ctrl": "0x01",
+          "raw_offset": "0x0a1c",
+          "type": "float",
+          "min": "0",
+          "max": "16",
+          "properties": [
+            "Input5.ChromaGain"
+          ],
+          "live_value": 1065353216,
+          "live_hex": "0x3f800000"
+        },
+        "0x0051": {
+          "full_cid": "0x00030051",
+          "input_index": 5,
+          "sub_ctrl": "0x01",
+          "raw_offset": "0x0a78",
+          "type": "float",
+          "min": "0",
+          "max": "16",
+          "properties": [
+            "Input6.ChromaGain"
+          ],
+          "live_value": 1065353216,
+          "live_hex": "0x3f800000"
+        },
+        "0x0061": {
+          "full_cid": "0x00030061",
+          "input_index": 6,
+          "sub_ctrl": "0x01",
+          "raw_offset": "0x0ad4",
+          "type": "float",
+          "min": "0",
+          "max": "16",
+          "properties": [],
+          "live_value": 1065353216,
+          "live_hex": "0x3f800000"
+        },
+        "0x0071": {
+          "full_cid": "0x00030071",
+          "input_index": 7,
+          "sub_ctrl": "0x01",
+          "raw_offset": "0x0b30",
+          "type": "float",
+          "min": "0",
+          "max": "16",
+          "properties": [],
+          "live_value": 1065353216,
+          "live_hex": "0x3f800000"
+        },
+        "0x0081": {
+          "full_cid": "0x00030081",
+          "input_index": 8,
+          "sub_ctrl": "0x01",
+          "raw_offset": "0x0b8c",
+          "type": "float",
+          "min": "0",
+          "max": "16",
+          "properties": [],
+          "live_value": 1065353216,
+          "live_hex": "0x3f800000"
+        },
+        "0x0091": {
+          "full_cid": "0x00030091",
+          "input_index": 9,
+          "sub_ctrl": "0x01",
+          "raw_offset": "0x0be8",
+          "type": "float",
+          "min": "0",
+          "max": "16",
+          "properties": [],
+          "live_value": 1065353216,
+          "live_hex": "0x3f800000"
+        },
+        "0x00a1": {
+          "full_cid": "0x000300a1",
+          "input_index": 10,
+          "sub_ctrl": "0x01",
+          "raw_offset": "0x0c44",
+          "type": "float",
+          "min": "0",
+          "max": "16",
+          "properties": [],
+          "live_value": 1065353216,
+          "live_hex": "0x3f800000"
+        },
+        "0x00b1": {
+          "full_cid": "0x000300b1",
+          "input_index": 11,
+          "sub_ctrl": "0x01",
+          "raw_offset": "0x0ca0",
+          "type": "float",
+          "min": "0",
+          "max": "16",
+          "properties": [],
+          "live_value": 1065353216,
+          "live_hex": "0x3f800000"
+        },
+        "0x00c1": {
+          "full_cid": "0x000300c1",
+          "input_index": 12,
+          "sub_ctrl": "0x01",
+          "raw_offset": "0x0cfc",
+          "type": "float",
+          "min": "0",
+          "max": "16",
+          "properties": [],
+          "live_value": 1065353216,
+          "live_hex": "0x3f800000"
+        },
+        "0x00d1": {
+          "full_cid": "0x000300d1",
+          "input_index": 13,
+          "sub_ctrl": "0x01",
+          "raw_offset": "0x0d58",
+          "type": "float",
+          "min": "0",
+          "max": "16",
+          "properties": [],
+          "live_value": 1065353216,
+          "live_hex": "0x3f800000"
+        },
+        "0x00e1": {
+          "full_cid": "0x000300e1",
+          "input_index": 14,
+          "sub_ctrl": "0x01",
+          "raw_offset": "0x0db4",
+          "type": "float",
+          "min": "0",
+          "max": "16",
+          "properties": [],
+          "live_value": 1065353216,
+          "live_hex": "0x3f800000"
+        },
+        "0x00f1": {
+          "full_cid": "0x000300f1",
+          "input_index": 15,
+          "sub_ctrl": "0x01",
+          "raw_offset": "0x0e10",
+          "type": "float",
+          "min": "0",
+          "max": "16",
+          "properties": [],
+          "live_value": 1065353216,
+          "live_hex": "0x3f800000"
+        },
+        "0x0002": {
+          "full_cid": "0x00030002",
+          "input_index": 0,
+          "sub_ctrl": "0x02",
+          "raw_offset": "0x08b0",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Input1.WhiteClip"
+          ],
+          "live_value": 1120403456,
+          "live_hex": "0x42c80000"
+        },
+        "0x0012": {
+          "full_cid": "0x00030012",
+          "input_index": 1,
+          "sub_ctrl": "0x02",
+          "raw_offset": "0x090c",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Input2.WhiteClip"
+          ],
+          "live_value": 1120403456,
+          "live_hex": "0x42c80000"
+        },
+        "0x0022": {
+          "full_cid": "0x00030022",
+          "input_index": 2,
+          "sub_ctrl": "0x02",
+          "raw_offset": "0x0968",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Input3.WhiteClip"
+          ],
+          "live_value": 1119223808,
+          "live_hex": "0x42b60000"
+        },
+        "0x0032": {
+          "full_cid": "0x00030032",
+          "input_index": 3,
+          "sub_ctrl": "0x02",
+          "raw_offset": "0x09c4",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Input4.WhiteClip"
+          ],
+          "live_value": 1119092736,
+          "live_hex": "0x42b40000"
+        },
+        "0x0042": {
+          "full_cid": "0x00030042",
+          "input_index": 4,
+          "sub_ctrl": "0x02",
+          "raw_offset": "0x0a20",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Input5.WhiteClip"
+          ],
+          "live_value": 1120403456,
+          "live_hex": "0x42c80000"
+        },
+        "0x0052": {
+          "full_cid": "0x00030052",
+          "input_index": 5,
+          "sub_ctrl": "0x02",
+          "raw_offset": "0x0a7c",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [
+            "Input6.WhiteClip"
+          ],
+          "live_value": 1120403456,
+          "live_hex": "0x42c80000"
+        },
+        "0x0062": {
+          "full_cid": "0x00030062",
+          "input_index": 6,
+          "sub_ctrl": "0x02",
+          "raw_offset": "0x0ad8",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 1120403456,
+          "live_hex": "0x42c80000"
+        },
+        "0x0072": {
+          "full_cid": "0x00030072",
+          "input_index": 7,
+          "sub_ctrl": "0x02",
+          "raw_offset": "0x0b34",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 1120403456,
+          "live_hex": "0x42c80000"
+        },
+        "0x0082": {
+          "full_cid": "0x00030082",
+          "input_index": 8,
+          "sub_ctrl": "0x02",
+          "raw_offset": "0x0b90",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 1120403456,
+          "live_hex": "0x42c80000"
+        },
+        "0x0092": {
+          "full_cid": "0x00030092",
+          "input_index": 9,
+          "sub_ctrl": "0x02",
+          "raw_offset": "0x0bec",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 1120403456,
+          "live_hex": "0x42c80000"
+        },
+        "0x00a2": {
+          "full_cid": "0x000300a2",
+          "input_index": 10,
+          "sub_ctrl": "0x02",
+          "raw_offset": "0x0c48",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 1120403456,
+          "live_hex": "0x42c80000"
+        },
+        "0x00b2": {
+          "full_cid": "0x000300b2",
+          "input_index": 11,
+          "sub_ctrl": "0x02",
+          "raw_offset": "0x0ca4",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 1120403456,
+          "live_hex": "0x42c80000"
+        },
+        "0x00c2": {
+          "full_cid": "0x000300c2",
+          "input_index": 12,
+          "sub_ctrl": "0x02",
+          "raw_offset": "0x0d00",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 1120403456,
+          "live_hex": "0x42c80000"
+        },
+        "0x00d2": {
+          "full_cid": "0x000300d2",
+          "input_index": 13,
+          "sub_ctrl": "0x02",
+          "raw_offset": "0x0d5c",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 1120403456,
+          "live_hex": "0x42c80000"
+        },
+        "0x00e2": {
+          "full_cid": "0x000300e2",
+          "input_index": 14,
+          "sub_ctrl": "0x02",
+          "raw_offset": "0x0db8",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 1120403456,
+          "live_hex": "0x42c80000"
+        },
+        "0x00f2": {
+          "full_cid": "0x000300f2",
+          "input_index": 15,
+          "sub_ctrl": "0x02",
+          "raw_offset": "0x0e14",
+          "type": "float",
+          "min": "0",
+          "max": "100",
+          "properties": [],
+          "live_value": 1120403456,
+          "live_hex": "0x42c80000"
+        },
+        "0x0003": {
+          "full_cid": "0x00030003",
+          "input_index": 0,
+          "sub_ctrl": "0x03",
+          "raw_offset": "0x08e8",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0013": {
+          "full_cid": "0x00030013",
+          "input_index": 1,
+          "sub_ctrl": "0x03",
+          "raw_offset": "0x0944",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0023": {
+          "full_cid": "0x00030023",
+          "input_index": 2,
+          "sub_ctrl": "0x03",
+          "raw_offset": "0x09a0",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0033": {
+          "full_cid": "0x00030033",
+          "input_index": 3,
+          "sub_ctrl": "0x03",
+          "raw_offset": "0x09fc",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0043": {
+          "full_cid": "0x00030043",
+          "input_index": 4,
+          "sub_ctrl": "0x03",
+          "raw_offset": "0x0a58",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0053": {
+          "full_cid": "0x00030053",
+          "input_index": 5,
+          "sub_ctrl": "0x03",
+          "raw_offset": "0x0ab4",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0063": {
+          "full_cid": "0x00030063",
+          "input_index": 6,
+          "sub_ctrl": "0x03",
+          "raw_offset": "0x0b10",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0073": {
+          "full_cid": "0x00030073",
+          "input_index": 7,
+          "sub_ctrl": "0x03",
+          "raw_offset": "0x0b6c",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0083": {
+          "full_cid": "0x00030083",
+          "input_index": 8,
+          "sub_ctrl": "0x03",
+          "raw_offset": "0x0bc8",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0093": {
+          "full_cid": "0x00030093",
+          "input_index": 9,
+          "sub_ctrl": "0x03",
+          "raw_offset": "0x0c24",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00a3": {
+          "full_cid": "0x000300a3",
+          "input_index": 10,
+          "sub_ctrl": "0x03",
+          "raw_offset": "0x0c80",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00b3": {
+          "full_cid": "0x000300b3",
+          "input_index": 11,
+          "sub_ctrl": "0x03",
+          "raw_offset": "0x0cdc",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00c3": {
+          "full_cid": "0x000300c3",
+          "input_index": 12,
+          "sub_ctrl": "0x03",
+          "raw_offset": "0x0d38",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00d3": {
+          "full_cid": "0x000300d3",
+          "input_index": 13,
+          "sub_ctrl": "0x03",
+          "raw_offset": "0x0d94",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00e3": {
+          "full_cid": "0x000300e3",
+          "input_index": 14,
+          "sub_ctrl": "0x03",
+          "raw_offset": "0x0df0",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00f3": {
+          "full_cid": "0x000300f3",
+          "input_index": 15,
+          "sub_ctrl": "0x03",
+          "raw_offset": "0x0e4c",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0004": {
+          "full_cid": "0x00030004",
+          "input_index": 0,
+          "sub_ctrl": "0x04",
+          "raw_offset": "0x08ec",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0014": {
+          "full_cid": "0x00030014",
+          "input_index": 1,
+          "sub_ctrl": "0x04",
+          "raw_offset": "0x0948",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0024": {
+          "full_cid": "0x00030024",
+          "input_index": 2,
+          "sub_ctrl": "0x04",
+          "raw_offset": "0x09a4",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0034": {
+          "full_cid": "0x00030034",
+          "input_index": 3,
+          "sub_ctrl": "0x04",
+          "raw_offset": "0x0a00",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0044": {
+          "full_cid": "0x00030044",
+          "input_index": 4,
+          "sub_ctrl": "0x04",
+          "raw_offset": "0x0a5c",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0054": {
+          "full_cid": "0x00030054",
+          "input_index": 5,
+          "sub_ctrl": "0x04",
+          "raw_offset": "0x0ab8",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0064": {
+          "full_cid": "0x00030064",
+          "input_index": 6,
+          "sub_ctrl": "0x04",
+          "raw_offset": "0x0b14",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0074": {
+          "full_cid": "0x00030074",
+          "input_index": 7,
+          "sub_ctrl": "0x04",
+          "raw_offset": "0x0b70",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0084": {
+          "full_cid": "0x00030084",
+          "input_index": 8,
+          "sub_ctrl": "0x04",
+          "raw_offset": "0x0bcc",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0094": {
+          "full_cid": "0x00030094",
+          "input_index": 9,
+          "sub_ctrl": "0x04",
+          "raw_offset": "0x0c28",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00a4": {
+          "full_cid": "0x000300a4",
+          "input_index": 10,
+          "sub_ctrl": "0x04",
+          "raw_offset": "0x0c84",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00b4": {
+          "full_cid": "0x000300b4",
+          "input_index": 11,
+          "sub_ctrl": "0x04",
+          "raw_offset": "0x0ce0",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00c4": {
+          "full_cid": "0x000300c4",
+          "input_index": 12,
+          "sub_ctrl": "0x04",
+          "raw_offset": "0x0d3c",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00d4": {
+          "full_cid": "0x000300d4",
+          "input_index": 13,
+          "sub_ctrl": "0x04",
+          "raw_offset": "0x0d98",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00e4": {
+          "full_cid": "0x000300e4",
+          "input_index": 14,
+          "sub_ctrl": "0x04",
+          "raw_offset": "0x0df4",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00f4": {
+          "full_cid": "0x000300f4",
+          "input_index": 15,
+          "sub_ctrl": "0x04",
+          "raw_offset": "0x0e50",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0005": {
+          "full_cid": "0x00030005",
+          "input_index": 0,
+          "sub_ctrl": "0x05",
+          "raw_offset": "0x08f0",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [
+            "Input1.FreezeMode"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0015": {
+          "full_cid": "0x00030015",
+          "input_index": 1,
+          "sub_ctrl": "0x05",
+          "raw_offset": "0x094c",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [
+            "Input2.FreezeMode"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0025": {
+          "full_cid": "0x00030025",
+          "input_index": 2,
+          "sub_ctrl": "0x05",
+          "raw_offset": "0x09a8",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [
+            "Input3.FreezeMode"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0035": {
+          "full_cid": "0x00030035",
+          "input_index": 3,
+          "sub_ctrl": "0x05",
+          "raw_offset": "0x0a04",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [
+            "Input4.FreezeMode"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0045": {
+          "full_cid": "0x00030045",
+          "input_index": 4,
+          "sub_ctrl": "0x05",
+          "raw_offset": "0x0a60",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [
+            "Input5.FreezeMode"
+          ],
+          "live_value": 2,
+          "live_hex": "0x00000002"
+        },
+        "0x0055": {
+          "full_cid": "0x00030055",
+          "input_index": 5,
+          "sub_ctrl": "0x05",
+          "raw_offset": "0x0abc",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [
+            "Input6.FreezeMode"
+          ],
+          "live_value": 3,
+          "live_hex": "0x00000003"
+        },
+        "0x0065": {
+          "full_cid": "0x00030065",
+          "input_index": 6,
+          "sub_ctrl": "0x05",
+          "raw_offset": "0x0b18",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0075": {
+          "full_cid": "0x00030075",
+          "input_index": 7,
+          "sub_ctrl": "0x05",
+          "raw_offset": "0x0b74",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0085": {
+          "full_cid": "0x00030085",
+          "input_index": 8,
+          "sub_ctrl": "0x05",
+          "raw_offset": "0x0bd0",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0095": {
+          "full_cid": "0x00030095",
+          "input_index": 9,
+          "sub_ctrl": "0x05",
+          "raw_offset": "0x0c2c",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00a5": {
+          "full_cid": "0x000300a5",
+          "input_index": 10,
+          "sub_ctrl": "0x05",
+          "raw_offset": "0x0c88",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00b5": {
+          "full_cid": "0x000300b5",
+          "input_index": 11,
+          "sub_ctrl": "0x05",
+          "raw_offset": "0x0ce4",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00c5": {
+          "full_cid": "0x000300c5",
+          "input_index": 12,
+          "sub_ctrl": "0x05",
+          "raw_offset": "0x0d40",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00d5": {
+          "full_cid": "0x000300d5",
+          "input_index": 13,
+          "sub_ctrl": "0x05",
+          "raw_offset": "0x0d9c",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00e5": {
+          "full_cid": "0x000300e5",
+          "input_index": 14,
+          "sub_ctrl": "0x05",
+          "raw_offset": "0x0df8",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00f5": {
+          "full_cid": "0x000300f5",
+          "input_index": 15,
+          "sub_ctrl": "0x05",
+          "raw_offset": "0x0e54",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0006": {
+          "full_cid": "0x00030006",
+          "input_index": 0,
+          "sub_ctrl": "0x06",
+          "raw_offset": "0x08f4",
+          "type": "uint",
+          "min": 0,
+          "max": 2,
+          "properties": [
+            "Input1.FrameMode"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0016": {
+          "full_cid": "0x00030016",
+          "input_index": 1,
+          "sub_ctrl": "0x06",
+          "raw_offset": "0x0950",
+          "type": "uint",
+          "min": 0,
+          "max": 2,
+          "properties": [
+            "Input2.FrameMode"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0026": {
+          "full_cid": "0x00030026",
+          "input_index": 2,
+          "sub_ctrl": "0x06",
+          "raw_offset": "0x09ac",
+          "type": "uint",
+          "min": 0,
+          "max": 2,
+          "properties": [
+            "Input3.FrameMode"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0036": {
+          "full_cid": "0x00030036",
+          "input_index": 3,
+          "sub_ctrl": "0x06",
+          "raw_offset": "0x0a08",
+          "type": "uint",
+          "min": 0,
+          "max": 2,
+          "properties": [
+            "Input4.FrameMode"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0046": {
+          "full_cid": "0x00030046",
+          "input_index": 4,
+          "sub_ctrl": "0x06",
+          "raw_offset": "0x0a64",
+          "type": "uint",
+          "min": 0,
+          "max": 2,
+          "properties": [
+            "Input5.FrameMode"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0056": {
+          "full_cid": "0x00030056",
+          "input_index": 5,
+          "sub_ctrl": "0x06",
+          "raw_offset": "0x0ac0",
+          "type": "uint",
+          "min": 0,
+          "max": 2,
+          "properties": [
+            "Input6.FrameMode"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0066": {
+          "full_cid": "0x00030066",
+          "input_index": 6,
+          "sub_ctrl": "0x06",
+          "raw_offset": "0x0b1c",
+          "type": "uint",
+          "min": 0,
+          "max": 2,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0076": {
+          "full_cid": "0x00030076",
+          "input_index": 7,
+          "sub_ctrl": "0x06",
+          "raw_offset": "0x0b78",
+          "type": "uint",
+          "min": 0,
+          "max": 2,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0086": {
+          "full_cid": "0x00030086",
+          "input_index": 8,
+          "sub_ctrl": "0x06",
+          "raw_offset": "0x0bd4",
+          "type": "uint",
+          "min": 0,
+          "max": 2,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0096": {
+          "full_cid": "0x00030096",
+          "input_index": 9,
+          "sub_ctrl": "0x06",
+          "raw_offset": "0x0c30",
+          "type": "uint",
+          "min": 0,
+          "max": 2,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00a6": {
+          "full_cid": "0x000300a6",
+          "input_index": 10,
+          "sub_ctrl": "0x06",
+          "raw_offset": "0x0c8c",
+          "type": "uint",
+          "min": 0,
+          "max": 2,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00b6": {
+          "full_cid": "0x000300b6",
+          "input_index": 11,
+          "sub_ctrl": "0x06",
+          "raw_offset": "0x0ce8",
+          "type": "uint",
+          "min": 0,
+          "max": 2,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00c6": {
+          "full_cid": "0x000300c6",
+          "input_index": 12,
+          "sub_ctrl": "0x06",
+          "raw_offset": "0x0d44",
+          "type": "uint",
+          "min": 0,
+          "max": 2,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00d6": {
+          "full_cid": "0x000300d6",
+          "input_index": 13,
+          "sub_ctrl": "0x06",
+          "raw_offset": "0x0da0",
+          "type": "uint",
+          "min": 0,
+          "max": 2,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00e6": {
+          "full_cid": "0x000300e6",
+          "input_index": 14,
+          "sub_ctrl": "0x06",
+          "raw_offset": "0x0dfc",
+          "type": "uint",
+          "min": 0,
+          "max": 2,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00f6": {
+          "full_cid": "0x000300f6",
+          "input_index": 15,
+          "sub_ctrl": "0x06",
+          "raw_offset": "0x0e58",
+          "type": "uint",
+          "min": 0,
+          "max": 2,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0007": {
+          "full_cid": "0x00030007",
+          "input_index": 0,
+          "sub_ctrl": "0x07",
+          "raw_offset": "0x0900",
+          "type": "uint",
+          "min": 0,
+          "max": 16,
+          "properties": [
+            "inputsRemapping"
+          ],
+          "live_value": 1,
+          "live_hex": "0x00000001"
+        },
+        "0x0017": {
+          "full_cid": "0x00030017",
+          "input_index": 1,
+          "sub_ctrl": "0x07",
+          "raw_offset": "0x095c",
+          "type": "uint",
+          "min": 0,
+          "max": 16,
+          "properties": [],
+          "live_value": 2,
+          "live_hex": "0x00000002"
+        },
+        "0x0027": {
+          "full_cid": "0x00030027",
+          "input_index": 2,
+          "sub_ctrl": "0x07",
+          "raw_offset": "0x09b8",
+          "type": "uint",
+          "min": 0,
+          "max": 16,
+          "properties": [],
+          "live_value": 3,
+          "live_hex": "0x00000003"
+        },
+        "0x0037": {
+          "full_cid": "0x00030037",
+          "input_index": 3,
+          "sub_ctrl": "0x07",
+          "raw_offset": "0x0a14",
+          "type": "uint",
+          "min": 0,
+          "max": 16,
+          "properties": [],
+          "live_value": 4,
+          "live_hex": "0x00000004"
+        },
+        "0x0047": {
+          "full_cid": "0x00030047",
+          "input_index": 4,
+          "sub_ctrl": "0x07",
+          "raw_offset": "0x0a70",
+          "type": "uint",
+          "min": 0,
+          "max": 16,
+          "properties": [],
+          "live_value": 5,
+          "live_hex": "0x00000005"
+        },
+        "0x0057": {
+          "full_cid": "0x00030057",
+          "input_index": 5,
+          "sub_ctrl": "0x07",
+          "raw_offset": "0x0acc",
+          "type": "uint",
+          "min": 0,
+          "max": 16,
+          "properties": [],
+          "live_value": 6,
+          "live_hex": "0x00000006"
+        },
+        "0x0067": {
+          "full_cid": "0x00030067",
+          "input_index": 6,
+          "sub_ctrl": "0x07",
+          "raw_offset": "0x0b28",
+          "type": "uint",
+          "min": 0,
+          "max": 16,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0077": {
+          "full_cid": "0x00030077",
+          "input_index": 7,
+          "sub_ctrl": "0x07",
+          "raw_offset": "0x0b84",
+          "type": "uint",
+          "min": 0,
+          "max": 16,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0087": {
+          "full_cid": "0x00030087",
+          "input_index": 8,
+          "sub_ctrl": "0x07",
+          "raw_offset": "0x0be0",
+          "type": "uint",
+          "min": 0,
+          "max": 16,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0097": {
+          "full_cid": "0x00030097",
+          "input_index": 9,
+          "sub_ctrl": "0x07",
+          "raw_offset": "0x0c3c",
+          "type": "uint",
+          "min": 0,
+          "max": 16,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00a7": {
+          "full_cid": "0x000300a7",
+          "input_index": 10,
+          "sub_ctrl": "0x07",
+          "raw_offset": "0x0c98",
+          "type": "uint",
+          "min": 0,
+          "max": 16,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00b7": {
+          "full_cid": "0x000300b7",
+          "input_index": 11,
+          "sub_ctrl": "0x07",
+          "raw_offset": "0x0cf4",
+          "type": "uint",
+          "min": 0,
+          "max": 16,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00c7": {
+          "full_cid": "0x000300c7",
+          "input_index": 12,
+          "sub_ctrl": "0x07",
+          "raw_offset": "0x0d50",
+          "type": "uint",
+          "min": 0,
+          "max": 16,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00d7": {
+          "full_cid": "0x000300d7",
+          "input_index": 13,
+          "sub_ctrl": "0x07",
+          "raw_offset": "0x0dac",
+          "type": "uint",
+          "min": 0,
+          "max": 16,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00e7": {
+          "full_cid": "0x000300e7",
+          "input_index": 14,
+          "sub_ctrl": "0x07",
+          "raw_offset": "0x0e08",
+          "type": "uint",
+          "min": 0,
+          "max": 16,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00f7": {
+          "full_cid": "0x000300f7",
+          "input_index": 15,
+          "sub_ctrl": "0x07",
+          "raw_offset": "0x0e64",
+          "type": "uint",
+          "min": 0,
+          "max": 16,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0008": {
+          "full_cid": "0x00030008",
+          "input_index": 0,
+          "sub_ctrl": "0x08",
+          "raw_offset": "0x08f8",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0018": {
+          "full_cid": "0x00030018",
+          "input_index": 1,
+          "sub_ctrl": "0x08",
+          "raw_offset": "0x0954",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0028": {
+          "full_cid": "0x00030028",
+          "input_index": 2,
+          "sub_ctrl": "0x08",
+          "raw_offset": "0x09b0",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0038": {
+          "full_cid": "0x00030038",
+          "input_index": 3,
+          "sub_ctrl": "0x08",
+          "raw_offset": "0x0a0c",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0048": {
+          "full_cid": "0x00030048",
+          "input_index": 4,
+          "sub_ctrl": "0x08",
+          "raw_offset": "0x0a68",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0058": {
+          "full_cid": "0x00030058",
+          "input_index": 5,
+          "sub_ctrl": "0x08",
+          "raw_offset": "0x0ac4",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0068": {
+          "full_cid": "0x00030068",
+          "input_index": 6,
+          "sub_ctrl": "0x08",
+          "raw_offset": "0x0b20",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0078": {
+          "full_cid": "0x00030078",
+          "input_index": 7,
+          "sub_ctrl": "0x08",
+          "raw_offset": "0x0b7c",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0088": {
+          "full_cid": "0x00030088",
+          "input_index": 8,
+          "sub_ctrl": "0x08",
+          "raw_offset": "0x0bd8",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0098": {
+          "full_cid": "0x00030098",
+          "input_index": 9,
+          "sub_ctrl": "0x08",
+          "raw_offset": "0x0c34",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00a8": {
+          "full_cid": "0x000300a8",
+          "input_index": 10,
+          "sub_ctrl": "0x08",
+          "raw_offset": "0x0c90",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00b8": {
+          "full_cid": "0x000300b8",
+          "input_index": 11,
+          "sub_ctrl": "0x08",
+          "raw_offset": "0x0cec",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00c8": {
+          "full_cid": "0x000300c8",
+          "input_index": 12,
+          "sub_ctrl": "0x08",
+          "raw_offset": "0x0d48",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00d8": {
+          "full_cid": "0x000300d8",
+          "input_index": 13,
+          "sub_ctrl": "0x08",
+          "raw_offset": "0x0da4",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00e8": {
+          "full_cid": "0x000300e8",
+          "input_index": 14,
+          "sub_ctrl": "0x08",
+          "raw_offset": "0x0e00",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00f8": {
+          "full_cid": "0x000300f8",
+          "input_index": 15,
+          "sub_ctrl": "0x08",
+          "raw_offset": "0x0e5c",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0009": {
+          "full_cid": "0x00030009",
+          "input_index": 0,
+          "sub_ctrl": "0x09",
+          "raw_offset": "0x08fc",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0019": {
+          "full_cid": "0x00030019",
+          "input_index": 1,
+          "sub_ctrl": "0x09",
+          "raw_offset": "0x0958",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0029": {
+          "full_cid": "0x00030029",
+          "input_index": 2,
+          "sub_ctrl": "0x09",
+          "raw_offset": "0x09b4",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0039": {
+          "full_cid": "0x00030039",
+          "input_index": 3,
+          "sub_ctrl": "0x09",
+          "raw_offset": "0x0a10",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0049": {
+          "full_cid": "0x00030049",
+          "input_index": 4,
+          "sub_ctrl": "0x09",
+          "raw_offset": "0x0a6c",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 2,
+          "live_hex": "0x00000002"
+        },
+        "0x0059": {
+          "full_cid": "0x00030059",
+          "input_index": 5,
+          "sub_ctrl": "0x09",
+          "raw_offset": "0x0ac8",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 50,
+          "live_hex": "0x00000032"
+        },
+        "0x0069": {
+          "full_cid": "0x00030069",
+          "input_index": 6,
+          "sub_ctrl": "0x09",
+          "raw_offset": "0x0b24",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0079": {
+          "full_cid": "0x00030079",
+          "input_index": 7,
+          "sub_ctrl": "0x09",
+          "raw_offset": "0x0b80",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0089": {
+          "full_cid": "0x00030089",
+          "input_index": 8,
+          "sub_ctrl": "0x09",
+          "raw_offset": "0x0bdc",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0099": {
+          "full_cid": "0x00030099",
+          "input_index": 9,
+          "sub_ctrl": "0x09",
+          "raw_offset": "0x0c38",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00a9": {
+          "full_cid": "0x000300a9",
+          "input_index": 10,
+          "sub_ctrl": "0x09",
+          "raw_offset": "0x0c94",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00b9": {
+          "full_cid": "0x000300b9",
+          "input_index": 11,
+          "sub_ctrl": "0x09",
+          "raw_offset": "0x0cf0",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00c9": {
+          "full_cid": "0x000300c9",
+          "input_index": 12,
+          "sub_ctrl": "0x09",
+          "raw_offset": "0x0d4c",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00d9": {
+          "full_cid": "0x000300d9",
+          "input_index": 13,
+          "sub_ctrl": "0x09",
+          "raw_offset": "0x0da8",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00e9": {
+          "full_cid": "0x000300e9",
+          "input_index": 14,
+          "sub_ctrl": "0x09",
+          "raw_offset": "0x0e04",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x00f9": {
+          "full_cid": "0x000300f9",
+          "input_index": 15,
+          "sub_ctrl": "0x09",
+          "raw_offset": "0x0e60",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        }
+      }
+    },
+    "S04": {
+      "name": "Crosspoint",
+      "controls": {
+        "0x0000": {
+          "full_cid": "0x00040000",
+          "raw_offset": "0x0e68",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0001": {
+          "full_cid": "0x00040001",
+          "raw_offset": "0x0e70",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0002": {
+          "full_cid": "0x00040002",
+          "raw_offset": "0x0e78",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [
+            "bEnableRemapping"
+          ],
+          "live_value": 1,
+          "live_hex": "0x00000001"
+        }
+      }
+    },
+    "S05": {
+      "name": "Output",
+      "controls": {
+        "0x0000": {
+          "full_cid": "0x00050000",
+          "raw_offset": "0x0e7c",
+          "type": "uint",
+          "min": 0,
+          "max": 23,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0001": {
+          "full_cid": "0x00050001",
+          "raw_offset": "0x0e80",
+          "type": "uint",
+          "min": 0,
+          "max": 23,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0002": {
+          "full_cid": "0x00050002",
+          "raw_offset": "0x0e84",
+          "type": "uint",
+          "min": 0,
+          "max": 23,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0003": {
+          "full_cid": "0x00050003",
+          "raw_offset": "0x0e88",
+          "type": "uint",
+          "min": 0,
+          "max": 23,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0004": {
+          "full_cid": "0x00050004",
+          "raw_offset": "0x0e8c",
+          "type": "uint",
+          "min": 0,
+          "max": 5,
+          "properties": [
+            "outputMultiImageMode"
+          ],
+          "live_value": 1,
+          "live_hex": "0x00000001"
+        },
+        "0x0005": {
+          "full_cid": "0x00050005",
+          "raw_offset": "0x0e90",
+          "type": "uint",
+          "min": 0,
+          "max": 24,
+          "properties": [
+            "multiImageMain1Source"
+          ],
+          "live_value": 22,
+          "live_hex": "0x00000016"
+        },
+        "0x0006": {
+          "full_cid": "0x00050006",
+          "raw_offset": "0x0e94",
+          "type": "uint",
+          "min": 0,
+          "max": 24,
+          "properties": [
+            "multiImageMain2Source"
+          ],
+          "live_value": 21,
+          "live_hex": "0x00000015"
+        },
+        "0x0007": {
+          "full_cid": "0x00050007",
+          "raw_offset": "0x0e98",
+          "type": "uint",
+          "min": 0,
+          "max": 24,
+          "properties": [],
+          "live_value": 19,
+          "live_hex": "0x00000013"
+        },
+        "0x0008": {
+          "full_cid": "0x00050008",
+          "raw_offset": "0x0e9c",
+          "type": "uint",
+          "min": 0,
+          "max": 24,
+          "properties": [],
+          "live_value": 20,
+          "live_hex": "0x00000014"
+        },
+        "0x0009": {
+          "full_cid": "0x00050009",
+          "raw_offset": "0x0ea0",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [
+            "outputMultiImageTransp_labels"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000a": {
+          "full_cid": "0x0005000a",
+          "raw_offset": "0x0ea4",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [
+            "outputMultiImageAutoNum"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000b": {
+          "full_cid": "0x0005000b",
+          "raw_offset": "0x0ea8",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [
+            "outputMultiImageLabelInfo"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000c": {
+          "full_cid": "0x0005000c",
+          "raw_offset": "0xfffff",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": null,
+          "live_hex": null
+        },
+        "0x000d": {
+          "full_cid": "0x0005000d",
+          "raw_offset": "0xfffff",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": null,
+          "live_hex": null
+        },
+        "0x000e": {
+          "full_cid": "0x0005000e",
+          "raw_offset": "0xfffff",
+          "type": "uint",
+          "min": null,
+          "max": null,
+          "properties": [],
+          "live_value": null,
+          "live_hex": null
+        },
+        "0x000f": {
+          "full_cid": "0x0005000f",
+          "raw_offset": "0x0eb4",
+          "type": "uint",
+          "min": 0,
+          "max": 27,
+          "properties": [
+            "outputHdmiSelect"
+          ],
+          "live_value": 21,
+          "live_hex": "0x00000015"
+        },
+        "0x0010": {
+          "full_cid": "0x00050010",
+          "raw_offset": "0x0ebc",
+          "type": "uint",
+          "min": 0,
+          "max": 27,
+          "properties": [
+            "outputSDI1"
+          ],
+          "live_value": 25,
+          "live_hex": "0x00000019"
+        },
+        "0x0011": {
+          "full_cid": "0x00050011",
+          "raw_offset": "0x0ec0",
+          "type": "uint",
+          "min": 0,
+          "max": 27,
+          "properties": [
+            "outputSDI2"
+          ],
+          "live_value": 21,
+          "live_hex": "0x00000015"
+        },
+        "0x0012": {
+          "full_cid": "0x00050012",
+          "raw_offset": "0x0ec4",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [
+            "gpioutEnable"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0013": {
+          "full_cid": "0x00050013",
+          "raw_offset": "0x0ec8",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [
+            "gpioutMode"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0014": {
+          "full_cid": "0x00050014",
+          "raw_offset": "0x0ecc",
+          "type": "uint",
+          "min": 0,
+          "max": 16,
+          "properties": [
+            "gpioutSrc"
+          ],
+          "live_value": 1,
+          "live_hex": "0x00000001"
+        },
+        "0x0015": {
+          "full_cid": "0x00050015",
+          "raw_offset": "0x0ed0",
+          "type": "uint",
+          "min": 0,
+          "max": 99,
+          "properties": [
+            "gpioutDelay"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0016": {
+          "full_cid": "0x00050016",
+          "raw_offset": "0x0ed4",
+          "type": "uint",
+          "min": 1,
+          "max": 9,
+          "properties": [
+            "gpioutWidth"
+          ],
+          "live_value": 1,
+          "live_hex": "0x00000001"
+        },
+        "0x0017": {
+          "full_cid": "0x00050017",
+          "raw_offset": "0x0eb8",
+          "type": "uint",
+          "min": 0,
+          "max": 27,
+          "properties": [
+            "hdmiOut1080Mode"
+          ],
+          "live_value": 1,
+          "live_hex": "0x00000001"
+        },
+        "0x0018": {
+          "full_cid": "0x00050018",
+          "raw_offset": "0x0ed8",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [
+            "tallyMode"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        }
+      }
+    },
+    "S06": {
+      "name": "Audio",
+      "controls": {
+        "0x0000": {
+          "full_cid": "0x00060000",
+          "raw_offset": "0x0edc",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [
+            "audioSource"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0001": {
+          "full_cid": "0x00060001",
+          "raw_offset": "0x0ee0",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0002": {
+          "full_cid": "0x00060002",
+          "raw_offset": "0x0ee4",
+          "type": "uint",
+          "min": 0,
+          "max": 2,
+          "properties": [
+            "currentDelegateName",
+            "audioMode"
+          ],
+          "live_value": 2,
+          "live_hex": "0x00000002"
+        },
+        "0x0003": {
+          "full_cid": "0x00060003",
+          "raw_offset": "0x0ee8",
+          "type": "uint",
+          "min": 0,
+          "max": 2,
+          "properties": [
+            "audioLevel"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0004": {
+          "full_cid": "0x00060004",
+          "raw_offset": "0x0eec",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [
+            "SDI1AudioEnable"
+          ],
+          "live_value": 1,
+          "live_hex": "0x00000001"
+        },
+        "0x0005": {
+          "full_cid": "0x00060005",
+          "raw_offset": "0x0ef0",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [
+            "SDI2AudioEnable"
+          ],
+          "live_value": 1,
+          "live_hex": "0x00000001"
+        },
+        "0x0006": {
+          "full_cid": "0x00060006",
+          "raw_offset": "0x0ef4",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [
+            "HDMI1AudioEnable"
+          ],
+          "live_value": 1,
+          "live_hex": "0x00000001"
+        },
+        "0x0007": {
+          "full_cid": "0x00060007",
+          "raw_offset": "0x0ef8",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        }
+      }
+    },
+    "S07": {
+      "name": "Transition",
+      "controls": {
+        "0x0000": {
+          "full_cid": "0x00070000",
+          "raw_offset": "0x0f18",
+          "type": "uint",
+          "min": 0,
+          "max": 8,
+          "properties": [],
+          "live_value": 8,
+          "live_hex": "0x00000008"
+        },
+        "0x0001": {
+          "full_cid": "0x00070001",
+          "raw_offset": "0x0f10",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0002": {
+          "full_cid": "0x00070002",
+          "raw_offset": "0x0f14",
+          "type": "uint",
+          "min": 0,
+          "max": 4,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0003": {
+          "full_cid": "0x00070003",
+          "raw_offset": "0x0f00",
+          "type": "uint",
+          "min": 0,
+          "max": 9999,
+          "properties": [
+            "meDuration"
+          ],
+          "live_value": 29,
+          "live_hex": "0x0000001d"
+        },
+        "0x0004": {
+          "full_cid": "0x00070004",
+          "raw_offset": "0x0f04",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0005": {
+          "full_cid": "0x00070005",
+          "raw_offset": "0x0f38",
+          "type": "uint",
+          "min": 0,
+          "max": 8,
+          "properties": [],
+          "live_value": 8,
+          "live_hex": "0x00000008"
+        },
+        "0x0006": {
+          "full_cid": "0x00070006",
+          "raw_offset": "0x0f30",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0007": {
+          "full_cid": "0x00070007",
+          "raw_offset": "0x0f34",
+          "type": "uint",
+          "min": 0,
+          "max": 4,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0008": {
+          "full_cid": "0x00070008",
+          "raw_offset": "0x0f20",
+          "type": "uint",
+          "min": 0,
+          "max": 9999,
+          "properties": [
+            "dskDuration"
+          ],
+          "live_value": 15,
+          "live_hex": "0x0000000f"
+        },
+        "0x0009": {
+          "full_cid": "0x00070009",
+          "raw_offset": "0x0f24",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000a": {
+          "full_cid": "0x0007000a",
+          "raw_offset": "0x0f58",
+          "type": "uint",
+          "min": 0,
+          "max": 8,
+          "properties": [],
+          "live_value": 8,
+          "live_hex": "0x00000008"
+        },
+        "0x000b": {
+          "full_cid": "0x0007000b",
+          "raw_offset": "0x0f50",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000c": {
+          "full_cid": "0x0007000c",
+          "raw_offset": "0x0f54",
+          "type": "uint",
+          "min": 0,
+          "max": 4,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000d": {
+          "full_cid": "0x0007000d",
+          "raw_offset": "0x0f40",
+          "type": "uint",
+          "min": 0,
+          "max": 9999,
+          "properties": [
+            "ftbDuration"
+          ],
+          "live_value": 60,
+          "live_hex": "0x0000003c"
+        },
+        "0x000e": {
+          "full_cid": "0x0007000e",
+          "raw_offset": "0x0f44",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        }
+      }
+    },
+    "S08": {
+      "name": "UserMem",
+      "controls": {
+        "0x0000": {
+          "full_cid": "0x00080000",
+          "raw_offset": "0x0f5c",
+          "type": "uint",
+          "min": 1,
+          "max": 999,
+          "properties": [
+            "userMemSelect",
+            "userMemSelectIndex",
+            "userMemSelectName"
+          ],
+          "live_value": 1,
+          "live_hex": "0x00000001"
+        },
+        "0x0001": {
+          "full_cid": "0x00080001",
+          "raw_offset": "0x0f60",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0002": {
+          "full_cid": "0x00080002",
+          "raw_offset": "0x0f64",
+          "type": "uint",
+          "min": 0,
+          "max": 2,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0003": {
+          "full_cid": "0x00080003",
+          "raw_offset": "0x0f68",
+          "type": "uint",
+          "min": 0,
+          "max": 4,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0004": {
+          "full_cid": "0x00080004",
+          "raw_offset": "0x0fec",
+          "type": "uint",
+          "min": 0,
+          "max": 10000,
+          "properties": [],
+          "live_value": 2,
+          "live_hex": "0x00000002"
+        },
+        "0x0005": {
+          "full_cid": "0x00080005",
+          "raw_offset": "0x0ff0",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0006": {
+          "full_cid": "0x00080006",
+          "raw_offset": "0x0ff4",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0007": {
+          "full_cid": "0x00080007",
+          "raw_offset": "0x0ff8",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0008": {
+          "full_cid": "0x00080008",
+          "raw_offset": "0x0ffc",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0009": {
+          "full_cid": "0x00080009",
+          "raw_offset": "0x1000",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000a": {
+          "full_cid": "0x0008000a",
+          "raw_offset": "0x1004",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000b": {
+          "full_cid": "0x0008000b",
+          "raw_offset": "0x1008",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000c": {
+          "full_cid": "0x0008000c",
+          "raw_offset": "0x100c",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000d": {
+          "full_cid": "0x0008000d",
+          "raw_offset": "0x1010",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000e": {
+          "full_cid": "0x0008000e",
+          "raw_offset": "0x1014",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000f": {
+          "full_cid": "0x0008000f",
+          "raw_offset": "0x1038",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0010": {
+          "full_cid": "0x00080010",
+          "raw_offset": "0x103c",
+          "type": "uint",
+          "min": 0,
+          "max": 1,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        }
+      }
+    },
+    "S10": {
+      "name": "Still",
+      "controls": {
+        "0x0000": {
+          "full_cid": "0x000a0000",
+          "raw_offset": "0x1040",
+          "type": "uint",
+          "min": 0,
+          "max": 500,
+          "properties": [
+            "stillSelect",
+            "stillSelectIndex",
+            "stillSelectName"
+          ],
+          "live_value": 2,
+          "live_hex": "0x00000002"
+        },
+        "0x0001": {
+          "full_cid": "0x000a0001",
+          "raw_offset": "0x1044",
+          "type": "uint",
+          "min": 0,
+          "max": 5,
+          "properties": [
+            "stillBufSource"
+          ],
+          "live_value": 4,
+          "live_hex": "0x00000004"
+        },
+        "0x0002": {
+          "full_cid": "0x000a0002",
+          "raw_offset": "0x1048",
+          "type": "uint",
+          "min": 0,
+          "max": 4,
+          "properties": [
+            "connectStr",
+            "StillStore"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0003": {
+          "full_cid": "0x000a0003",
+          "raw_offset": "0x104c",
+          "type": "uint",
+          "min": 0,
+          "max": 2,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0004": {
+          "full_cid": "0x000a0004",
+          "raw_offset": "0x1050",
+          "type": "uint",
+          "min": 0,
+          "max": 4,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0005": {
+          "full_cid": "0x000a0005",
+          "raw_offset": "0x10d4",
+          "type": "uint",
+          "min": 0,
+          "max": 10000,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        }
+      }
+    },
+    "S12": {
+      "name": "Stream",
+      "controls": {
+        "0x0000": {
+          "full_cid": "0x000c0000",
+          "raw_offset": "0x1174",
+          "type": "uint",
+          "min": 0,
+          "max": 2,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0001": {
+          "full_cid": "0x000c0001",
+          "raw_offset": "0x1178",
+          "type": "uint",
+          "min": 0,
+          "max": 2,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0002": {
+          "full_cid": "0x000c0002",
+          "raw_offset": "0x117c",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [
+            "streamSize"
+          ],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        }
+      }
+    },
+    "S13": {
+      "name": "Clip",
+      "controls": {
+        "0x0000": {
+          "full_cid": "0x000d0000",
+          "raw_offset": "0x10d8",
+          "type": "uint",
+          "min": 0,
+          "max": 999,
+          "properties": [
+            "clipSelect",
+            "clipSelectIndex",
+            "clipSelectName"
+          ],
+          "live_value": 18,
+          "live_hex": "0x00000012"
+        },
+        "0x0001": {
+          "full_cid": "0x000d0001",
+          "raw_offset": "0x10dc",
+          "type": "uint",
+          "min": 0,
+          "max": 5,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0002": {
+          "full_cid": "0x000d0002",
+          "raw_offset": "0x10e0",
+          "type": "uint",
+          "min": 0,
+          "max": 3,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0003": {
+          "full_cid": "0x000d0003",
+          "raw_offset": "0x10e4",
+          "type": "uint",
+          "min": 0,
+          "max": 2,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0004": {
+          "full_cid": "0x000d0004",
+          "raw_offset": "0x10e8",
+          "type": "uint",
+          "min": 0,
+          "max": 4,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0005": {
+          "full_cid": "0x000d0005",
+          "raw_offset": "0x116c",
+          "type": "uint",
+          "min": 0,
+          "max": 10000,
+          "properties": [],
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0006": {
+          "full_cid": "0x000d0006",
+          "raw_offset": "0x1170",
+          "type": "uint",
+          "min": 0,
+          "max": 999,
+          "properties": [
+            "curclipFrame",
+            "totalclipFrames"
+          ],
+          "live_value": 3932219,
+          "live_hex": "0x003c003b"
+        }
+      }
+    },
+    "S09": {
+      "name": "UserMemMask",
+      "controls": {
+        "0x0000": {
+          "full_cid": "0x00090000",
+          "type": "uint32_bitmask",
+          "live_value": 6,
+          "live_hex": "0x00000006"
+        },
+        "0x0001": {
+          "full_cid": "0x00090001",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0002": {
+          "full_cid": "0x00090002",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0003": {
+          "full_cid": "0x00090003",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0004": {
+          "full_cid": "0x00090004",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0005": {
+          "full_cid": "0x00090005",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0006": {
+          "full_cid": "0x00090006",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0007": {
+          "full_cid": "0x00090007",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0008": {
+          "full_cid": "0x00090008",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0009": {
+          "full_cid": "0x00090009",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000a": {
+          "full_cid": "0x0009000a",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000b": {
+          "full_cid": "0x0009000b",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000c": {
+          "full_cid": "0x0009000c",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000d": {
+          "full_cid": "0x0009000d",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000e": {
+          "full_cid": "0x0009000e",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000f": {
+          "full_cid": "0x0009000f",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0010": {
+          "full_cid": "0x00090010",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0011": {
+          "full_cid": "0x00090011",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0012": {
+          "full_cid": "0x00090012",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0013": {
+          "full_cid": "0x00090013",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0014": {
+          "full_cid": "0x00090014",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0015": {
+          "full_cid": "0x00090015",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0016": {
+          "full_cid": "0x00090016",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0017": {
+          "full_cid": "0x00090017",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0018": {
+          "full_cid": "0x00090018",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0019": {
+          "full_cid": "0x00090019",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x001a": {
+          "full_cid": "0x0009001a",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x001b": {
+          "full_cid": "0x0009001b",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x001c": {
+          "full_cid": "0x0009001c",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x001d": {
+          "full_cid": "0x0009001d",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x001e": {
+          "full_cid": "0x0009001e",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x001f": {
+          "full_cid": "0x0009001f",
+          "type": "uint32_bitmask",
+          "live_value": 128,
+          "live_hex": "0x00000080"
+        }
+      }
+    },
+    "S11": {
+      "name": "StillMask",
+      "controls": {
+        "0x0000": {
+          "full_cid": "0x000b0000",
+          "type": "uint32_bitmask",
+          "live_value": 4294966174,
+          "live_hex": "0xfffffb9e"
+        },
+        "0x0001": {
+          "full_cid": "0x000b0001",
+          "type": "uint32_bitmask",
+          "live_value": 536870907,
+          "live_hex": "0x1ffffffb"
+        },
+        "0x0002": {
+          "full_cid": "0x000b0002",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0003": {
+          "full_cid": "0x000b0003",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0004": {
+          "full_cid": "0x000b0004",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0005": {
+          "full_cid": "0x000b0005",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0006": {
+          "full_cid": "0x000b0006",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0007": {
+          "full_cid": "0x000b0007",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0008": {
+          "full_cid": "0x000b0008",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0009": {
+          "full_cid": "0x000b0009",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000a": {
+          "full_cid": "0x000b000a",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000b": {
+          "full_cid": "0x000b000b",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000c": {
+          "full_cid": "0x000b000c",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000d": {
+          "full_cid": "0x000b000d",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000e": {
+          "full_cid": "0x000b000e",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000f": {
+          "full_cid": "0x000b000f",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0010": {
+          "full_cid": "0x000b0010",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0011": {
+          "full_cid": "0x000b0011",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0012": {
+          "full_cid": "0x000b0012",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0013": {
+          "full_cid": "0x000b0013",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0014": {
+          "full_cid": "0x000b0014",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0015": {
+          "full_cid": "0x000b0015",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0016": {
+          "full_cid": "0x000b0016",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0017": {
+          "full_cid": "0x000b0017",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0018": {
+          "full_cid": "0x000b0018",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0019": {
+          "full_cid": "0x000b0019",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x001a": {
+          "full_cid": "0x000b001a",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x001b": {
+          "full_cid": "0x000b001b",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x001c": {
+          "full_cid": "0x000b001c",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x001d": {
+          "full_cid": "0x000b001d",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x001e": {
+          "full_cid": "0x000b001e",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x001f": {
+          "full_cid": "0x000b001f",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        }
+      }
+    },
+    "S14": {
+      "name": "ClipMask",
+      "controls": {
+        "0x0000": {
+          "full_cid": "0x000e0000",
+          "type": "uint32_bitmask",
+          "live_value": 1046528,
+          "live_hex": "0x000ff800"
+        },
+        "0x0001": {
+          "full_cid": "0x000e0001",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0002": {
+          "full_cid": "0x000e0002",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0003": {
+          "full_cid": "0x000e0003",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0004": {
+          "full_cid": "0x000e0004",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0005": {
+          "full_cid": "0x000e0005",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0006": {
+          "full_cid": "0x000e0006",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0007": {
+          "full_cid": "0x000e0007",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0008": {
+          "full_cid": "0x000e0008",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0009": {
+          "full_cid": "0x000e0009",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000a": {
+          "full_cid": "0x000e000a",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000b": {
+          "full_cid": "0x000e000b",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000c": {
+          "full_cid": "0x000e000c",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000d": {
+          "full_cid": "0x000e000d",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000e": {
+          "full_cid": "0x000e000e",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x000f": {
+          "full_cid": "0x000e000f",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0010": {
+          "full_cid": "0x000e0010",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0011": {
+          "full_cid": "0x000e0011",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0012": {
+          "full_cid": "0x000e0012",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0013": {
+          "full_cid": "0x000e0013",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0014": {
+          "full_cid": "0x000e0014",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0015": {
+          "full_cid": "0x000e0015",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0016": {
+          "full_cid": "0x000e0016",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0017": {
+          "full_cid": "0x000e0017",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0018": {
+          "full_cid": "0x000e0018",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x0019": {
+          "full_cid": "0x000e0019",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x001a": {
+          "full_cid": "0x000e001a",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x001b": {
+          "full_cid": "0x000e001b",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x001c": {
+          "full_cid": "0x000e001c",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x001d": {
+          "full_cid": "0x000e001d",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x001e": {
+          "full_cid": "0x000e001e",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        },
+        "0x001f": {
+          "full_cid": "0x000e001f",
+          "type": "uint32_bitmask",
+          "live_value": 0,
+          "live_hex": "0x00000000"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+# Vendor firmware, software, manuals, and extracted artifacts
+se650 se700 usb v1.7.0.7/
+SwitcherImageImEx_v0.9.7.6/
+extracted/
+*.zip
+*.pdf
+
+# Raw design sources & legacy prototypes
+logo.jpeg
+logo text.jpeg
+logo mix.jpeg
+datavideo_se_650_web_remote_macos_edition.html
+web/templates/index_legacy.html
+
+# Logs & live hardware dumps
+*.log
+dvip_initial_state.json
+
+# Build artifacts & caches
+rust/target/
+dist/
+**/__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
