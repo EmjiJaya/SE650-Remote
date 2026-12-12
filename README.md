@@ -11,6 +11,14 @@
 
 ---
 
+## Preview
+
+<div align="center">
+  <img src="docs/preview.png" alt="se650remote Desktop Preview" width="100%" />
+</div>
+
+---
+
 ## Key Features
 
 - **Native Windows Desktop App (`se650remote.exe`) + Embedded LAN Web Server:**
